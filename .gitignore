@@ -1,0 +1,32 @@
+# ── 模型权重(从 HF 下载,勿入库)──
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# ── 数据集 / 大二进制 ──
+*.h5
+*.npz
+data/
+
+# ── 生成产物(视频/图/rollout)──
+outputs/
+inference_results/
+media/
+
+# ── 虚拟环境 / 缓存 ──
+.venv/
+__pycache__/
+*.pyc
+.cache/
+.DS_Store
+
+# ── 采样数据(录像+动作,较大且非本项目产出)──
+sample_data/*.mp4
+sample_data/*.actions.pt
+sample_data/*.one_hot_actions.pt
+
+# ── 例外:这些要入库 ──
+!sample_data/sample_image_0.png   # prompt 图,demo 需要
+!docs/figures/                     # 报告依赖的结果图(~3MB)
+!docs/figures/*.png

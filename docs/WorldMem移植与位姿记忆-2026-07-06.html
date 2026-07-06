@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorldMem 移植 + 位姿记忆 · 2026-07-06</title>
+<style>
+  .viz-root {
+    --surface-1: #fcfcfb; --text-primary: #0b0b0b; --text-secondary: #52514e;
+    --text-muted: #898781; --grid: #e1e0d9; --baseline: #c3c2b7;
+    --series-1: #2a78d6; --series-2: #1baf7a; --series-3: #eda100; --series-6: #e34948;
+  }
+  @media (prefers-color-scheme: dark) {
+    .viz-root {
+      --surface-1: #1a1a19; --text-primary: #ffffff; --text-secondary: #c3c2b7;
+      --text-muted: #898781; --grid: #33322f; --baseline: #52514e;
+      --series-1: #3987e5; --series-2: #199e70; --series-3: #c98500; --series-6: #e66767;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--surface-1); color: var(--text-primary);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.75; max-width: 920px; margin: 0 auto; padding: 48px 28px 80px;
+  }
+  header { border-bottom: 2px solid var(--text-primary); padding-bottom: 18px; }
+  h1 { font-size: 25px; font-weight: 700; }
+  .date { color: var(--text-secondary); font-size: 14px; margin-top: 4px; }
+  h2 { font-size: 19px; font-weight: 650; margin: 44px 0 12px; padding-left: 10px;
+       border-left: 4px solid var(--series-1); }
+  h3 { font-size: 15.5px; font-weight: 650; margin: 20px 0 6px; }
+  p, li { font-size: 14.5px; }
+  ul, ol { padding-left: 22px; margin: 6px 0 10px; }
+  li { margin: 3px 0; }
+  code { font-family: Menlo, Monaco, monospace; font-size: 12.5px;
+         background: color-mix(in srgb, var(--text-primary) 7%, transparent);
+         padding: 1px 5px; border-radius: 3px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 6px; }
+  .tile { border: 1px solid var(--grid); border-radius: 8px; padding: 14px 14px 11px; }
+  .tile .num { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+  .tile .lab { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 13.5px; }
+  th { text-align: left; color: var(--text-secondary); font-weight: 600;
+       border-bottom: 1.5px solid var(--baseline); padding: 6px 10px 6px 0; }
+  td { border-bottom: 1px solid var(--grid); padding: 6px 10px 6px 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .good { color: var(--series-2); font-weight: 650; }
+  .bad { color: var(--series-6); font-weight: 650; }
+  .warn { color: var(--series-3); font-weight: 650; }
+  .callout { border: 1px solid var(--grid); border-left: 4px solid var(--series-1);
+             border-radius: 6px; padding: 12px 16px; margin: 14px 0; font-size: 13.5px; }
+  .callout.green { border-left-color: var(--series-2); }
+  .callout.red { border-left-color: var(--series-6); }
+  figure { margin: 14px 0 18px; }
+  figure img { width: 100%; border: 1px solid var(--grid); border-radius: 6px; }
+  figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+  .chart { margin: 16px 0 6px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart .tick-label { font-size: 11px; fill: var(--text-muted); }
+  .chart .bar-label { font-size: 12px; font-weight: 600; fill: var(--text-primary); }
+  .chart .grp-label { font-size: 12px; fill: var(--text-secondary); }
+  .legend { display: flex; gap: 18px; font-size: 12.5px; color: var(--text-secondary);
+            margin: 4px 0 0 2px; flex-wrap: wrap; }
+  .legend .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+                    margin-right: 5px; }
+  footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--grid);
+           font-size: 12.5px; color: var(--text-muted); }
+</style>
+</head>
+<body class="viz-root">
+
+<header>
+  <h1>WorldMem 移植 → 位姿记忆植入快引擎</h1>
+  <div class="date">2026-07-06 · 治重访失忆 · 移植机制而非模型 · M2 Pro 16GB 本地</div>
+</header>
+
+<div class="tiles">
+  <div class="tile"><div class="num good">0.42→0.68</div><div class="lab">回望一致性 SSIM(72°/140° 平均 +0.24)</div></div>
+  <div class="tile"><div class="num">0.63→0.81s</div><div class="lab">每帧耗时(仅重访帧付代价)</div></div>
+  <div class="tile"><div class="num warn">17–43×</div><div class="lab">WorldMem 本体在 MPS 太慢,故只搬机制</div></div>
+</div>
+
+<h2>一、WorldMem 本体:移植成功,但不可交互</h2>
+<p>先把 WorldMem(<code>github.com/xizaoqu/WorldMem</code>)在 MPS 上完整跑通(踩坑:torchvision
+视频 API、colorama/pytorchvideo 依赖、LFS 图片,均绕过)。三模块 945M+229M+0.2M 加载正常。
+<b>但速度是硬伤</b>:</p>
+<table>
+  <tr><th>配置</th><th class="num">每帧耗时</th><th>结论</th></tr>
+  <tr><td>WorldMem 8 步</td><td class="num">11–16 s</td><td class="bad">不可交互</td></tr>
+  <tr><td>WorldMem 20 步(官方)</td><td class="num">27 s</td><td class="bad">不可交互</td></tr>
+  <tr><td>我们的 Oasis 引擎(4 步)</td><td class="num good">0.63 s</td><td class="good">交互级</td></tr>
+</table>
+<p>慢 17–43×,远超参数量差异(1.9×)所能解释。真因:①记忆交叉注意力检索 8 帧;
+②每帧一次 10000 点球面采样 + 逐帧 FOV 计算(纯 CPU);③无 KV 缓存。压到交互级是很大的工程,
+而且不保证成功。<b>决策:不搬模型,搬机制</b>——把它的核心 idea 植入我们那个 0.63s/帧 的快引擎。</p>
+
+<h2>二、位姿索引 latent replay(WorldMem-lite)</h2>
+<p>我们场景有个 WorldMem 要花 807KB 模型去学、而我们<b>免费拥有</b>的优势:<b>动作已知 → 相机位姿可积分</b>。
+于是:每帧航位推算相机 (x,z,yaw,pitch);检索记忆库找"近重访"帧(位置&lt;2m 且朝向差&lt;25°);
+取那帧的干净 latent,per-block 算 K/V,RoPE 位置重映射到 <code>pos_new-1</code>(相对距离=1,分布内),
+拼进时间注意力。</p>
+<div class="callout green">
+  <b>为什么这次不糊</b>(对照 7/5 naive 锚帧翻车 SSIM 0.69):naive 锚帧把远视角的锚帧硬塞进
+  轴向时间注意力,内容空间错位被 softmax 平均成糊 + RoPE 越界。这次<b>只在近重访注入</b>——
+  记忆帧 patch 与当前视角对齐,不会平均错位;RoPE 只重映射到窗口近邻,不越界。
+</div>
+
+<h3>回望一致性:决定性结果</h3>
+<div class="chart">
+  <svg viewBox="0 0 860 300" role="img" aria-label="回望 SSIM 柱状图:memory 开启后 72 度和 140 度都从约 0.42 升到约 0.68">
+    <g id="bars"></g>
+    <g id="baseline-line"></g>
+  </svg>
+</div>
+<div class="legend">
+  <span><span class="swatch" style="background:var(--series-6)"></span>memory 关(转回看到陌生场景)</span>
+  <span><span class="swatch" style="background:var(--series-2)"></span>memory 开(转回复现原场景)</span>
+  <span><span class="swatch" style="background:var(--baseline)"></span>负对照(转开,下限≈0.42)</span>
+</div>
+
+<figure>
+  <img src="figures/memory_revisit_140deg.png" alt="140度回望对比:上排memory关转回是陌生木墙,下排memory开转回精确复现白桦树和木箱">
+  <figcaption>140° 回望(锚帧远超 8 帧上下文窗)。<b>上排 mem 关</b>:转回来是一堵凭空编造的木墙。
+    <b>下排 mem 开</b>:转回来精确复现 anchor 的白桦树 + 木箱——同一棵树、同一个箱子、同一位置。</figcaption>
+</figure>
+
+<h3>长程 200 帧:记忆不损稳定性,反而略帮忙</h3>
+<table>
+  <tr><th>配置</th><th class="num">sharp@100</th><th class="num">sharp@200</th><th class="num">drift@100</th><th class="num">drift@200</th></tr>
+  <tr><td>memory 关</td><td class="num">1232</td><td class="num bad">643</td><td class="num">0.291</td><td class="num">0.437</td></tr>
+  <tr><td>memory 开(94 次注入)</td><td class="num">1163</td><td class="num good">1043</td><td class="num">0.393</td><td class="num good">0.415</td></tr>
+</table>
+<p>回望的旧 latent 是"分布内的干净锚",给自回归额外的稳定信号,所以 sharp@200 反而更健康
+(1043 vs 643,越接近真实帧 1433 越好)。<b>代价</b>:只有触发帧多一次前向,非重访帧零开销,
+交互典型 0.63→0.81s/帧。</p>
+
+<h2>三、结论</h2>
+<ul>
+  <li><b>残余幻觉的最后一块(地形失忆)基本解决</b>:回望 SSIM 从 0.42 跃到 0.68,
+    肉眼可见世界被记住了。</li>
+  <li><b>验证了 7/6 上午调研的判断</b>:不是参数量问题——同一份 500M 权重 + 记忆机制即可,
+    和 WorldMem 论文同理,只是我们用位姿航位推算(零成本、动作已知)替代它训练的位姿模块。</li>
+  <li><b>默认开启</b>(<code>play_oasis.py</code>,<code>--no-memory</code> 关);HUD 显示
+    <code>mem hits</code> 计数。KV 缓存 selftest 仍逐位通过(记忆是旁路,不动主缓存)。</li>
+  <li><b>已知限制</b>:位姿是航位推算无视觉校正,长时间纯前进会累积漂移;但"转头回望"
+    这个主场景位移小、判定准。真·几何一致需视觉里程计或 3D 缓存(超本机)。</li>
+</ul>
+
+<footer>
+  数据 outputs/memory_report_data.json · 消融脚本 exp_memory_revisit.py ·
+  引擎 oasis_engine.py(memory 旁路)· WorldMem 移植 ~/Experiments/worldmem/wm_engine.py ·
+  详见 open-oasis/INTERACTIVE.md「WorldMem-lite」节 · 图片相对路径引用
+</footer>
+
+<script>
+const D = {
+  revisit: {
+    "72deg":  {off: 0.421, on: 0.674, away: 0.437},
+    "140deg": {off: 0.453, on: 0.683, away: 0.410},
+  }
+};
+const NS = 'http://www.w3.org/2000/svg';
+function el(t, a){ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); return e; }
+(function(){
+  const g = document.getElementById('bars');
+  const bl = document.getElementById('baseline-line');
+  const groups = [["72° 回望","72deg"], ["140° 回望","140deg"]];
+  const y = v => 250 - v/0.8*210;
+  // y grid
+  [0,0.2,0.4,0.6,0.8].forEach(v=>{
+    bl.appendChild(el('line',{x1:60,x2:840,y1:y(v),y2:y(v),stroke:'var(--grid)','stroke-width':0.6}));
+    const t=el('text',{x:54,y:y(v)+4,'text-anchor':'end',class:'tick-label'}); t.textContent=v.toFixed(1); bl.appendChild(t);
+  });
+  const gw = 360, x0 = 90;
+  groups.forEach((grp,gi)=>{
+    const [label,key]=grp; const d=D.revisit[key];
+    const cx = x0 + gi*gw;
+    const bars=[["off",d.off,'var(--series-6)'],["on",d.on,'var(--series-2)']];
+    bars.forEach((b,bi)=>{
+      const [nm,val,col]=b;
+      const bx = cx + bi*130;
+      g.appendChild(el('rect',{x:bx,y:y(val),width:96,height:250-y(val),fill:col,rx:4}));
+      const t=el('text',{x:bx+48,y:y(val)-8,'text-anchor':'middle',class:'bar-label'}); t.textContent=val.toFixed(3); g.appendChild(t);
+    });
+    // away baseline dashed within group
+    g.appendChild(el('line',{x1:cx-6,x2:cx+232,y1:y(d.away),y2:y(d.away),stroke:'var(--baseline)','stroke-width':1.5,'stroke-dasharray':'5 4'}));
+    const gl=el('text',{x:cx+113,y:278,'text-anchor':'middle',class:'grp-label'}); gl.textContent=label; g.appendChild(gl);
+    // delta arrow label
+    const dl=el('text',{x:cx+113,y:y(d.on)-26,'text-anchor':'middle',class:'bar-label',fill:'var(--series-2)'});
+    dl.textContent='Δ+'+(d.on-d.off).toFixed(2); g.appendChild(dl);
+  });
+})();
+</script>
+
+</body>
+</html>

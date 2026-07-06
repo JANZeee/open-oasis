@@ -1,0 +1,65 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "▶ 交互式世界模型（pygame,键盘控制）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/play_oasis.py",
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "▶ 森林梦境（32帧，约2分钟）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/dream_nature.py",
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "▶ 自定义剧本梦境（explore，40帧约7分钟）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/generate_mps.py",
+      "args": [
+        "--prompt-path",
+        "sample_data/sample_image_0.png",
+        "--actions-path",
+        "custom_actions/explore.one_hot_actions.pt",
+        "--num-frames",
+        "40",
+        "--ddim-steps",
+        "10",
+        "--output-path",
+        "outputs/custom_explore.mp4"
+      ],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "▶ 世界恒常性实验（look_back，39帧约8分钟）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/generate_mps.py",
+      "args": [
+        "--prompt-path",
+        "sample_data/sample_image_0.png",
+        "--actions-path",
+        "custom_actions/look_back.one_hot_actions.pt",
+        "--num-frames",
+        "39",
+        "--ddim-steps",
+        "10",
+        "--output-path",
+        "outputs/custom_look_back.mp4"
+      ],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

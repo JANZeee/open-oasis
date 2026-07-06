@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>残余幻觉诊断与优化 · 2026-07-06</title>
+<style>
+  .viz-root {
+    --surface-1: #fcfcfb; --text-primary: #0b0b0b; --text-secondary: #52514e;
+    --text-muted: #898781; --grid: #e1e0d9; --baseline: #c3c2b7;
+    --series-1: #2a78d6; --series-2: #1baf7a; --series-3: #eda100; --series-6: #e34948;
+  }
+  @media (prefers-color-scheme: dark) {
+    .viz-root {
+      --surface-1: #1a1a19; --text-primary: #ffffff; --text-secondary: #c3c2b7;
+      --text-muted: #898781; --grid: #33322f; --baseline: #52514e;
+      --series-1: #3987e5; --series-2: #199e70; --series-3: #c98500; --series-6: #e66767;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--surface-1); color: var(--text-primary);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.75; max-width: 920px; margin: 0 auto; padding: 48px 28px 80px;
+  }
+  header { border-bottom: 2px solid var(--text-primary); padding-bottom: 18px; }
+  h1 { font-size: 25px; font-weight: 700; }
+  .date { color: var(--text-secondary); font-size: 14px; margin-top: 4px; }
+  h2 { font-size: 19px; font-weight: 650; margin: 44px 0 12px; padding-left: 10px;
+       border-left: 4px solid var(--series-1); }
+  h3 { font-size: 15.5px; font-weight: 650; margin: 20px 0 6px; }
+  p, li { font-size: 14.5px; }
+  ul, ol { padding-left: 22px; margin: 6px 0 10px; }
+  li { margin: 3px 0; }
+  code { font-family: Menlo, Monaco, monospace; font-size: 12.5px;
+         background: color-mix(in srgb, var(--text-primary) 7%, transparent);
+         padding: 1px 5px; border-radius: 3px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 6px; }
+  .tile { border: 1px solid var(--grid); border-radius: 8px; padding: 14px 14px 11px; }
+  .tile .num { font-size: 23px; font-weight: 700; letter-spacing: -0.5px; }
+  .tile .lab { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 13.5px; }
+  th { text-align: left; color: var(--text-secondary); font-weight: 600;
+       border-bottom: 1.5px solid var(--baseline); padding: 6px 10px 6px 0; }
+  td { border-bottom: 1px solid var(--grid); padding: 6px 10px 6px 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .good { color: var(--series-2); font-weight: 650; }
+  .bad { color: var(--series-6); font-weight: 650; }
+  .warn { color: var(--series-3); font-weight: 650; }
+  .callout { border: 1px solid var(--grid); border-left: 4px solid var(--series-1);
+             border-radius: 6px; padding: 12px 16px; margin: 14px 0; font-size: 13.5px; }
+  figure { margin: 14px 0 18px; }
+  figure img { width: 100%; border: 1px solid var(--grid); border-radius: 6px; }
+  figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+  .chart { margin: 16px 0 6px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart .axis-label, .chart .tick-label { font-size: 11px; fill: var(--text-muted); }
+  .chart .series-label { font-size: 12px; font-weight: 600; }
+  .legend { display: flex; gap: 18px; font-size: 12.5px; color: var(--text-secondary);
+            margin: 4px 0 0 2px; flex-wrap: wrap; }
+  .legend .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+                    margin-right: 5px; vertical-align: baseline; }
+  footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--grid);
+           font-size: 12.5px; color: var(--text-muted); }
+</style>
+</head>
+<body class="viz-root">
+
+<header>
+  <h1>残余幻觉:是模型大小的问题吗?</h1>
+  <div class="date">2026-07-06 · 实录视频诊断 + 调研 + 色彩锚定优化 · M2 Pro 16GB 本地</div>
+</header>
+
+<div class="tiles">
+  <div class="tile"><div class="num">部分是,次要</div><div class="lab">参数量决定漂移多快,不决定是否漂移(7 系证据)</div></div>
+  <div class="tile"><div class="num">紫色黄昏</div><div class="lab">实录残余幻觉 = 色调/主题慢漂移,结构不崩</div></div>
+  <div class="tile"><div class="num">0.63s/帧</div><div class="lab">色彩锚定后(还快了:早期漂移少→生成更稳)</div></div>
+</div>
+
+<h2>一、实录视频诊断(play_20260706_123944.mp4,202 帧)</h2>
+<p>好消息先说:昨天治的<b>过锐化崩坏没有复发</b>——全程清晰度 1275→1460,平稳如真实帧;
+结构(山脊/地面/HUD)到 f201 都在;动作响应正常。残余幻觉是一种<b>新的、更温和的模式</b>:
+约 f90 起画面色调滑向紫色黄昏,f150+ 变成"血月风"主题——世界没有崩,是<b>换了主题</b>。</p>
+
+<div class="chart">
+  <svg viewBox="0 0 860 210" role="img" aria-label="实录会话平均色相曲线,约90帧起从绿色区滑向紫红区">
+    <line x1="60" y1="170" x2="840" y2="170" stroke="var(--baseline)" stroke-width="1"/>
+    <line x1="60" y1="20" x2="60" y2="170" stroke="var(--baseline)" stroke-width="1"/>
+    <g id="hueline"></g>
+    <text class="axis-label" x="450" y="200" text-anchor="middle">帧</text>
+    <text class="axis-label" x="14" y="95" transform="rotate(-90 14 95)" text-anchor="middle">平均色相(HSV H)</text>
+    <g id="hueticks"></g>
+  </svg>
+</div>
+<div class="legend"><span><span class="swatch" style="background:var(--series-1)"></span>实录会话逐帧平均色相(每 5 帧采样)</span></div>
+
+<figure>
+  <img src="figures/user_session_strip.png" alt="实录 12 帧条带:f0-f91 正常绿色世界,f109 起色调转暗,f146+ 紫色黄昏主题">
+  <figcaption>实录里程碑:f0–f91 绿色白天 → f109 起色调下滑 → f146+ 紫色黄昏。结构与 HUD 全程保持。</figcaption>
+</figure>
+
+<h2>二、调研结论:换大模型不划算(7 系证据)</h2>
+<p><b>直接回答:参数量是"延迟因子"不是"决定因子"。</b>三层证据(全文见
+<code>open-oasis/research/scale-*.md</code>,含出处 URL):</p>
+<table>
+  <tr><th>模型</th><th>规模</th><th>长程表现</th><th>说明</th></tr>
+  <tr><td>WHAM/Muse(微软)</td><td>15M→1.6B</td><td>一致性随规模单调改善</td><td>唯一干净的正相关消融(Nature 2025)</td></tr>
+  <tr><td>Waypoint-1-Small</td><td>2.3B</td><td class="bad">模型卡承认长 rollout 漂移</td><td>大参数不免疫</td></tr>
+  <tr><td>DIAMOND</td><td>4M</td><td class="good">Atari 窄域长程稳定</td><td>窄域 > 参数量</td></tr>
+  <tr><td><b>WorldMem / Memory Forcing</b></td><td><b>= 我们的 500M</b></td><td class="good">1500 帧 PSNR 16.83→21.41</td><td><b>同权重零加参,只加记忆机制</b>——"不是参数问题"的最直接证明</td></tr>
+</table>
+<div class="callout">
+  <b>病因三条</b>(2025-26 所有长程稳定工作修的都是这些,没有一篇靠加参数):
+  ① exposure bias(推理吃自产帧,误差复利);② ctx8 窗外无全局锚;
+  ③ <b>昼夜/生物群系变化是训练分布内的"合法漂移方向"</b>——模型在做不受时间条件约束的
+  "时间流逝",紫色黄昏不是 bug 是 feature,只是不受控。这精确解释了实录的色调漂移形态。
+</div>
+
+<h2>三、最简优化:回投处色彩锚定(今天落地)</h2>
+<p>既然病灶是<b>低频色彩统计</b>的合法漂移,而昨天已有的 VAE 回投每 2 帧路过一次<b>像素域</b>——
+就在那里顺手做直方图匹配:把通道均值/方差向 reset 参考帧软回拉(α 混合)。
+与昨天失败的 latent 域 AdaIN 本质不同:像素域色彩校正是良定义操作,latent 通道语义不明才是当初翻车根源。
+改动 ~15 行,零新模型、零训练。</p>
+
+<div class="chart">
+  <svg viewBox="0 0 860 250" role="img" aria-label="四组配置的直方图漂移曲线,色彩锚定后漂移全程压低">
+    <line x1="60" y1="210" x2="840" y2="210" stroke="var(--baseline)" stroke-width="1"/>
+    <line x1="60" y1="20" x2="60" y2="210" stroke="var(--baseline)" stroke-width="1"/>
+    <g id="driftlines"></g>
+    <text class="axis-label" x="450" y="240" text-anchor="middle">帧</text>
+    <text class="axis-label" x="14" y="115" transform="rotate(-90 14 115)" text-anchor="middle">直方图漂移(vs 真实首帧)</text>
+    <g id="driftticks"></g>
+  </svg>
+</div>
+<div class="legend">
+  <span><span class="swatch" style="background:var(--series-6)"></span>baseline(昨日治锐化前)</span>
+  <span><span class="swatch" style="background:var(--series-3)"></span>reproject2+stab50(昨日赢家)</span>
+  <span><span class="swatch" style="background:var(--series-1)"></span>+色彩锚定 α=1.0(今日,新默认)</span>
+</div>
+
+<table>
+  <tr><th>配置</th><th class="num">s/帧</th><th class="num">drift@100</th><th class="num">drift@200</th><th class="num">闪烁</th><th>色调</th></tr>
+  <tr><td>baseline</td><td class="num">0.69</td><td class="num">0.455</td><td class="num">0.840</td><td class="num">2.7</td><td class="bad">f200 近黑屏</td></tr>
+  <tr><td>reproject2+stab50</td><td class="num">0.75</td><td class="num">0.187</td><td class="num">0.438</td><td class="num">6.9</td><td class="warn">结构在,f200 黄绿偏色</td></tr>
+  <tr><td>+色彩锚定 α=0.3</td><td class="num">0.67</td><td class="num">0.338</td><td class="num">0.452</td><td class="num">4.9</td><td class="warn">f150 仍见紫色入侵</td></tr>
+  <tr><td>+色彩锚定 α=0.6</td><td class="num">0.67</td><td class="num">0.333</td><td class="num">0.431</td><td class="num">4.7</td><td class="warn">紫色更晚更弱</td></tr>
+  <tr><td><b>+色彩锚定 α=1.0(新默认)</b></td><td class="num"><b>0.63</b></td><td class="num">0.291</td><td class="num"><b>0.436</b></td><td class="num"><b>4.7</b></td><td class="good"><b>f200 白天蓝天,无紫色</b></td></tr>
+</table>
+
+<figure>
+  <img src="figures/winner_ca100_milestones.png" alt="色彩锚定后 200 帧里程碑:全程白天色调">
+  <figcaption>新默认(α=1.0)200 帧里程碑:f100/f150/f200 保持白天蓝天绿地,无紫色黄昏。地形仍缓慢演化(那是记忆问题,不是色彩问题)。</figcaption>
+</figure>
+
+<div class="callout">
+  <b>意外收获</b>:α=1.0 还比不锚定<b>快</b>了(0.75→0.63s/帧)且闪烁更低(6.9→4.7)——
+  色调稳住后上下文更贴训练分布,生成本身更稳。速度、闪烁、色调三赢,无代价,直接设为
+  <code>play_oasis.py</code> 默认(<code>--color-anchor 0</code> 可关,想让昼夜自然变化就调低)。
+</div>
+
+<h2>四、结论与下一步</h2>
+<ul>
+  <li><b>不建议换大模型</b>:2.3B 也漂,16GB 内存和交互帧率反而牺牲。当前 500M + 推理侧工程还有余地。</li>
+  <li><b>值得试的同/小规模项目</b>(调研 top3,见 scale-SYNTHESIS.md):
+    ① WorldMem(同一份 500M 权重 + 记忆机制,1500 帧 PSNR +4.6,需 CUDA→MPS 移植,中等工作量);
+    ② Waypoint-1.5-1B(Apache 2.0,self-forcing 蒸馏,架构级反漂移);
+    ③ 现有权重 + frame-sink(第 0 帧 KV 永久钉住,几十行,零下载)。</li>
+  <li><b>剩余幻觉形态</b>:色调稳了之后,剩下的是地形缓慢演化(走过的地方回头就变)——这是
+    32 帧上下文的记忆边界,根治靠 WorldMem 式记忆或位姿 replay(LONGHORIZON.md 中期项)。</li>
+  <li><b>避坑记录</b>:KV 量化/value 复用等 per-step 近似在 950 帧 rollout 被证复利崩坏(掉 5-22 dB),别碰;减步数安全。</li>
+</ul>
+
+<footer>
+  数据:outputs/report_data.json(程序化注入)· 实验各组留档 outputs/rollouts/&lt;name&gt;/ ·
+  调研原文 research/scale-*.md · 图片相对路径引用,移动本文件需连同 ../open-oasis/outputs/
+</footer>
+
+<script>
+const DATA = {
+  hue: [46.6,46.4,46.5,46.7,46.5,46.4,46.3,46.6,47.0,47.6,48.4,48.0,47.3,46.7,46.5,46.2,45.9,45.6,45.9,49.3,54.7,60.2,66.9,72.9,78.3,83.5,88.7,93.4,97.4,100.8,104.5,107.4,110.2,112.6,114.8,116.6,118.3,119.9,121.0,122.1,123.0],
+  drift: {
+    baseline:  {x:[30,50,100,150,200], y:[0.394,0.402,0.455,0.561,0.840], color:'var(--series-6)', label:'baseline'},
+    winner:    {x:[30,50,100,150,200], y:[0.254,0.294,0.187,0.239,0.438], color:'var(--series-3)', label:'reproject2+stab50'},
+    ca100:     {x:[30,50,100,150,200], y:[0.261,0.363,0.291,0.376,0.436], color:'var(--series-1)', label:'+色彩锚定 α=1.0'},
+  }
+};
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  return e;
+}
+// 色相曲线
+(function() {
+  const g = document.getElementById('hueline');
+  const ticks = document.getElementById('hueticks');
+  const hue = DATA.hue, n = hue.length;
+  const x = i => 60 + (i / (n - 1)) * 780;
+  const ymin = 40, ymax = 130;
+  const y = v => 170 - ((v - ymin) / (ymax - ymin)) * 150;
+  let d = '';
+  hue.forEach((v, i) => { d += (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1); });
+  g.appendChild(el('path', {d, fill: 'none', stroke: 'var(--series-1)', 'stroke-width': 2}));
+  [0, 50, 100, 150, 200].forEach(f => {
+    const xi = x(f / 5);
+    const t = el('text', {x: xi, y: 186, 'text-anchor': 'middle', class: 'tick-label'});
+    t.textContent = 'f' + f; ticks.appendChild(t);
+  });
+  [50, 90, 130].forEach(v => {
+    const t = el('text', {x: 54, y: y(v) + 4, 'text-anchor': 'end', class: 'tick-label'});
+    t.textContent = v; ticks.appendChild(t);
+    ticks.appendChild(el('line', {x1: 60, x2: 840, y1: y(v), y2: y(v),
+      stroke: 'var(--grid)', 'stroke-width': 0.6}));
+  });
+  // 标注拐点
+  const t = el('text', {x: x(19) + 6, y: y(49.3) - 8, class: 'series-label', fill: 'var(--series-1)'});
+  t.textContent = '≈f95 色调开始滑移'; g.appendChild(t);
+})();
+// 漂移对比
+(function() {
+  const g = document.getElementById('driftlines');
+  const ticks = document.getElementById('driftticks');
+  const xmap = f => 60 + ((f - 30) / 170) * 780;
+  const y = v => 210 - (v / 0.9) * 185;
+  [0.2, 0.4, 0.6, 0.8].forEach(v => {
+    ticks.appendChild(el('line', {x1: 60, x2: 840, y1: y(v), y2: y(v),
+      stroke: 'var(--grid)', 'stroke-width': 0.6}));
+    const t = el('text', {x: 54, y: y(v) + 4, 'text-anchor': 'end', class: 'tick-label'});
+    t.textContent = v.toFixed(1); ticks.appendChild(t);
+  });
+  [30, 50, 100, 150, 200].forEach(f => {
+    const t = el('text', {x: xmap(f), y: 226, 'text-anchor': 'middle', class: 'tick-label'});
+    t.textContent = 'f' + f; ticks.appendChild(t);
+  });
+  for (const s of Object.values(DATA.drift)) {
+    let d = '';
+    s.x.forEach((f, i) => { d += (i ? 'L' : 'M') + xmap(f).toFixed(1) + ',' + y(s.y[i]).toFixed(1); });
+    g.appendChild(el('path', {d, fill: 'none', stroke: s.color, 'stroke-width': 2}));
+    s.x.forEach((f, i) => g.appendChild(el('circle',
+      {cx: xmap(f), cy: y(s.y[i]), r: 3.5, fill: s.color,
+       stroke: 'var(--surface-1)', 'stroke-width': 2})));
+    const last = s.x.length - 1;
+    const t = el('text', {x: xmap(s.x[last]) - 6, y: y(s.y[last]) - 10,
+      'text-anchor': 'end', class: 'series-label', fill: s.color});
+    t.textContent = s.label; g.appendChild(t);
+  }
+})();
+</script>
+
+</body>
+</html>

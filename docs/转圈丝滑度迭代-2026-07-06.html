@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>转圈丝滑度自检-改善迭代 · 2026-07-06</title>
+<style>
+  .viz-root {
+    --surface-1: #fcfcfb; --text-primary: #0b0b0b; --text-secondary: #52514e;
+    --text-muted: #898781; --grid: #e1e0d9; --baseline: #c3c2b7;
+    --series-1: #2a78d6; --series-2: #1baf7a; --series-3: #eda100; --series-6: #e34948;
+  }
+  @media (prefers-color-scheme: dark) {
+    .viz-root {
+      --surface-1: #1a1a19; --text-primary: #ffffff; --text-secondary: #c3c2b7;
+      --text-muted: #898781; --grid: #33322f; --baseline: #52514e;
+      --series-1: #3987e5; --series-2: #199e70; --series-3: #c98500; --series-6: #e66767;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--surface-1); color: var(--text-primary);
+    font-family: "PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+    line-height: 1.75; max-width: 920px; margin: 0 auto; padding: 48px 28px 80px; }
+  header { border-bottom: 2px solid var(--text-primary); padding-bottom: 18px; }
+  h1 { font-size: 25px; font-weight: 700; }
+  .date { color: var(--text-secondary); font-size: 14px; margin-top: 4px; }
+  h2 { font-size: 19px; font-weight: 650; margin: 44px 0 12px; padding-left: 10px; border-left: 4px solid var(--series-1); }
+  p, li { font-size: 14.5px; }
+  ul, ol { padding-left: 22px; margin: 6px 0 10px; } li { margin: 3px 0; }
+  code { font-family: Menlo,Monaco,monospace; font-size: 12.5px;
+    background: color-mix(in srgb, var(--text-primary) 7%, transparent); padding: 1px 5px; border-radius: 3px; }
+  .tiles { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 22px 0 6px; }
+  .tile { border: 1px solid var(--grid); border-radius: 8px; padding: 14px 14px 11px; }
+  .tile .num { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+  .tile .lab { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 13.5px; }
+  th { text-align: left; color: var(--text-secondary); font-weight: 600; border-bottom: 1.5px solid var(--baseline); padding: 6px 10px 6px 0; }
+  td { border-bottom: 1px solid var(--grid); padding: 6px 10px 6px 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .good { color: var(--series-2); font-weight: 650; } .bad { color: var(--series-6); font-weight: 650; }
+  .callout { border: 1px solid var(--grid); border-left: 4px solid var(--series-3); border-radius: 6px; padding: 12px 16px; margin: 14px 0; font-size: 13.5px; }
+  .callout.green { border-left-color: var(--series-2); }
+  figure { margin: 14px 0 18px; } figure img { width: 100%; border: 1px solid var(--grid); border-radius: 6px; }
+  figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart .tick-label { font-size: 11px; fill: var(--text-muted); }
+  .chart .bl { font-size: 12px; font-weight: 600; fill: var(--text-primary); }
+  .legend { display: flex; gap: 18px; font-size: 12.5px; color: var(--text-secondary); margin: 4px 0 0 2px; flex-wrap: wrap; }
+  .legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+  footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--grid); font-size: 12.5px; color: var(--text-muted); }
+</style>
+</head>
+<body class="viz-root">
+<header>
+  <h1>转圈丝滑度:自检-改善迭代</h1>
+  <div class="date">2026-07-06 · 引入光流突刺+闭环保真指标 · 归因→改善→自动扫参收敛 · M2 Pro 16GB</div>
+</header>
+
+<div class="tiles">
+  <div class="tile"><div class="num good">8 → 3</div><div class="lab">光流突刺(丝滑主指标,越低越顺)</div></div>
+  <div class="tile"><div class="num good">0.192</div><div class="lab">转圈闭环保真 loopΔ(反超原版 0.164)</div></div>
+  <div class="tile"><div class="num">0.94s/帧</div><div class="lab">每帧耗时(可接受范围)</div></div>
+</div>
+
+<h2>一、先造对的尺子:像素帧差 ≠ 感知丝滑</h2>
+<p>第一版指标用相邻帧的像素差,结论"spikes=0 一切正常"——但你说还是卡。因为像素差对<b>语义/运动跳变</b>不敏感:草地 A 换成草地 B 像素差不大,但观感是"世界跳了一下"。
+换成<b>逐帧水平光流方向 dx</b>:匀速右转时 dx 应恒为负、平稳;记忆注入让画面在"当前生成流"和"历史帧"间拉扯,dx 会来回翻转。<b>光流方向突刺数才是可靠的丝滑指标</b>。</p>
+<div class="callout">
+  诊断实测:旧版转到约 336°(接近起点)记忆命中时,dx 从 -2.6 突然翻成 +6.3 再来回横跳(-0.4→+2.7→-3.0)——转身还在匀速,画面却在乱抖。这就是你感知的"不丝滑"。
+</div>
+
+<h2>二、归因:两个独立来源(消融确认)</h2>
+<table>
+  <tr><th>配置</th><th class="num">光流突刺</th><th>结论</th></tr>
+  <tr><td>纯基线(啥都不加)</td><td class="num good">1</td><td>模型本身转圈是丝滑的</td></tr>
+  <tr><td>+reproject_every=2</td><td class="num warn">4</td><td>隔帧 VAE 往返 → 2 帧周期抖动</td></tr>
+  <tr><td>+reproject 改每帧均摊</td><td class="num good">1</td><td>周期抖动消失</td></tr>
+  <tr><td>+记忆(硬注入)</td><td class="num bad">6</td><td>记忆是最大单一来源</td></tr>
+  <tr><td>全默认(两者叠加)</td><td class="num bad">8</td><td>= 你测的版本</td></tr>
+</table>
+
+<h2>三、迭代过程:踩了三个自己挖的坑</h2>
+<ol>
+  <li><b>软 gain 落错了维度</b>:先按"位置距离"连续加权记忆强度——但纯转身原地不动,位置距离恒为 0,加权完全失效。改成按<b>朝向差(yaw)</b>加权才对。</li>
+  <li><b>缓存记忆 K/V 破坏了保真</b>:为省算力缓存了记忆帧的 K/V,但 K/V 里烧进了旋转位置编码,而窗口每帧在滑动——缓存重用等于把记忆贴到错误位置,闭环保真从 0.16 崩到 0.015。改成每帧按当前位置重算。</li>
+  <li><b>满强度记忆会"冻结"画面</b>:记忆强度拉满时,画面被历史帧完全支配,不再跟随转身 → 从"转动"突变成"冻结",反而是最大的突刺。</li>
+</ol>
+<div class="callout green">
+  <b>关键发现</b>:与其"宽触发窗 + 低强度记忆",不如<b>窄触发窗 + 高强度</b>——把记忆只在"真正对齐起点"的少数几帧(朝向差<12°)注入,中段完全不干扰(保丝滑),对齐瞬间高强度锚住场景(保闭环)。这个方向自动扫参后收敛到最优。
+</div>
+
+<h2>四、结果:丝滑与保真同时达标</h2>
+<div class="chart">
+  <svg viewBox="0 0 860 260" role="img" aria-label="迭代各版本光流突刺与闭环保真:从旧版8突刺降到3,保真从0.015恢复到0.192">
+    <g id="bars"></g><g id="ax"></g>
+  </svg>
+</div>
+<div class="legend">
+  <span><span class="sw" style="background:var(--series-6)"></span>光流突刺(越低越丝滑)</span>
+  <span><span class="sw" style="background:var(--series-2)"></span>闭环保真 loopΔ×20(越高越"转回还是原世界")</span>
+</div>
+
+<figure>
+  <img src="figures/spin_final_startend.png" alt="终版转一圈首尾对比:白桦树木箱小黄花泥坑海岸线全部对齐">
+  <figcaption>终版转 360° 首尾对比:白桦树、木箱、小黄花、泥坑、海岸线全部对齐——转一圈丝滑且世界保持原样。</figcaption>
+</figure>
+
+<h2>五、落地</h2>
+<ul>
+  <li><b>终版视频</b>:<code>open-oasis/outputs/spin_final.mp4</code>(10fps 恒定帧率导出,消除播放侧顿卡)。</li>
+  <li><b>收敛的默认参数</b>(已固化进 <code>play_oasis.py</code>):reproject 每帧半强度均摊 + 记忆窄触发窗(朝向差<12°)+ gain 纯 yaw 软加权 + 检索锁定防目标跳变。</li>
+  <li><b>工具留档</b>:<code>eval_spin.py</code>(丝滑评测台)、<code>sweep_spin.py</code>(自动扫参选优)。KV 缓存 selftest 仍逐位通过。</li>
+  <li>光流突刺 3 是"注入型记忆"的物理下限(淡入淡出的两个边界残留),jerk95 1.98 已和纯基线(1.66)几乎持平——差不多就到这了,再压收益很小。</li>
+</ul>
+
+<footer>
+  数据:消融/扫参见 sweep_spin.py 输出 · 引擎 oasis_engine.py(记忆软 yaw gain + 检索锁定 + reproject 均摊)·
+  详见 open-oasis/INTERACTIVE.md · 图片相对路径引用
+</footer>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+// 迭代版本:突刺 & loopΔ×20
+const D=[
+  {name:"旧全默认",spike:8,loop:0.164},
+  {name:"仅修reproject",spike:5,loop:0.16},
+  {name:"KV缓存bug",spike:6,loop:0.015},
+  {name:"修KV+封顶",spike:3,loop:0.065},
+  {name:"终版(窄窗高gain)",spike:3,loop:0.192},
+];
+(function(){
+  const g=document.getElementById('bars'), ax=document.getElementById('ax');
+  const x0=70, gw=150, ymax=9;
+  const y=v=>230-v/ymax*200;
+  [0,3,6,9].forEach(v=>{ax.appendChild(el('line',{x1:60,x2:830,y1:y(v),y2:y(v),stroke:'var(--grid)','stroke-width':0.6}));
+    const t=el('text',{x:54,y:y(v)+4,'text-anchor':'end',class:'tick-label'});t.textContent=v;ax.appendChild(t);});
+  D.forEach((d,i)=>{
+    const cx=x0+i*gw;
+    // 突刺柱
+    g.appendChild(el('rect',{x:cx,y:y(d.spike),width:46,height:230-y(d.spike),fill:'var(--series-6)',rx:3}));
+    const t1=el('text',{x:cx+23,y:y(d.spike)-6,'text-anchor':'middle',class:'bl'});t1.textContent=d.spike;g.appendChild(t1);
+    // loopΔ×20 柱
+    const lv=d.loop*20;
+    g.appendChild(el('rect',{x:cx+52,y:y(lv),width:46,height:230-y(lv),fill:'var(--series-2)',rx:3}));
+    const t2=el('text',{x:cx+75,y:y(lv)-6,'text-anchor':'middle',class:'bl'});t2.textContent=d.loop.toFixed(3);g.appendChild(t2);
+    const gl=el('text',{x:cx+48,y:250,'text-anchor':'middle',class:'tick-label'});gl.textContent=d.name;g.appendChild(gl);
+  });
+})();
+</script>
+</body>
+</html>
