@@ -41,11 +41,17 @@ KEY_IDX = {k: i for i, k in enumerate(ACTION_KEYS)}
 SCALING = 0.07843137255
 STABILIZATION = 15  # 官方 stabilization_level;上下文帧 timestep 恒为 15-1=14
 NOISE_ABS_MAX = 20
-# 位姿里程计常数:VPT 相机编码 ±1 = ±20°(utils.one_hot_actions 的 bin 换算,
-# 7/4 光流校准佐证:yaw=0.3×12帧=72°);Minecraft 走速 4.317m/s ÷ 20fps
+# 位姿里程计常数。
+# ⚠️ CAM_DEG_PER_UNIT=20 是 7/4 拍脑袋的光流粗校准,实测高估约 4×:动作 yaw=0.3
+# 名义 6°/帧,但光流量到画面实际只转 ~1.5°/帧且十几帧后衰减到近 0(静止吸引子)。
+# 旧版据此在"名义 360°"处触发记忆,而画面实际只转了 ~38° → 起始画面被硬糊到没转回
+# 来的世界上 = 用户看到的"半圈暴力切换"。现改为 yaw/pitch 由光流实测驱动
+# (_update_pose_from_flow):画面转多少就积多少,记忆只在画面真回到原点才触发。
+# 该常数仅保留给 make_action 幅度语义,不再用于位姿积分。
 CAM_DEG_PER_UNIT = 20.0
 WALK_M_PER_FRAME = 0.216
 SPRINT_M_PER_FRAME = 0.281
+DEFAULT_FOV_DEG = 70.0  # Minecraft 默认 FOV;光流像素位移→视觉角度的换算基准
 
 
 def make_action(forward=0, back=0, left=0, right=0, jump=0, attack=0, use=0,
@@ -163,6 +169,11 @@ class OasisEngine:
         self._mem_lat = None          # [N,16,18,32] 历史干净 latent
         self._mem_pose = None         # [N,3] (x, z, yaw_deg)
         self._cam = None              # 当前相机 (x, z, yaw_deg, pitch_deg)
+        # 光流驱动位姿:yaw/pitch 由画面实测转动积分,而非动作×常数(见文件头注释)。
+        # flow_pose=False 时退回旧的常数航位推算(对照用)。
+        self.flow_pose = True
+        self.fov_deg = DEFAULT_FOV_DEG
+        self._prev_gray = None        # 上一帧灰度图(光流测转动用)
         self.device = torch.device(device or ("mps" if torch.backends.mps.is_available() else "cpu"))
 
         print(f"[engine] loading DiT-S/2 + VAE ({self.device}, fp32, "
@@ -215,16 +226,24 @@ class OasisEngine:
         self._mem_streak = 0
         self._mem_lock_idx = None
         self._mem_lock_kv = None
+        self._prev_gray = None
         self._prefill()
-        return self._decode(self.latents[:, -1:])
+        frame0 = self._decode(self.latents[:, -1:])
+        if self.flow_pose:
+            import cv2
+            self._prev_gray = cv2.cvtColor(frame0, cv2.COLOR_RGB2GRAY)
+        return frame0
 
     def _integrate_pose(self, action_vec):
         """把一帧动作积分进相机位姿(航位推算)。返回更新后的 (x,z,yaw,pitch)。
-        yaw>0=右转;前进沿当前朝向;左右为侧移。单位:米/度。"""
+        yaw>0=右转;前进沿当前朝向;左右为侧移。单位:米/度。
+        flow_pose=True 时 yaw/pitch 不在这里积分(留给 _update_pose_from_flow
+        用画面实测转动更新),此处仅按当前朝向积分平移;flow_pose=False 退回纯常数航推。"""
         a = action_vec
         x, z, yaw, pitch = self._cam
-        yaw = (yaw + float(a[KEY_IDX["cameraY"]]) * CAM_DEG_PER_UNIT) % 360.0
-        pitch = max(-90.0, min(90.0, pitch + float(a[KEY_IDX["cameraX"]]) * CAM_DEG_PER_UNIT))
+        if not self.flow_pose:
+            yaw = (yaw + float(a[KEY_IDX["cameraY"]]) * CAM_DEG_PER_UNIT) % 360.0
+            pitch = max(-90.0, min(90.0, pitch + float(a[KEY_IDX["cameraX"]]) * CAM_DEG_PER_UNIT))
         step = SPRINT_M_PER_FRAME if a[KEY_IDX["sprint"]] > 0 else WALK_M_PER_FRAME
         import math
         rad = math.radians(yaw)
@@ -235,6 +254,39 @@ class OasisEngine:
         z += step * (fwd * math.cos(rad) - strafe * math.sin(rad))
         self._cam = [x, z, yaw, pitch]
         return self._cam
+
+    def _update_pose_from_flow(self, frame_rgb, action_vec):
+        """用画面实测转动更新 yaw/pitch(flow_pose 模式)。
+        相机纯旋转时画面整体平移:水平中位光流 dx→yaw,垂直 dy→pitch。
+        换算基准 fov_deg:px_per_deg = 帧宽/fov。只在动作请求转动时测(省算力+避噪声),
+        且用动作符号消歧光流方向(右转 yaw=+cameraY,画面左移 dx<0)。"""
+        import cv2
+        import numpy as np
+        if self._prev_gray is None:
+            self._prev_gray = cv2.cvtColor(frame_rgb, cv2.COLOR_RGB2GRAY)
+            return
+        gray = cv2.cvtColor(frame_rgb, cv2.COLOR_RGB2GRAY)
+        cy = float(action_vec[KEY_IDX["cameraY"]])  # yaw 请求
+        cx = float(action_vec[KEY_IDX["cameraX"]])  # pitch 请求
+        if abs(cy) > 1e-3 or abs(cx) > 1e-3:
+            flow = cv2.calcOpticalFlowFarneback(self._prev_gray, gray, None,
+                                                0.5, 3, 21, 3, 5, 1.2, 0)
+            h, w = gray.shape
+            px_per_deg_h = w / self.fov_deg
+            px_per_deg_v = h / (self.fov_deg * h / w)  # 垂直 FOV≈水平×h/w
+            if abs(cy) > 1e-3:
+                dx = float(np.median(flow[..., 0]))
+                # 右转(cy>0)画面左移(dx<0):yaw 增量 = -dx/px_per_deg
+                dyaw = -dx / px_per_deg_h
+                # 只信与动作同向的分量(消抖:反向光流多为生成噪声)
+                if (dyaw > 0) == (cy > 0):
+                    self._cam[2] = (self._cam[2] + dyaw) % 360.0
+            if abs(cx) > 1e-3:
+                dy = float(np.median(flow[..., 1]))
+                dpitch = dy / px_per_deg_v  # 低头(cx>0)画面下移(dy>0)
+                if (dpitch > 0) == (cx > 0):
+                    self._cam[3] = max(-90.0, min(90.0, self._cam[3] + dpitch))
+        self._prev_gray = gray
 
     @torch.no_grad()
     def step(self, action_vec):
@@ -387,8 +439,13 @@ class OasisEngine:
         if self.device.type == "mps":
             torch.mps.synchronize()
         frame = self._decode(x)
+        # 光流实测转动 → 更新 yaw/pitch(位姿由画面驱动,而非动作×常数)。
+        # 用刚生成的这帧与上一帧的光流;下一 step 的记忆检索即用此更新后的朝向。
+        if self.memory and self.flow_pose:
+            self._update_pose_from_flow(frame, action_vec)
         return {"frame": frame, "seconds": round(time.time() - t0, 2),
                 "context_len": self.latents.shape[1],
+                "yaw": round(self._cam[2], 1) if self._cam else None,
                 "n": self.frames_generated}
 
     # -------------------------------------------------------------- internals

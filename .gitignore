@@ -12,7 +12,6 @@ data/
 # ── 生成产物(视频/图/rollout)──
 outputs/
 inference_results/
-media/
 
 # ── 虚拟环境 / 缓存 ──
 .venv/
@@ -30,3 +29,4 @@ sample_data/*.one_hot_actions.pt
 !sample_data/sample_image_0.png   # prompt 图,demo 需要
 !docs/figures/                     # 报告依赖的结果图(~3MB)
 !docs/figures/*.png
+# media/ 为上游 README_upstream.md 引用的架构图与示例 GIF(~6.6MB),入库以免裂图
