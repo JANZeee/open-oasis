@@ -1,0 +1,69 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / "configs/fixed_f02.yaml"
+ASSET_MANIFEST = ROOT / "reproduction/fixed_f02/MANIFEST.sha256"
+
+
+def load_config() -> dict:
+    # JSON is a strict subset of YAML, so the config needs no YAML dependency.
+    return json.loads(CONFIG.read_text(encoding="utf-8"))
+
+
+def runtime_environment(**updates: str) -> dict[str, str]:
+    config = load_config()
+    environment = os.environ.copy()
+    environment.update({
+        "OASIS_CHECKPOINT": str(ROOT / config["base_weights"]["oasis"]),
+        "OASIS_VAE_CHECKPOINT": str(ROOT / config["base_weights"]["vae"]),
+    })
+    environment.update({key: str(value) for key, value in updates.items()})
+    return environment
+
+
+def verify_bundled_assets() -> None:
+    failures = []
+    for line in ASSET_MANIFEST.read_text(encoding="utf-8").splitlines():
+        if not line:
+            continue
+        expected, relative = line.split("  ", 1)
+        path = ROOT / relative
+        if not path.is_file():
+            failures.append(f"missing: {relative}")
+            continue
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != expected:
+            failures.append(f"checksum mismatch: {relative}")
+    if failures:
+        raise RuntimeError("\n".join(failures))
+
+
+def check_base_weights(required: bool) -> bool:
+    config = load_config()
+    paths = [
+        ROOT / config["base_weights"]["oasis"],
+        ROOT / config["base_weights"]["vae"],
+    ]
+    present = all(path.is_file() for path in paths)
+    if required and not present:
+        missing = ", ".join(str(path.name) for path in paths if not path.is_file())
+        raise FileNotFoundError(
+            f"missing base weights: {missing}; run scripts/download_weights.py")
+    return present
+
+
+def run(script: str, environment: dict[str, str]) -> None:
+    subprocess.run(
+        [sys.executable, str(ROOT / script)],
+        cwd=ROOT,
+        env=environment,
+        check=True,
+    )

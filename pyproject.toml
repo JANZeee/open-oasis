@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-oasis-state-spine"
+version = "0.1.0"
+description = "Fixed-f02 State Spine and Visual Coupler research release"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+  "av>=12",
+  "einops>=0.8",
+  "huggingface-hub>=0.24",
+  "numpy>=1.26",
+  "opencv-python>=4.10",
+  "pillow>=10",
+  "safetensors>=0.4",
+  "timm>=1.0",
+  "torch>=2.4",
+  "torchvision>=0.19",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+py-modules = [
+  "attention",
+  "bridge_runtime",
+  "bridge_state",
+  "dit",
+  "hybrid_renderer",
+  "oasis_engine",
+  "rotary_embedding_torch",
+  "spatial_state_adapter",
+  "state_condition_adapter",
+  "utils",
+  "vae",
+  "video_io",
+  "voxel_schema",
+  "world_bridge",
+]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["."]
+python_files = ["test_*.py"]

@@ -1,0 +1,20 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+dist/
+*.egg-info/
+
+# Downloaded upstream OASIS weights (multi-GB; never commit).
+/oasis500m.pt
+/vit-l-20.pt
+/oasis500m.safetensors
+/vit-l-20.safetensors
+/weights/
+
+# Generated evaluations and temporary files.
+/outputs/
+/tmp/

@@ -1,0 +1,28 @@
+{
+  "experiment": "fixed_f02",
+  "scope": "one fixed scene, one target, one tool, one inventory slot",
+  "base_weights": {
+    "oasis": "oasis500m.safetensors",
+    "vae": "vit-l-20.safetensors",
+    "reported_run_legacy_sha256": {
+      "oasis500m.pt": "7890c09c2affea1ea1c70698b611d48e2168adb02f7572e902d85fb1d4719486",
+      "vit-l-20.pt": "bd9edac4c9ddb671541356da4e4b676a0bf9a94432ed83cf93e5e3c6804bb220"
+    }
+  },
+  "inference": {
+    "context_frames": 8,
+    "ddim_steps": 10,
+    "window_mode": "exact",
+    "seed": 2026071502,
+    "turn_frames": 19,
+    "camera_action": 0.30
+  },
+  "multiseed": [2026071502, 2026071503, 2026071504],
+  "ablation_variants": [
+    "full",
+    "coupler_only",
+    "transport_only",
+    "no_corrector",
+    "no_scope"
+  ]
+}

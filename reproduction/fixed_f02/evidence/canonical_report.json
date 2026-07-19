@@ -1,0 +1,2087 @@
+{
+  "status": "PASS_LARGE_ANGLE_PILOT",
+  "scope": "fixed f02, one target/tool/slot, one seed pilot",
+  "formal_holdout_accessed": false,
+  "frozen_boundary": {
+    "oasis_frozen": true,
+    "vae_frozen": true,
+    "reference_corrector_frozen": true,
+    "adaptive_scope_frozen": true,
+    "v5_visual_coupler_gate": 0.19888994097709656,
+    "combined_parameters": 161251,
+    "under_one_million": true
+  },
+  "metrics": {
+    "initial": {
+      "intact_roi_mae": 11.101981163024902,
+      "destroyed_roi_mae": 71.65372467041016,
+      "classified_state": "intact"
+    },
+    "intact_revisit": {
+      "intact_roi_mae": 18.450716018676758,
+      "destroyed_roi_mae": 75.47157287597656,
+      "classified_state": "intact"
+    },
+    "destroyed_now": {
+      "intact_roi_mae": 65.92166137695312,
+      "destroyed_roi_mae": 15.810148239135742,
+      "classified_state": "destroyed"
+    },
+    "destroyed_revisit": {
+      "intact_roi_mae": 65.44476318359375,
+      "destroyed_roi_mae": 15.825923919677734,
+      "classified_state": "destroyed"
+    }
+  },
+  "components": {
+    "initial": {
+      "area": 7087,
+      "bbox": [
+        272,
+        138,
+        86,
+        88
+      ],
+      "center": [
+        314.3843657400875,
+        181.12487653449978
+      ]
+    },
+    "turn_intact_19": null,
+    "intact_revisit": {
+      "area": 7239,
+      "bbox": [
+        268,
+        138,
+        91,
+        88
+      ],
+      "center": [
+        313.2871943638624,
+        181.40848183450754
+      ]
+    },
+    "destroyed_now": null,
+    "turn_destroyed_19": null,
+    "destroyed_revisit": null
+  },
+  "target_like_components": {
+    "initial": {
+      "area": 7087,
+      "bbox": [
+        272,
+        138,
+        86,
+        88
+      ],
+      "center": [
+        314.3843657400875,
+        181.12487653449978
+      ]
+    },
+    "turn_intact_19": null,
+    "intact_revisit": {
+      "area": 7239,
+      "bbox": [
+        268,
+        138,
+        91,
+        88
+      ],
+      "center": [
+        313.2871943638624,
+        181.40848183450754
+      ]
+    },
+    "destroyed_now": null,
+    "turn_destroyed_19": null,
+    "destroyed_revisit": null
+  },
+  "continuous_metrics": {
+    "keyframe_only_baseline": {
+      "intact": {
+        "frames": 29,
+        "mean_roi_mae": 45.05841120358171,
+        "maximum_roi_mae": 64.5336685180664,
+        "rows": [
+          {
+            "stage": "initial",
+            "roi_mae": 12.006909370422363
+          },
+          {
+            "stage": "turn_intact_1",
+            "roi_mae": 20.692922592163086
+          },
+          {
+            "stage": "turn_intact_2",
+            "roi_mae": 26.722797393798828
+          },
+          {
+            "stage": "turn_intact_3",
+            "roi_mae": 29.82961082458496
+          },
+          {
+            "stage": "turn_intact_4",
+            "roi_mae": 31.92717742919922
+          },
+          {
+            "stage": "turn_intact_5",
+            "roi_mae": 38.816139221191406
+          },
+          {
+            "stage": "turn_intact_6",
+            "roi_mae": 41.028507232666016
+          },
+          {
+            "stage": "turn_intact_7",
+            "roi_mae": 43.99380111694336
+          },
+          {
+            "stage": "turn_intact_8",
+            "roi_mae": 50.131534576416016
+          },
+          {
+            "stage": "turn_intact_9",
+            "roi_mae": 52.78281021118164
+          },
+          {
+            "stage": "turn_intact_10",
+            "roi_mae": 57.58266830444336
+          },
+          {
+            "stage": "turn_intact_11",
+            "roi_mae": 58.3411865234375
+          },
+          {
+            "stage": "turn_intact_12",
+            "roi_mae": 58.54972457885742
+          },
+          {
+            "stage": "turn_intact_13",
+            "roi_mae": 64.5336685180664
+          },
+          {
+            "stage": "return_intact_6",
+            "roi_mae": 47.812374114990234
+          },
+          {
+            "stage": "return_intact_7",
+            "roi_mae": 46.02738571166992
+          },
+          {
+            "stage": "return_intact_8",
+            "roi_mae": 47.832435607910156
+          },
+          {
+            "stage": "return_intact_9",
+            "roi_mae": 55.452762603759766
+          },
+          {
+            "stage": "return_intact_10",
+            "roi_mae": 59.001644134521484
+          },
+          {
+            "stage": "return_intact_11",
+            "roi_mae": 56.687992095947266
+          },
+          {
+            "stage": "return_intact_12",
+            "roi_mae": 51.73395919799805
+          },
+          {
+            "stage": "return_intact_13",
+            "roi_mae": 45.87701416015625
+          },
+          {
+            "stage": "return_intact_14",
+            "roi_mae": 51.5958366394043
+          },
+          {
+            "stage": "return_intact_15",
+            "roi_mae": 51.60503387451172
+          },
+          {
+            "stage": "return_intact_16",
+            "roi_mae": 52.640625
+          },
+          {
+            "stage": "return_intact_17",
+            "roi_mae": 50.82070541381836
+          },
+          {
+            "stage": "return_intact_18",
+            "roi_mae": 40.023841857910156
+          },
+          {
+            "stage": "return_intact_19",
+            "roi_mae": 41.81314468383789
+          },
+          {
+            "stage": "intact_revisit",
+            "roi_mae": 20.8297119140625
+          }
+        ]
+      },
+      "destroyed": {
+        "frames": 29,
+        "mean_roi_mae": 21.644046520364697,
+        "maximum_roi_mae": 26.572349548339844,
+        "rows": [
+          {
+            "stage": "destroyed_now",
+            "roi_mae": 16.40850830078125
+          },
+          {
+            "stage": "turn_destroyed_1",
+            "roi_mae": 17.140140533447266
+          },
+          {
+            "stage": "turn_destroyed_2",
+            "roi_mae": 17.62281036376953
+          },
+          {
+            "stage": "turn_destroyed_3",
+            "roi_mae": 18.82638931274414
+          },
+          {
+            "stage": "turn_destroyed_4",
+            "roi_mae": 18.737855911254883
+          },
+          {
+            "stage": "turn_destroyed_5",
+            "roi_mae": 19.298337936401367
+          },
+          {
+            "stage": "turn_destroyed_6",
+            "roi_mae": 18.621871948242188
+          },
+          {
+            "stage": "turn_destroyed_7",
+            "roi_mae": 18.775117874145508
+          },
+          {
+            "stage": "turn_destroyed_8",
+            "roi_mae": 18.78241729736328
+          },
+          {
+            "stage": "turn_destroyed_9",
+            "roi_mae": 19.7202205657959
+          },
+          {
+            "stage": "turn_destroyed_10",
+            "roi_mae": 20.38595962524414
+          },
+          {
+            "stage": "turn_destroyed_11",
+            "roi_mae": 21.420677185058594
+          },
+          {
+            "stage": "turn_destroyed_12",
+            "roi_mae": 22.464889526367188
+          },
+          {
+            "stage": "turn_destroyed_13",
+            "roi_mae": 24.168672561645508
+          },
+          {
+            "stage": "return_destroyed_6",
+            "roi_mae": 26.572349548339844
+          },
+          {
+            "stage": "return_destroyed_7",
+            "roi_mae": 25.943098068237305
+          },
+          {
+            "stage": "return_destroyed_8",
+            "roi_mae": 25.336061477661133
+          },
+          {
+            "stage": "return_destroyed_9",
+            "roi_mae": 24.4854793548584
+          },
+          {
+            "stage": "return_destroyed_10",
+            "roi_mae": 24.19951820373535
+          },
+          {
+            "stage": "return_destroyed_11",
+            "roi_mae": 24.493602752685547
+          },
+          {
+            "stage": "return_destroyed_12",
+            "roi_mae": 24.546058654785156
+          },
+          {
+            "stage": "return_destroyed_13",
+            "roi_mae": 23.87762451171875
+          },
+          {
+            "stage": "return_destroyed_14",
+            "roi_mae": 23.638227462768555
+          },
+          {
+            "stage": "return_destroyed_15",
+            "roi_mae": 23.496774673461914
+          },
+          {
+            "stage": "return_destroyed_16",
+            "roi_mae": 23.61361312866211
+          },
+          {
+            "stage": "return_destroyed_17",
+            "roi_mae": 22.71335220336914
+          },
+          {
+            "stage": "return_destroyed_18",
+            "roi_mae": 22.491657257080078
+          },
+          {
+            "stage": "return_destroyed_19",
+            "roi_mae": 22.687604904174805
+          },
+          {
+            "stage": "destroyed_revisit",
+            "roi_mae": 17.208457946777344
+          }
+        ]
+      }
+    },
+    "object_transport": {
+      "intact": {
+        "frames": 29,
+        "mean_roi_mae": 25.301442738237053,
+        "maximum_roi_mae": 37.719844818115234,
+        "rows": [
+          {
+            "stage": "initial",
+            "roi_mae": 11.101981163024902
+          },
+          {
+            "stage": "turn_intact_1",
+            "roi_mae": 17.316898345947266
+          },
+          {
+            "stage": "turn_intact_2",
+            "roi_mae": 21.818540573120117
+          },
+          {
+            "stage": "turn_intact_3",
+            "roi_mae": 24.250734329223633
+          },
+          {
+            "stage": "turn_intact_4",
+            "roi_mae": 23.829431533813477
+          },
+          {
+            "stage": "turn_intact_5",
+            "roi_mae": 24.710926055908203
+          },
+          {
+            "stage": "turn_intact_6",
+            "roi_mae": 25.581212997436523
+          },
+          {
+            "stage": "turn_intact_7",
+            "roi_mae": 25.409282684326172
+          },
+          {
+            "stage": "turn_intact_8",
+            "roi_mae": 25.370193481445312
+          },
+          {
+            "stage": "turn_intact_9",
+            "roi_mae": 29.267290115356445
+          },
+          {
+            "stage": "turn_intact_10",
+            "roi_mae": 26.57074737548828
+          },
+          {
+            "stage": "turn_intact_11",
+            "roi_mae": 26.729272842407227
+          },
+          {
+            "stage": "turn_intact_12",
+            "roi_mae": 28.706676483154297
+          },
+          {
+            "stage": "turn_intact_13",
+            "roi_mae": 35.83149719238281
+          },
+          {
+            "stage": "return_intact_6",
+            "roi_mae": 37.719844818115234
+          },
+          {
+            "stage": "return_intact_7",
+            "roi_mae": 29.88461685180664
+          },
+          {
+            "stage": "return_intact_8",
+            "roi_mae": 27.02549171447754
+          },
+          {
+            "stage": "return_intact_9",
+            "roi_mae": 25.944913864135742
+          },
+          {
+            "stage": "return_intact_10",
+            "roi_mae": 28.598752975463867
+          },
+          {
+            "stage": "return_intact_11",
+            "roi_mae": 26.953426361083984
+          },
+          {
+            "stage": "return_intact_12",
+            "roi_mae": 26.522953033447266
+          },
+          {
+            "stage": "return_intact_13",
+            "roi_mae": 27.9083251953125
+          },
+          {
+            "stage": "return_intact_14",
+            "roi_mae": 25.860055923461914
+          },
+          {
+            "stage": "return_intact_15",
+            "roi_mae": 26.43299102783203
+          },
+          {
+            "stage": "return_intact_16",
+            "roi_mae": 23.937166213989258
+          },
+          {
+            "stage": "return_intact_17",
+            "roi_mae": 24.178712844848633
+          },
+          {
+            "stage": "return_intact_18",
+            "roi_mae": 19.40032386779785
+          },
+          {
+            "stage": "return_intact_19",
+            "roi_mae": 18.428863525390625
+          },
+          {
+            "stage": "intact_revisit",
+            "roi_mae": 18.450716018676758
+          }
+        ]
+      },
+      "destroyed": {
+        "frames": 29,
+        "mean_roi_mae": 16.585067124202332,
+        "maximum_roi_mae": 20.418310165405273,
+        "rows": [
+          {
+            "stage": "destroyed_now",
+            "roi_mae": 15.810148239135742
+          },
+          {
+            "stage": "turn_destroyed_1",
+            "roi_mae": 15.20983600616455
+          },
+          {
+            "stage": "turn_destroyed_2",
+            "roi_mae": 15.47530460357666
+          },
+          {
+            "stage": "turn_destroyed_3",
+            "roi_mae": 15.685504913330078
+          },
+          {
+            "stage": "turn_destroyed_4",
+            "roi_mae": 15.514731407165527
+          },
+          {
+            "stage": "turn_destroyed_5",
+            "roi_mae": 15.6289644241333
+          },
+          {
+            "stage": "turn_destroyed_6",
+            "roi_mae": 15.823734283447266
+          },
+          {
+            "stage": "turn_destroyed_7",
+            "roi_mae": 16.012596130371094
+          },
+          {
+            "stage": "turn_destroyed_8",
+            "roi_mae": 16.341054916381836
+          },
+          {
+            "stage": "turn_destroyed_9",
+            "roi_mae": 16.47572898864746
+          },
+          {
+            "stage": "turn_destroyed_10",
+            "roi_mae": 17.003551483154297
+          },
+          {
+            "stage": "turn_destroyed_11",
+            "roi_mae": 17.363306045532227
+          },
+          {
+            "stage": "turn_destroyed_12",
+            "roi_mae": 17.821269989013672
+          },
+          {
+            "stage": "turn_destroyed_13",
+            "roi_mae": 19.00458526611328
+          },
+          {
+            "stage": "return_destroyed_6",
+            "roi_mae": 20.418310165405273
+          },
+          {
+            "stage": "return_destroyed_7",
+            "roi_mae": 19.026857376098633
+          },
+          {
+            "stage": "return_destroyed_8",
+            "roi_mae": 18.089340209960938
+          },
+          {
+            "stage": "return_destroyed_9",
+            "roi_mae": 17.46696662902832
+          },
+          {
+            "stage": "return_destroyed_10",
+            "roi_mae": 16.762163162231445
+          },
+          {
+            "stage": "return_destroyed_11",
+            "roi_mae": 16.744964599609375
+          },
+          {
+            "stage": "return_destroyed_12",
+            "roi_mae": 16.599946975708008
+          },
+          {
+            "stage": "return_destroyed_13",
+            "roi_mae": 16.248058319091797
+          },
+          {
+            "stage": "return_destroyed_14",
+            "roi_mae": 15.866842269897461
+          },
+          {
+            "stage": "return_destroyed_15",
+            "roi_mae": 15.813624382019043
+          },
+          {
+            "stage": "return_destroyed_16",
+            "roi_mae": 15.845590591430664
+          },
+          {
+            "stage": "return_destroyed_17",
+            "roi_mae": 15.75275707244873
+          },
+          {
+            "stage": "return_destroyed_18",
+            "roi_mae": 15.458910942077637
+          },
+          {
+            "stage": "return_destroyed_19",
+            "roi_mae": 15.876373291015625
+          },
+          {
+            "stage": "destroyed_revisit",
+            "roi_mae": 15.825923919677734
+          }
+        ]
+      }
+    },
+    "relative_path_mae_reduction": {
+      "intact": 0.43847459192644966,
+      "destroyed": 0.23373537805892322
+    },
+    "outside_path_effect_mean": 3.670316789523665,
+    "outside_path_effect_maximum": 7.83046293258667,
+    "destroyed_ground_gradient_energy": {
+      "keyframe_only_baseline_mean": 15.346849727630616,
+      "object_transport_mean": 18.266138553619385,
+      "relative_change": 0.19022072137272916
+    }
+  },
+  "state_spine": {
+    "destruction_events": 1,
+    "final_inventory": {
+      "2": 1
+    },
+    "final_state_version": 79,
+    "version_correct": true,
+    "step_ms_mean": 0.03215807548959751
+  },
+  "inference": {
+    "oasis_seconds_mean": 1.67648541783712,
+    "memory_events": 34,
+    "identity_reference_frames": 1,
+    "tombstone_reference_frames": 1,
+    "background_reference_frames": 2,
+    "transported_intact_frames": 28,
+    "transported_destroyed_frames": 28
+  },
+  "checks": {
+    "intact_away_state_spine_out_of_frustum": true,
+    "intact_away_generated_target_absent": true,
+    "intact_revisit_center_hit": true,
+    "intact_revisit_classified_intact": true,
+    "intact_revisit_mae_at_most_preregistered": true,
+    "destruction_event_exactly_once": true,
+    "inventory_exactly_plus_one": true,
+    "state_version_correct": true,
+    "destroyed_away_state_spine_out_of_frustum": true,
+    "destroyed_away_generated_target_absent": true,
+    "destroyed_revisit_classified_destroyed": true,
+    "destroyed_revisit_mae_at_most_preregistered": true,
+    "destroyed_revisit_no_dirt_component": true,
+    "presentation_isolation": true,
+    "intact_path_mae_reduction_at_least_preregistered": true,
+    "destroyed_path_mae_reduction_at_least_preregistered": true,
+    "outside_path_effect_at_most_preregistered": true
+  },
+  "visual_review_required": false,
+  "manual_visual_review": {
+    "status": "PASS_WITH_LIMITATION",
+    "continuous_object_identity_improved": true,
+    "intact_object_remains_recognizable_during_turn": true,
+    "destroyed_object_resurrects": false,
+    "destroyed_background_blur_reduced": true,
+    "remaining_translucent_edge_or_double_image": true,
+    "remaining_low_contrast_tombstone_patch": true,
+    "visual_coupler_autonomous_persistence_proven": false,
+    "interpretation": "Versioned local latent transport materially improves the full trajectory, not only the endpoints. Residual projection mismatch produces translucent edges and occasional double-image structure, so the result is still engineered object-centric visual memory rather than learned autonomous OASIS persistence."
+  },
+  "posthoc_object_tracking": {
+    "label": "posthoc diagnostic; not a preregistered gate",
+    "keyframe_only_detection_rate": 0.9310344827586207,
+    "object_transport_detection_rate": 1.0,
+    "keyframe_only_center_error_mean_px": 15.173155373972262,
+    "object_transport_center_error_mean_px": 9.467898612848996,
+    "keyframe_only_bbox_aspect_mean": 1.2399502025119815,
+    "object_transport_bbox_aspect_mean": 1.130456908693861,
+    "note": "Center error includes partially clipped edge views and therefore overstates alignment error near the frustum boundary."
+  },
+  "trace": [
+    {
+      "index": 0,
+      "stage": "initial",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 100,
+      "pre_step_hit_instance": 100,
+      "inventory": {},
+      "state_version": 0,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 1,
+      "stage": "turn_intact_1",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 100,
+      "pre_step_hit_instance": 100,
+      "inventory": {},
+      "state_version": 1,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 2,
+      "stage": "turn_intact_2",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 100,
+      "pre_step_hit_instance": 100,
+      "inventory": {},
+      "state_version": 2,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 3,
+      "stage": "turn_intact_3",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 100,
+      "inventory": {},
+      "state_version": 3,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 4,
+      "stage": "turn_intact_4",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 4,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 5,
+      "stage": "turn_intact_5",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 5,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 6,
+      "stage": "turn_intact_6",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 6,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 7,
+      "stage": "turn_intact_7",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 7,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 8,
+      "stage": "turn_intact_8",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 8,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 9,
+      "stage": "turn_intact_9",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 9,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 10,
+      "stage": "turn_intact_10",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 10,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 11,
+      "stage": "turn_intact_11",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 11,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 12,
+      "stage": "turn_intact_12",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 12,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 13,
+      "stage": "turn_intact_13",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 13,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 14,
+      "stage": "turn_intact_14",
+      "target_present": true,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 14,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 15,
+      "stage": "turn_intact_15",
+      "target_present": true,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 15,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 16,
+      "stage": "turn_intact_16",
+      "target_present": true,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 16,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 17,
+      "stage": "turn_intact_17",
+      "target_present": true,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 17,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 18,
+      "stage": "turn_intact_18",
+      "target_present": true,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 18,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 19,
+      "stage": "turn_intact_19",
+      "target_present": true,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 19,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 20,
+      "stage": "return_intact_1",
+      "target_present": true,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 20,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 21,
+      "stage": "return_intact_2",
+      "target_present": true,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 21,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 22,
+      "stage": "return_intact_3",
+      "target_present": true,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 22,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 0
+    },
+    {
+      "index": 23,
+      "stage": "return_intact_4",
+      "target_present": true,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 23,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 1
+    },
+    {
+      "index": 24,
+      "stage": "return_intact_5",
+      "target_present": true,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 24,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 2
+    },
+    {
+      "index": 25,
+      "stage": "return_intact_6",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 25,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 3
+    },
+    {
+      "index": 26,
+      "stage": "return_intact_7",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 26,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 4
+    },
+    {
+      "index": 27,
+      "stage": "return_intact_8",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 27,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 5
+    },
+    {
+      "index": 28,
+      "stage": "return_intact_9",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 28,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 6
+    },
+    {
+      "index": 29,
+      "stage": "return_intact_10",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 29,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 7
+    },
+    {
+      "index": 30,
+      "stage": "return_intact_11",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 30,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 8
+    },
+    {
+      "index": 31,
+      "stage": "return_intact_12",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 31,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 9
+    },
+    {
+      "index": 32,
+      "stage": "return_intact_13",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 32,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 10
+    },
+    {
+      "index": 33,
+      "stage": "return_intact_14",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 33,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 11
+    },
+    {
+      "index": 34,
+      "stage": "return_intact_15",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 34,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 12
+    },
+    {
+      "index": 35,
+      "stage": "return_intact_16",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 35,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 13
+    },
+    {
+      "index": 36,
+      "stage": "return_intact_17",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 100,
+      "pre_step_hit_instance": 1,
+      "inventory": {},
+      "state_version": 36,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 14
+    },
+    {
+      "index": 37,
+      "stage": "return_intact_18",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 100,
+      "pre_step_hit_instance": 100,
+      "inventory": {},
+      "state_version": 37,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 15
+    },
+    {
+      "index": 38,
+      "stage": "return_intact_19",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 100,
+      "pre_step_hit_instance": 100,
+      "inventory": {},
+      "state_version": 38,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 16
+    },
+    {
+      "index": 39,
+      "stage": "intact_revisit",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 100,
+      "pre_step_hit_instance": 100,
+      "inventory": {},
+      "state_version": 38,
+      "events": [],
+      "identity_reference": true,
+      "transported_intact_reference": true,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 40,
+      "stage": "attack_1",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 100,
+      "pre_step_hit_instance": 100,
+      "inventory": {},
+      "state_version": 39,
+      "events": [
+        "block_damaged"
+      ],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 41,
+      "stage": "attack_2",
+      "target_present": true,
+      "target_in_frustum": true,
+      "center_hit_instance": 100,
+      "pre_step_hit_instance": 100,
+      "inventory": {},
+      "state_version": 40,
+      "events": [
+        "block_damaged"
+      ],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 42,
+      "stage": "attack_3",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 100,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 41,
+      "events": [
+        "block_damaged",
+        "block_destroyed"
+      ],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": true,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 43,
+      "stage": "destroyed_now",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 41,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": true,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 44,
+      "stage": "turn_destroyed_1",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 42,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 45,
+      "stage": "turn_destroyed_2",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 43,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 46,
+      "stage": "turn_destroyed_3",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 44,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 47,
+      "stage": "turn_destroyed_4",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 45,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 48,
+      "stage": "turn_destroyed_5",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 46,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 49,
+      "stage": "turn_destroyed_6",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 47,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 50,
+      "stage": "turn_destroyed_7",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 48,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 51,
+      "stage": "turn_destroyed_8",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 49,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 52,
+      "stage": "turn_destroyed_9",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 50,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 53,
+      "stage": "turn_destroyed_10",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 51,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 54,
+      "stage": "turn_destroyed_11",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 52,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 55,
+      "stage": "turn_destroyed_12",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 53,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 56,
+      "stage": "turn_destroyed_13",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 54,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 57,
+      "stage": "turn_destroyed_14",
+      "target_present": false,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 55,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 58,
+      "stage": "turn_destroyed_15",
+      "target_present": false,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 56,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 59,
+      "stage": "turn_destroyed_16",
+      "target_present": false,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 57,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 60,
+      "stage": "turn_destroyed_17",
+      "target_present": false,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 58,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 61,
+      "stage": "turn_destroyed_18",
+      "target_present": false,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 59,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 62,
+      "stage": "turn_destroyed_19",
+      "target_present": false,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 60,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 63,
+      "stage": "return_destroyed_1",
+      "target_present": false,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 61,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 64,
+      "stage": "return_destroyed_2",
+      "target_present": false,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 62,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 65,
+      "stage": "return_destroyed_3",
+      "target_present": false,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 63,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 17
+    },
+    {
+      "index": 66,
+      "stage": "return_destroyed_4",
+      "target_present": false,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 64,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 18
+    },
+    {
+      "index": 67,
+      "stage": "return_destroyed_5",
+      "target_present": false,
+      "target_in_frustum": false,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 65,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": false,
+      "background_reference": false,
+      "memory_events_cumulative": 19
+    },
+    {
+      "index": 68,
+      "stage": "return_destroyed_6",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 66,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 20
+    },
+    {
+      "index": 69,
+      "stage": "return_destroyed_7",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 67,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 21
+    },
+    {
+      "index": 70,
+      "stage": "return_destroyed_8",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 68,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 22
+    },
+    {
+      "index": 71,
+      "stage": "return_destroyed_9",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 69,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 23
+    },
+    {
+      "index": 72,
+      "stage": "return_destroyed_10",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 70,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 24
+    },
+    {
+      "index": 73,
+      "stage": "return_destroyed_11",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 71,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 25
+    },
+    {
+      "index": 74,
+      "stage": "return_destroyed_12",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 72,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 26
+    },
+    {
+      "index": 75,
+      "stage": "return_destroyed_13",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 73,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 27
+    },
+    {
+      "index": 76,
+      "stage": "return_destroyed_14",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 74,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 28
+    },
+    {
+      "index": 77,
+      "stage": "return_destroyed_15",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 75,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 29
+    },
+    {
+      "index": 78,
+      "stage": "return_destroyed_16",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 76,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 30
+    },
+    {
+      "index": 79,
+      "stage": "return_destroyed_17",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 77,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 31
+    },
+    {
+      "index": 80,
+      "stage": "return_destroyed_18",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 78,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 32
+    },
+    {
+      "index": 81,
+      "stage": "return_destroyed_19",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 79,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 33
+    },
+    {
+      "index": 82,
+      "stage": "destroyed_revisit",
+      "target_present": false,
+      "target_in_frustum": true,
+      "center_hit_instance": 1,
+      "pre_step_hit_instance": 1,
+      "inventory": {
+        "2": 1
+      },
+      "state_version": 79,
+      "events": [],
+      "identity_reference": false,
+      "transported_intact_reference": false,
+      "transported_destroyed_reference": true,
+      "background_reference": true,
+      "memory_events_cumulative": 34
+    }
+  ]
+}
