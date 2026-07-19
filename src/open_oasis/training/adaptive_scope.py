@@ -22,8 +22,8 @@ from PIL import Image, ImageDraw
 from torch import nn
 from torch.nn import functional as F
 
-from bridge_runtime import ProxyBridgeRuntime
-from evaluation.closed_loop import (
+from open_oasis.state_spine.runtime import ProxyBridgeRuntime
+from open_oasis.evaluation.closed_loop import (
     KEY_STAGES,
     ROOT,
     create_engine,
@@ -33,7 +33,7 @@ from evaluation.closed_loop import (
     run_episode,
     trajectory,
 )
-from evaluation.latent_reference import (
+from open_oasis.evaluation.latent_reference import (
     MAXIMUM_OUTSIDE_EFFECT_MAE,
     MINIMUM_DESTROYED_MAE_REDUCTION,
     REFERENCE_STRENGTH,
@@ -41,12 +41,12 @@ from evaluation.latent_reference import (
     latent_mask_from_patch,
     run_active,
 )
-from oasis_engine import SCALING, _load_state_dict_reporting
-from training.reference_corrector import (
+from open_oasis.oasis.engine import SCALING, _load_state_dict_reporting
+from open_oasis.training.reference_corrector import (
     MaskedLatentReferenceCorrector,
 )
-from vae import VAE_models
-from video_io import write_video
+from open_oasis.oasis.vae import VAE_models
+from open_oasis.presentation.video_io import write_video
 
 
 OUTPUT = ROOT / "outputs/visual_coupler_f02_adaptive_scope_seed_2026071502"

@@ -1,4 +1,4 @@
-"""Single source of truth for action, block, tool, item and hotbar semantics."""
+"""Single source of truth for State Spine action, block, tool, and item semantics."""
 
 ACTION_KEYS = [
     "inventory", "ESC", "hotbar.1", "hotbar.2", "hotbar.3", "hotbar.4",

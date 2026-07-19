@@ -18,8 +18,8 @@ import torch
 from PIL import Image
 from torch.nn import functional as F
 
-from bridge_runtime import ProxyBridgeRuntime
-from evaluation.closed_loop import (
+from open_oasis.state_spine.runtime import ProxyBridgeRuntime
+from open_oasis.evaluation.closed_loop import (
     CHECKPOINT,
     KEY_STAGES,
     ROOT,
@@ -33,9 +33,9 @@ from evaluation.closed_loop import (
     region_mae,
     trajectory,
 )
-from hybrid_renderer import HybridRenderer
-from video_io import write_video
-from voxel_schema import KEY_IDX
+from open_oasis.presentation.renderer import HybridRenderer
+from open_oasis.presentation.video_io import write_video
+from open_oasis.state_spine.voxel_schema import KEY_IDX
 
 
 OUTPUT = ROOT / "outputs/visual_coupler_f02_latent_reference_pilot"

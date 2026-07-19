@@ -7,7 +7,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from bridge_state import (
+from open_oasis.state_spine.state import (
     BRIDGE_STATE_SCHEMA_VERSION,
     FIELD_INDEX,
 )

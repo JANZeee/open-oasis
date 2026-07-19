@@ -1,4 +1,4 @@
-"""PyAV video I/O with a macOS-compatible H.264 output path."""
+"""PyAV video I/O for the presentation and evaluation layers."""
 from pathlib import Path
 
 import av

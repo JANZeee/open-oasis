@@ -9,9 +9,9 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from bridge_runtime import ProxyBridgeRuntime
-from evaluation.closed_loop import load_fixed_scene
-from evaluation.large_angle import (
+from open_oasis.state_spine.runtime import ProxyBridgeRuntime
+from open_oasis.evaluation.closed_loop import load_fixed_scene
+from open_oasis.evaluation.large_angle import (
     CAMERA_ACTION,
     CAMERA_DEGREES_PER_FRAME,
     VIDEO_FPS,
@@ -21,10 +21,10 @@ from evaluation.large_angle import (
     read_video_rgb,
     target_like_component,
 )
-from video_io import write_video
+from open_oasis.presentation.video_io import write_video
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 OUTPUT = ROOT / "outputs/visual_coupler_f02_multiseed_ablation_20260716"
 SEEDS = (2026071502, 2026071503, 2026071504)
 

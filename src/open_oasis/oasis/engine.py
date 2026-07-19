@@ -17,13 +17,13 @@
           (近似:留存帧的 K/V 仍含被丢帧的影响;质量目测无异,速度恒定)
 
 用法:
-    from oasis_engine import OasisEngine, make_action
+    from open_oasis.oasis.engine import OasisEngine, make_action
     eng = OasisEngine(context_frames=8, ddim_steps=6)
     eng.reset("sample_data/sample_image_0.png")
     frame = eng.step(make_action(forward=1, yaw=0.1))   # HxWx3 uint8
 
 自检(缓存路径 vs 官方全序列前向的数值等价):
-    .venv/bin/python oasis_engine.py --selftest
+    .venv/bin/python -m open_oasis.oasis.engine --selftest
 """
 import os
 import time
@@ -34,11 +34,11 @@ import torch
 from einops import rearrange
 from torch.nn import functional as F
 
-from dit import DiT_models
-from utils import ACTION_KEYS, sigmoid_beta_schedule, load_prompt
-from vae import VAE_models
-from state_condition_adapter import GatedStateConditionAdapter
-from spatial_state_adapter import (
+from .dit import DiT_models
+from .utils import ACTION_KEYS, sigmoid_beta_schedule, load_prompt
+from .vae import VAE_models
+from open_oasis.visual_coupler.state_condition import GatedStateConditionAdapter
+from open_oasis.visual_coupler.coupler import (
     GatedSpatialStateAdapter,
     MaskAwareTokenMixingInvariantSpatialStateAdapter,
     OBJECT_VISUAL_STATE_INDICES,
@@ -53,7 +53,7 @@ from spatial_state_adapter import (
     load_token_aware_spatial_adapter_checkpoint,
 )
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(os.environ.get("OPEN_OASIS_ROOT", Path.cwd())).resolve()
 KEY_IDX = {k: i for i, k in enumerate(ACTION_KEYS)}
 
 

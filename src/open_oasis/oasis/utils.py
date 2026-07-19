@@ -7,7 +7,7 @@ import math
 import torch
 from torch import nn
 from torchvision.io import read_image
-from video_io import read_video
+from open_oasis.presentation.video_io import read_video
 from torchvision.transforms.functional import resize
 from einops import rearrange
 from typing import Mapping, Sequence

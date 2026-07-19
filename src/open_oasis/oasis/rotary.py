@@ -1,5 +1,5 @@
 """
-Adapted from https://github.com/lucidrains/rotary-embedding-torch/blob/main/rotary_embedding_torch/rotary_embedding_torch.py
+Adapted from lucidrains/rotary-embedding-torch for the frozen OASIS stack.
 """
 
 from __future__ import annotations

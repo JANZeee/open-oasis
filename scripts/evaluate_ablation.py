@@ -26,7 +26,7 @@ def main() -> None:
         return
     check_base_weights(required=True, config_path=args.config)
     run(
-        "evaluation.large_angle",
+        "open_oasis.evaluation.large_angle",
         runtime_environment(
             args.config,
             OBJECT_MEMORY_TRANSPORT="0",
@@ -37,7 +37,7 @@ def main() -> None:
     )
     for variant in load_config(args.config)["ablation_variants"]:
         run(
-            "evaluation.large_angle",
+            "open_oasis.evaluation.large_angle",
             runtime_environment(
                 args.config,
                 OBJECT_MEMORY_TRANSPORT="1",
@@ -47,7 +47,7 @@ def main() -> None:
             ),
         )
     run(
-        "evaluation.attribution",
+        "open_oasis.evaluation.attribution",
         runtime_environment(args.config),
     )
 

@@ -1,0 +1,1 @@
+"""Deterministic authoritative interaction state."""

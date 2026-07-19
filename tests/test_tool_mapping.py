@@ -4,10 +4,14 @@ from pathlib import Path
 
 import numpy as np
 
-from hybrid_renderer import HybridRenderer
-from voxel_schema import (HOTBAR_ITEMS, KEY_IDX, hotbar_for_tool,
-                          tool_for_hotbar)
-from world_bridge import WorldBridge
+from open_oasis.presentation.renderer import HybridRenderer
+from open_oasis.state_spine.voxel_schema import (
+    HOTBAR_ITEMS,
+    KEY_IDX,
+    hotbar_for_tool,
+    tool_for_hotbar,
+)
+from open_oasis.state_spine.spine import WorldBridge
 
 
 ROOT = Path(__file__).resolve().parents[1]

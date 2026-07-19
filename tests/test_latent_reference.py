@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import torch
 
-from oasis_engine import OasisEngine
+from open_oasis.oasis.engine import OasisEngine
 
 
 def main() -> None:

@@ -28,6 +28,7 @@ def runtime_environment(
     config = load_config(config_path)
     environment = os.environ.copy()
     environment.update({
+        "OPEN_OASIS_ROOT": str(ROOT),
         "OASIS_CHECKPOINT": str(ROOT / config["base_weights"]["oasis"]),
         "OASIS_VAE_CHECKPOINT": str(ROOT / config["base_weights"]["vae"]),
     })
@@ -68,6 +69,13 @@ def check_base_weights(
 
 
 def run(module: str, environment: dict[str, str]) -> None:
+    environment = environment.copy()
+    source_root = str(ROOT / "src")
+    existing_path = environment.get("PYTHONPATH")
+    environment["PYTHONPATH"] = (
+        source_root if not existing_path
+        else source_root + os.pathsep + existing_path
+    )
     subprocess.run(
         [sys.executable, "-m", module],
         cwd=ROOT,

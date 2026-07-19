@@ -17,18 +17,18 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from evaluation.closed_loop import load_fixed_scene
-from evaluation.large_angle import (
+from open_oasis.evaluation.closed_loop import load_fixed_scene
+from open_oasis.evaluation.large_angle import (
     VIDEO_FPS,
     large_angle_trajectory,
     projected_pixel_reference,
     read_video_rgb,
 )
-from evaluation.multiseed import evaluate_path, spine_trace
-from video_io import write_video
+from open_oasis.evaluation.multiseed import evaluate_path, spine_trace
+from open_oasis.presentation.video_io import write_video
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 OUTPUT = ROOT / "outputs/visual_coupler_f02_attribution_ablation_20260717"
 BASE = ROOT / "outputs/visual_coupler_f02_large_angle_object_transport_pilot"
 CONDITION_DIRS = {

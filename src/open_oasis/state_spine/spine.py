@@ -11,8 +11,13 @@ from time import perf_counter
 
 import numpy as np
 
-from voxel_schema import (ACTION_KEYS, CORRECT_TOOL, KEY_IDX, hotbar_for_tool,
-                          tool_for_hotbar)
+from .voxel_schema import (
+    ACTION_KEYS,
+    CORRECT_TOOL,
+    KEY_IDX,
+    hotbar_for_tool,
+    tool_for_hotbar,
+)
 
 
 @dataclass

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import torch
 
-from spatial_state_adapter import (
+from open_oasis.visual_coupler.coupler import (
     MaskAwareTokenMixingInvariantSpatialStateAdapter,
     OBJECT_VISUAL_STATE_INDICES,
     RowwiseSceneCompletionVisualCoupler,

@@ -71,12 +71,16 @@ python scripts/evaluate_ablation.py
 ```text
 configs/          Canonical fixed-f02 configuration
 docs/             Method, reproducibility, data, results, and limitations
-evaluation/       Closed-loop, multiseed, and attribution evaluation
 reproduction/     Small checkpoints, fixed-f02 inputs, reports, and demo
 scripts/          User-facing commands
 tests/            Lightweight contracts and tiny fixtures
-training/         Two retained auxiliary training components
-*.py              OASIS, State Spine, Visual Coupler, and rendering core
+src/open_oasis/   Installable source package
+  oasis/          Frozen OASIS model and inference
+  state_spine/    Deterministic interaction state
+  visual_coupler/ Lightweight state-to-visual coupling
+  presentation/   HUD and video utilities
+  evaluation/     Closed-loop, multiseed, and attribution evaluation
+  training/       Two retained auxiliary training components
 ```
 
 The complete experiment history is preserved separately on the

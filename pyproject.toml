@@ -27,23 +27,10 @@ dependencies = [
 test = ["pytest>=8"]
 
 [tool.setuptools]
-packages = ["evaluation", "training"]
-py-modules = [
-  "attention",
-  "bridge_runtime",
-  "bridge_state",
-  "dit",
-  "hybrid_renderer",
-  "oasis_engine",
-  "rotary_embedding_torch",
-  "spatial_state_adapter",
-  "state_condition_adapter",
-  "utils",
-  "vae",
-  "video_io",
-  "voxel_schema",
-  "world_bridge",
-]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.pytest.ini_options]
 addopts = "-ra"

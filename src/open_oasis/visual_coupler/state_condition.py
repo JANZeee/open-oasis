@@ -1,7 +1,10 @@
 """Low-cost, zero-gated structured-state conditioning for the Oasis DiT."""
 import torch
 from torch import nn
-from bridge_state import BRIDGE_STATE_SCHEMA_VERSION, bridge_state_vector
+from open_oasis.state_spine.state import (
+    BRIDGE_STATE_SCHEMA_VERSION,
+    bridge_state_vector,
+)
 
 
 class GatedStateConditionAdapter(nn.Module):

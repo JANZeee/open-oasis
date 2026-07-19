@@ -23,14 +23,14 @@ import numpy as np
 import torch
 from PIL import Image
 
-from bridge_runtime import ProxyBridgeRuntime
-from hybrid_renderer import HybridRenderer, HybridUIState
-from oasis_engine import OasisEngine
-from video_io import write_video
-from voxel_schema import KEY_IDX
+from open_oasis.state_spine.runtime import ProxyBridgeRuntime
+from open_oasis.presentation.renderer import HybridRenderer, HybridUIState
+from open_oasis.oasis.engine import OasisEngine
+from open_oasis.presentation.video_io import write_video
+from open_oasis.state_spine.voxel_schema import KEY_IDX
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 REPRODUCTION_ROOT = ROOT / "reproduction/fixed_f02"
 SOURCE = REPRODUCTION_ROOT / "data"
 CHECKPOINT = ROOT / os.environ.get(

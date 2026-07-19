@@ -11,7 +11,7 @@ from time import perf_counter
 import cv2
 import numpy as np
 
-from voxel_schema import HOTBAR_ITEMS
+from open_oasis.state_spine.voxel_schema import HOTBAR_ITEMS
 
 
 @dataclass

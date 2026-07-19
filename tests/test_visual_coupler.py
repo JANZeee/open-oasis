@@ -6,8 +6,8 @@ from pathlib import Path
 
 import torch
 
-from dit import DiT
-from spatial_state_adapter import (
+from open_oasis.oasis.dit import DiT
+from open_oasis.visual_coupler.coupler import (
     GatedSpatialStateAdapter,
     load_spatial_adapter_checkpoint,
     save_spatial_adapter_checkpoint,

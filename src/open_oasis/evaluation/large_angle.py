@@ -22,8 +22,8 @@ import torch
 from PIL import Image, ImageDraw
 from torch.nn import functional as F
 
-from bridge_runtime import ProxyBridgeRuntime
-from evaluation.closed_loop import (
+from open_oasis.state_spine.runtime import ProxyBridgeRuntime
+from open_oasis.evaluation.closed_loop import (
     ROOT,
     _ui_state,
     action,
@@ -32,16 +32,16 @@ from evaluation.closed_loop import (
     load_fixed_scene,
     projected_patch_mask,
 )
-from evaluation.latent_reference import (
+from open_oasis.evaluation.latent_reference import (
     REFERENCE_STRENGTH,
     destroyed_prompt_path,
     latent_mask_from_patch,
 )
-from hybrid_renderer import HybridRenderer
-from training.adaptive_scope import BoundedAdaptiveReferenceScope
-from training.reference_corrector import MaskedLatentReferenceCorrector
-from video_io import write_video
-from voxel_schema import KEY_IDX
+from open_oasis.presentation.renderer import HybridRenderer
+from open_oasis.training.adaptive_scope import BoundedAdaptiveReferenceScope
+from open_oasis.training.reference_corrector import MaskedLatentReferenceCorrector
+from open_oasis.presentation.video_io import write_video
+from open_oasis.state_spine.voxel_schema import KEY_IDX
 
 
 DESTROYED_KEYFRAME_RECALL = os.environ.get(

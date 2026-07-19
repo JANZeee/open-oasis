@@ -20,7 +20,7 @@ from PIL import Image
 from torch import nn
 from torch.nn import functional as F
 
-from evaluation.closed_loop import (
+from open_oasis.evaluation.closed_loop import (
     CHECKPOINT,
     KEY_STAGES,
     ROOT,
@@ -29,7 +29,7 @@ from evaluation.closed_loop import (
     load_fixed_scene,
     region_mae,
 )
-from evaluation.latent_reference import (
+from open_oasis.evaluation.latent_reference import (
     BASELINE_OUTPUT,
     MAXIMUM_OUTSIDE_EFFECT_MAE,
     MINIMUM_DESTROYED_MAE_REDUCTION,
@@ -38,9 +38,9 @@ from evaluation.latent_reference import (
     latent_mask_from_patch,
     run_active,
 )
-from oasis_engine import SCALING, _load_state_dict_reporting
-from vae import VAE_models
-from video_io import write_video
+from open_oasis.oasis.engine import SCALING, _load_state_dict_reporting
+from open_oasis.oasis.vae import VAE_models
+from open_oasis.presentation.video_io import write_video
 
 
 OUTPUT = ROOT / "outputs/visual_coupler_f02_reference_corrector_pilot"

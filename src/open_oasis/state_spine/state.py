@@ -1,4 +1,4 @@
-"""Versioned 64-D contract between WorldBridge and the Oasis state adapter."""
+"""Versioned 64-D contract between State Spine and the Visual Coupler."""
 from dataclasses import dataclass
 from typing import Any
 

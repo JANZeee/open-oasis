@@ -5,11 +5,16 @@ from pathlib import Path
 
 import numpy as np
 
-from bridge_state import (BRIDGE_STATE_DIM, BRIDGE_STATE_SCHEMA_VERSION,
-                          BRIDGE_STATE_V1_FIELDS, BridgeStateV1, FIELD_INDEX,
-                          schema_manifest)
-from voxel_schema import KEY_IDX
-from world_bridge import BridgeEvent, BridgeResult, WorldBridge
+from open_oasis.state_spine.state import (
+    BRIDGE_STATE_DIM,
+    BRIDGE_STATE_SCHEMA_VERSION,
+    BRIDGE_STATE_V1_FIELDS,
+    BridgeStateV1,
+    FIELD_INDEX,
+    schema_manifest,
+)
+from open_oasis.state_spine.voxel_schema import KEY_IDX
+from open_oasis.state_spine.spine import BridgeEvent, BridgeResult, WorldBridge
 
 
 ROOT = Path(__file__).resolve().parents[1]

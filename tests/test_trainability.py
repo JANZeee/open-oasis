@@ -4,10 +4,12 @@ from pathlib import Path
 
 import torch
 
-from bridge_state import BRIDGE_STATE_SCHEMA_VERSION
-from state_condition_adapter import (GatedStateConditionAdapter,
-                                     load_adapter_checkpoint,
-                                     save_adapter_checkpoint)
+from open_oasis.state_spine.state import BRIDGE_STATE_SCHEMA_VERSION
+from open_oasis.visual_coupler.state_condition import (
+    GatedStateConditionAdapter,
+    load_adapter_checkpoint,
+    save_adapter_checkpoint,
+)
 
 
 def grad_norm(parameters):

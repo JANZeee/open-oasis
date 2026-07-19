@@ -26,7 +26,7 @@ def main() -> None:
             + ("present" if weights_present else "not downloaded"))
         return
     run(
-        "evaluation.large_angle",
+        "open_oasis.evaluation.large_angle",
         runtime_environment(
             args.config,
             OBJECT_MEMORY_TRANSPORT="1",

@@ -41,7 +41,7 @@ def main() -> None:
     for seed in load_config(args.config)["multiseed"]:
         shared = {"LARGE_ANGLE_SEED": str(seed), "LARGE_ANGLE_ABLATION": "full"}
         run(
-            "evaluation.large_angle",
+            "open_oasis.evaluation.large_angle",
             runtime_environment(
                 args.config,
                 **shared,
@@ -50,7 +50,7 @@ def main() -> None:
             ),
         )
         run(
-            "evaluation.large_angle",
+            "open_oasis.evaluation.large_angle",
             runtime_environment(
                 args.config,
                 **shared,
@@ -59,7 +59,7 @@ def main() -> None:
             ),
         )
     run(
-        "evaluation.multiseed",
+        "open_oasis.evaluation.multiseed",
         runtime_environment(args.config),
     )
 

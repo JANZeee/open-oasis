@@ -3,9 +3,9 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from bridge_state import BridgeStateV1
-from voxel_schema import ACTION_KEYS, KEY_IDX
-from world_bridge import BridgeResult, WorldBridge
+from .state import BridgeStateV1
+from .voxel_schema import ACTION_KEYS, KEY_IDX
+from .spine import BridgeResult, WorldBridge
 
 
 SUPPORTED_PROXY_ACTIONS = {
