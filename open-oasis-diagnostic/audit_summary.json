@@ -1,0 +1,16 @@
+{
+  "audit_date": "2026-07-10",
+  "zip_sha256": "60f2b5cf183ac8234e32183bea68a065117aa0f3d5110656b8b1430d6a7b7eb9",
+  "files_total": 84,
+  "unique_non_bytecode_content_files": 60,
+  "model_parameters": {
+    "dit": 607943792,
+    "vae": 229246160,
+    "total": 837189952,
+    "fp32_weights_gib": 3.1188,
+    "kv_cache_per_frame_mib_fp32": 18.0,
+    "kv_cache_ctx8_mib_fp32": 144.0
+  },
+  "execution_limit": "No end-to-end rollout: checkpoints/default actions/raw outputs absent; audit environment is Linux CPU and lacks several project dependencies.",
+  "immediate_decision": "Ship memory OFF by default; rebuild a paired-noise, pose-verified, deployment-identical baseline before further memory tuning."
+}

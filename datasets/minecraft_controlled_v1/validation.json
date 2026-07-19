@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "dataset": "/Users/jiangziyue/Experiments/open-oasis/datasets/minecraft_controlled_v1",
+  "statistics": {
+    "episodes": 12,
+    "counterfactual_groups": 4,
+    "source_ticks": 2880,
+    "rgb_observations": 948,
+    "rgb_drops": 0,
+    "destroy_events": 4,
+    "visual_transient_observations": 18,
+    "state_supervision_eligible_observations": 636,
+    "rgb_bytes": 236411029,
+    "splits": {
+      "train": 6,
+      "validation": 3,
+      "test": 3
+    },
+    "scenario_counts": {
+      "break_revisit": 4,
+      "no_attack_revisit": 4,
+      "attack_miss": 4
+    }
+  },
+  "pair_metrics": {
+    "variant_0": {
+      "no_attack_vs_attack_miss_mean_mae": 0.0016357902601969057,
+      "break_vs_no_attack_pre_event_mean_mae": 0.0039493634259259265,
+      "break_vs_no_attack_visible_stable_mean_mae": 1.2691905381944444,
+      "break_vs_no_attack_out_of_view_mean_mae": 0.00031580687830687825
+    },
+    "variant_1": {
+      "no_attack_vs_attack_miss_mean_mae": 0.0019301966127519927,
+      "break_vs_no_attack_pre_event_mean_mae": 0.00427318431712963,
+      "break_vs_no_attack_visible_stable_mean_mae": 1.3047365244708995,
+      "break_vs_no_attack_out_of_view_mean_mae": 0.004848024515993266
+    },
+    "variant_2": {
+      "no_attack_vs_attack_miss_mean_mae": 0.002617920036333802,
+      "break_vs_no_attack_pre_event_mean_mae": 0.003011642156862745,
+      "break_vs_no_attack_visible_stable_mean_mae": 1.3050708486519607,
+      "break_vs_no_attack_out_of_view_mean_mae": 0.0016039299242424242
+    },
+    "variant_3": {
+      "no_attack_vs_attack_miss_mean_mae": 0.00221967665846226,
+      "break_vs_no_attack_pre_event_mean_mae": 0.004867238562091503,
+      "break_vs_no_attack_visible_stable_mean_mae": 1.2897649468315973,
+      "break_vs_no_attack_out_of_view_mean_mae": 0.00413672504025765
+    }
+  },
+  "checks": {
+    "dataset_status_honest": true,
+    "complete_counterfactual_grid": true,
+    "episode_counts": true,
+    "scenario_balance": true,
+    "zero_rgb_drops": true,
+    "image_hash_integrity": true,
+    "voxel_hash_integrity": true,
+    "scenario_state_outcomes": true,
+    "transient_policy_exact": true,
+    "splits_cover_once": true,
+    "counterfactual_group_not_split": true,
+    "paired_ticks_and_cameras_exact": true,
+    "causal_pixel_contrast": true,
+    "limitations_explicit": true
+  }
+}

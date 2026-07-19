@@ -1,0 +1,92 @@
+{
+  "schema_version": 3,
+  "dataset_id": "minecraft_controlled_v3",
+  "status": "ADAPTER_ENGINEERING_BATCH_READY_NOT_RESEARCH_GRADE",
+  "episodes": 96,
+  "counterfactual_groups": 32,
+  "scenarios": [
+    "break_revisit",
+    "no_attack_revisit",
+    "attack_miss"
+  ],
+  "target_block_ids": [
+    "minecraft:dirt",
+    "minecraft:grass_block",
+    "minecraft:oak_log",
+    "minecraft:stone"
+  ],
+  "action_keys": [
+    "inventory",
+    "ESC",
+    "hotbar.1",
+    "hotbar.2",
+    "hotbar.3",
+    "hotbar.4",
+    "hotbar.5",
+    "hotbar.6",
+    "hotbar.7",
+    "hotbar.8",
+    "hotbar.9",
+    "forward",
+    "back",
+    "left",
+    "right",
+    "cameraX",
+    "cameraY",
+    "jump",
+    "sneak",
+    "sprint",
+    "swapHands",
+    "attack",
+    "use",
+    "pickItem",
+    "drop"
+  ],
+  "split_policy": {
+    "unit": "complete counterfactual group",
+    "train_pool_groups": 24,
+    "formal_holdout_groups": 8,
+    "lock_time": "before collection and before any v3 model training",
+    "balance": "two formal holdout groups per material",
+    "warning": "all arenas share one flat world seed and scripted protocol; this is controlled compositional, not natural-world, generalization"
+  },
+  "state_supervision_policy": {
+    "eligible_phase": "stable_revisit only",
+    "reason": "Minecraft destruction particles persist beyond a fixed short tick window; training uses the clean post-exit revisit state",
+    "all_other_phases": "retained as raw observations but excluded from stable state loss"
+  },
+  "mask_policy": {
+    "type": "counterfactual target-change mask",
+    "derivation": "majority of max-channel RGB differences >16 across paired destroyed/intact stable-revisit frames",
+    "warning": "not a Minecraft-native semantic or instance mask"
+  },
+  "visibility_policy": {
+    "confidently_in_view_angle_max_deg": 50.0,
+    "confidently_out_of_view_angle_min_deg": 70.0,
+    "ambiguous_band_deg": [
+      50.0,
+      70.0
+    ]
+  },
+  "provenance": {
+    "source": "real Minecraft Java 26.2 integrated-server rendering via isolated Fabric Loom client",
+    "authentication": "offline development session; official Launcher parity separately validated",
+    "world_seed": 20260713,
+    "world_seed_policy": "fixed because flat-world seed changes do not add visible geometry",
+    "world_reset": "fresh recursive copy of read-only baseline before every episode",
+    "official_save_touched": false,
+    "redistribution": "not granted; local research artifact",
+    "privacy": "no account/token/name/UUID/chat/server fields"
+  },
+  "known_limitations": [
+    "single fixed flat-world seed with four scripted arena layouts",
+    "scripted trajectories rather than natural human control",
+    "derived camera action, not raw mouse delta",
+    "no depth buffer",
+    "counterfactual RGB mask rather than native semantic or instance mask",
+    "client-observed integrated-server voxel state rather than a server event hook",
+    "four target block classes and 32 controlled groups; insufficient for publication-level claims",
+    "stable supervision focuses on post-revisit states and does not teach persistent partial damage",
+    "mask centers cover the central 30.5% of image width and 19.9% of image height, not full-frame spatial generalization"
+  ]
+}

@@ -19,6 +19,26 @@ __pycache__/
 *.pyc
 .cache/
 .DS_Store
+tmp/
+
+# ── 本地归档 / 重复快照 ──
+open-oasis-clean/
+open-oasis-review-0710/
+
+# ── Minecraft Recorder Fabric 本地构建 / 独立运行目录 ──
+minecraft_recorder_mod/.gradle/
+minecraft_recorder_mod/build/
+minecraft_recorder_mod/run/
+minecraft_recorder_mod/official_run/
+minecraft_recorder_mod/.idea/
+minecraft_recorder_mod/*.iml
+datasets/minecraft_pilot_v1/episodes/*/rgb/
+datasets/minecraft_controlled_v1/episodes/*/rgb/
+datasets/minecraft_controlled_v2/episodes/*/rgb/
+datasets/minecraft_controlled_v3/episodes/*/rgb/
+datasets/minecraft_pilot_v1/episodes/*/rgb/
+datasets/**/episodes/*/latents/
+datasets/**/episodes/*/cache/
 
 # ── 采样数据(录像+动作,较大且非本项目产出)──
 sample_data/*.mp4

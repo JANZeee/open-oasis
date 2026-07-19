@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "episodes": 36,
+  "total_frames": 1152,
+  "compressed_mb": 1.32,
+  "splits": {
+    "train": 18,
+    "val": 9,
+    "test": 9
+  },
+  "counterfactual_triplets": 12,
+  "temporal_alignment": "action[t] transitions state[t] to state[t+1]"
+}

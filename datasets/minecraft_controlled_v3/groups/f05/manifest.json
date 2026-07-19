@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "group_id": "f05",
+  "arena_variant": 0,
+  "replicate": 1,
+  "split_role": "formal_holdout",
+  "target_block_id": "minecraft:stone",
+  "target_block_pos": [
+    5,
+    -59,
+    32
+  ],
+  "camera_variant": 0,
+  "revisit_yaw_offset_deg": 18.0,
+  "revisit_pitch_offset_deg": 8.0,
+  "status": "PASS",
+  "validated_at_utc": "2026-07-14T06:49:26.047123+00:00",
+  "mask_path": "counterfactual_target_mask.png",
+  "mask_sha256": "bf28ea42a30d1e0dc2f98e431c9923abc25aac8c8d410a94cc18456c6b97e331",
+  "mask_semantics": "majority high-amplitude RGB difference between paired destroyed and intact stable-revisit frames; not a native semantic or instance mask",
+  "difference_threshold_max_channel": 16,
+  "majority_votes_required": 9,
+  "source_stable_ticks": [
+    189,
+    192,
+    195,
+    198,
+    201,
+    204,
+    207,
+    210,
+    213,
+    216,
+    219,
+    222,
+    225,
+    228,
+    231,
+    234,
+    237
+  ],
+  "mask_bbox_xyxy": [
+    174,
+    97,
+    278,
+    192
+  ],
+  "mask_pixels": 9091,
+  "mask_fraction": 0.03945746527777778,
+  "source_group_report": "outputs/minecraft_collection_v3/group_reports/f05.json"
+}

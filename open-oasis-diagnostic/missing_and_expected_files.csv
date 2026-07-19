@@ -1,0 +1,20 @@
+﻿path_or_class,role,status
+oasis500m.pt,required default DiT checkpoint,missing
+vit-l-20.pt,required default VAE checkpoint,missing
+oasis500m.safetensors,official-format optional DiT checkpoint,missing
+vit-l-20.safetensors,official-format optional VAE checkpoint,missing
+sample_data/sample_actions_0.one_hot_actions.pt,default action stream for generate_mps.py/dream_nature.py,missing
+custom_actions/explore.one_hot_actions.pt,VS Code launch target,missing
+custom_actions/look_back.one_hot_actions.pt,VS Code launch target,missing
+requirements.txt or pyproject.toml/lockfile,reproducible dependency specification,missing
+training script/config/optimizer state,project-local training pipeline,missing
+dataset manifest/splits/provenance/license,training/evaluation data lineage,missing
+checkpoint manifest/version/hash,weight compatibility and integrity,missing
+tests/CI,regression and platform verification,missing
+outputs/benchmark_interactive.json,raw benchmark cited in INTERACTIVE.md,missing
+outputs/rollouts/*/metrics.json,raw long-rollout metrics cited in LONGHORIZON.md,missing
+outputs/rollouts/*/config.json,raw experiment configs,missing
+outputs/rollouts/*/rollout.mp4,raw rollout videos,missing
+outputs/diag_20260707/*,memory mis-injection diagnostic artifacts,missing
+outputs/drift_* / context_noise_compare.png / lookback*_check.png,raw/derived comparison outputs cited in docs,missing
+.git history/commit id,source provenance and exact revision,missing from archive

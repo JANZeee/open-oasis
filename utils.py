@@ -90,6 +90,17 @@ def load_prompt(path, video_offset=None, n_prompt_frames=1):
     if path.lower().split(".")[-1] in IMAGE_EXTENSIONS:
         print("prompt is image; ignoring video_offset and n_prompt_frames")
         prompt = read_image(path)
+        if prompt.shape[0] == 4:
+            # Minecraft recorder PNGs are opaque RGBA. Dropping an actually
+            # transparent alpha channel would silently change the image, so
+            # only the unambiguous opaque case is accepted.
+            if not torch.all(prompt[3] == 255):
+                raise ValueError(
+                    "transparent RGBA prompts must be composited to RGB explicitly")
+            prompt = prompt[:3]
+        if prompt.shape[0] != 3:
+            raise ValueError(
+                f"image prompt must have 3 RGB channels, got {prompt.shape[0]}")
         # add frame dimension
         prompt = rearrange(prompt, "c h w -> 1 c h w")
     elif path.lower().split(".")[-1] in VIDEO_EXTENSIONS:
@@ -100,6 +111,8 @@ def load_prompt(path, video_offset=None, n_prompt_frames=1):
         prompt = rearrange(prompt, "t h w c -> t c h w")
     else:
         raise ValueError(f"unrecognized prompt file extension; expected one in {IMAGE_EXTENSIONS} or {VIDEO_EXTENSIONS}")
+    if prompt.shape[1] != 3:
+        raise ValueError(f"prompt must have 3 RGB channels, got {prompt.shape[1]}")
     assert prompt.shape[0] == n_prompt_frames, f"input prompt {path} had less than n_prompt_frames={n_prompt_frames} frames"
     prompt = resize(prompt, (360, 640))
     # add batch dimension

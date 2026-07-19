@@ -1,0 +1,16 @@
+﻿文件/模块,修改建议,优先级
+play_oasis.py,默认关闭 memory；不强制 smooth；统一 EngineConfig；保存 manifest,P0
+oasis_engine.py,RNG分流；reproject语义；严格权重加载；pose时序；telemetry；periodic recache,P0
+oasis_engine.py::_mem_kv_for,独立cache；真实历史action；确定性memory token；最好弃用raw K/V,P0
+oasis_engine.py::_retrieve_memory,departure/return、TTL、streak cap、cooldown、置信度和fail-open,P0
+eval_rollout.py,与部署同配置；多seed/prompt；保存逐帧telemetry；更换主指标,P0
+eval_spin.py,真实pose闭环；拒绝未知字段；取消未校准综合分,P0
+diag_onoff_grid.py,严格配对噪声；创建目录；保存noise hash,P0
+generate.py,统一PyAV/video_io与checkpoint loader,P1
+sweep_spin.py / exp_memory_revisit.py,MPS guard；真实pose；统一artifact目录,P1
+config.py（新增）,强类型配置、范围验证、序列化、统一build_engine,P0
+checkpoint_io.py（新增）,pt/safetensors严格加载、SHA-256、版本manifest,P0
+telemetry.py（新增）,latent/KV/flow/action/latency健康度记录,P1
+dataset/recorder.py（新增）,同步RGB、action、true pose、world state、timestamp,P0
+train_adapter.py（新增）,pose-aware memory adapter + self-generated rollout,P1
+tests/（新增）,cache、RNG、schedule、loader、platform、memory negative regression,P0

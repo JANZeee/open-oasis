@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "group_id": "f22",
+  "arena_variant": 2,
+  "replicate": 0,
+  "split_role": "train_pool",
+  "target_block_id": "minecraft:oak_log",
+  "target_block_pos": [
+    6,
+    -59,
+    32
+  ],
+  "camera_variant": 1,
+  "revisit_yaw_offset_deg": -6.0,
+  "revisit_pitch_offset_deg": 8.0,
+  "status": "PASS",
+  "validated_at_utc": "2026-07-14T07:14:00.969129+00:00",
+  "mask_path": "counterfactual_target_mask.png",
+  "mask_sha256": "f980afd42dbb6d9a0ecfeb11e7d9961c9694347fdd9d9d50566a63ae8cae6ad4",
+  "mask_semantics": "majority high-amplitude RGB difference between paired destroyed and intact stable-revisit frames; not a native semantic or instance mask",
+  "difference_threshold_max_channel": 16,
+  "majority_votes_required": 8,
+  "source_stable_ticks": [
+    192,
+    195,
+    198,
+    201,
+    204,
+    207,
+    210,
+    213,
+    216,
+    219,
+    222,
+    225,
+    228,
+    231,
+    234,
+    237
+  ],
+  "mask_bbox_xyxy": [
+    298,
+    102,
+    394,
+    188
+  ],
+  "mask_pixels": 7313,
+  "mask_fraction": 0.03174045138888889,
+  "source_group_report": "outputs/minecraft_collection_v3/group_reports/f22.json"
+}

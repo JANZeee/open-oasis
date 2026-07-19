@@ -1,0 +1,44 @@
+{
+  "train": [
+    "scene00_break",
+    "scene00_wrong_tool",
+    "scene00_no_attack",
+    "scene01_break",
+    "scene01_wrong_tool",
+    "scene01_no_attack",
+    "scene02_break",
+    "scene02_wrong_tool",
+    "scene02_no_attack",
+    "scene03_break",
+    "scene03_wrong_tool",
+    "scene03_no_attack",
+    "scene04_break",
+    "scene04_wrong_tool",
+    "scene04_no_attack",
+    "scene05_break",
+    "scene05_wrong_tool",
+    "scene05_no_attack"
+  ],
+  "val": [
+    "scene06_break",
+    "scene06_wrong_tool",
+    "scene06_no_attack",
+    "scene07_break",
+    "scene07_wrong_tool",
+    "scene07_no_attack",
+    "scene08_break",
+    "scene08_wrong_tool",
+    "scene08_no_attack"
+  ],
+  "test": [
+    "scene09_break",
+    "scene09_wrong_tool",
+    "scene09_no_attack",
+    "scene10_break",
+    "scene10_wrong_tool",
+    "scene10_no_attack",
+    "scene11_break",
+    "scene11_wrong_tool",
+    "scene11_no_attack"
+  ]
+}

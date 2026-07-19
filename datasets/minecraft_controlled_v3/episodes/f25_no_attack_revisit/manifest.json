@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "episode_id": "f25_no_attack_revisit",
+  "group_id": "f25",
+  "scenario": "no_attack_revisit",
+  "split": "train_pool",
+  "arena_variant": 3,
+  "camera_variant": 1,
+  "target_block_id": "minecraft:grass_block",
+  "target_block_pos": [
+    5,
+    -59,
+    31
+  ],
+  "revisit_yaw_offset_deg": -18.0,
+  "revisit_pitch_offset_deg": 8.0,
+  "transitions": 79,
+  "source_ticks": 240,
+  "rgb_drops": 0,
+  "destroy_events": 0,
+  "break_visual_transient_observations": 0,
+  "state_supervision_eligible_observations": 16,
+  "source_session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260714T071733.465Z",
+  "source_validation_report": "outputs/minecraft_collection_v3/reports/f25_no_attack_revisit.json",
+  "source_group_validation_report": "outputs/minecraft_collection_v3/group_reports/f25.json",
+  "source_manifest_identity": {
+    "controlled_group_id": "f25",
+    "controlled_arena_variant": 3,
+    "controlled_target_block_id": "minecraft:grass_block",
+    "controlled_target_block_pos": [
+      5,
+      -59,
+      31
+    ]
+  },
+  "source_hashes_sha256": {
+    "manifest.json": "e523be8e8c6ddd5514c4394a6a606fc5e5ffc0a87c9c8b63f0f8c46af2065cf8",
+    "ticks.jsonl": "1e82a0974e653b5175e5cd8634dc30846809c22fc4d8282eb816f1bdb65c59ce",
+    "frames.jsonl": "04ef6f91f70e3e55e0998a297ea265a8692a9af4be9afc8ad2c36606d005d94d",
+    "rgb.jsonl": "6f9135563b0709df745a77a2de141e42ae0b0cf9e094d2c1f79a96381a23acb0",
+    "rgb_drops.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

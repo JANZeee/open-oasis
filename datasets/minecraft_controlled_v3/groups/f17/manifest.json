@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "group_id": "f17",
+  "arena_variant": 2,
+  "replicate": 1,
+  "split_role": "formal_holdout",
+  "target_block_id": "minecraft:grass_block",
+  "target_block_pos": [
+    6,
+    -59,
+    32
+  ],
+  "camera_variant": 0,
+  "revisit_yaw_offset_deg": 18.0,
+  "revisit_pitch_offset_deg": -2.0,
+  "status": "PASS",
+  "validated_at_utc": "2026-07-14T07:06:44.937054+00:00",
+  "mask_path": "counterfactual_target_mask.png",
+  "mask_sha256": "4656859c112e0d79531b64e6933534fc9b174656a1140ba9c38f0d5c216f5591",
+  "mask_semantics": "majority high-amplitude RGB difference between paired destroyed and intact stable-revisit frames; not a native semantic or instance mask",
+  "difference_threshold_max_channel": 16,
+  "majority_votes_required": 9,
+  "source_stable_ticks": [
+    189,
+    192,
+    195,
+    198,
+    201,
+    204,
+    207,
+    210,
+    213,
+    216,
+    219,
+    222,
+    225,
+    228,
+    231,
+    234,
+    237
+  ],
+  "mask_bbox_xyxy": [
+    180,
+    149,
+    281,
+    233
+  ],
+  "mask_pixels": 8119,
+  "mask_fraction": 0.03523871527777778,
+  "source_group_report": "outputs/minecraft_collection_v3/group_reports/f17.json"
+}

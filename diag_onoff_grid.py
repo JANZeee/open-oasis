@@ -4,9 +4,12 @@
   若 OFF 也乱 → 是模型转不动圈后自身漂移,记忆非主因。
 同时输出 ON 相对 OFF 基线的逐帧 SSIM(记忆让画面偏离无记忆生成多少)。
 """
+import os
 import cv2, numpy as np, torch
 from oasis_engine import make_action
 from eval_spin import build, _ssim
+
+os.makedirs("outputs", exist_ok=True)
 
 YAW = 0.3; N = 66; SETTLE = 2
 SHOW = [0, 6, 12, 18, 21, 24, 30, 36, 42, 48, 54, 65]

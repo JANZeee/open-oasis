@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "group_id": "f29",
+  "arena_variant": 3,
+  "replicate": 1,
+  "split_role": "train_pool",
+  "target_block_id": "minecraft:stone",
+  "target_block_pos": [
+    5,
+    -59,
+    31
+  ],
+  "camera_variant": 3,
+  "revisit_yaw_offset_deg": 6.0,
+  "revisit_pitch_offset_deg": -2.0,
+  "status": "PASS",
+  "attempts": [
+    {
+      "status": "FAIL",
+      "warmup_ticks": 40,
+      "report_archive": "outputs/minecraft_collection_v3/failed_attempts/f29_2026-07-14T072622.716336_0000/group_report.json",
+      "error": "{\n  \"status\": \"FAIL\",\n  \"group_id\": \"f29\",\n  \"group\": {\n    \"group_id\": \"f29\",\n    \"arena_variant\": 3,\n    \"replicate\": 1,\n    \"split_role\": \"train_pool\",\n    \"target_block_id\": \"minecraft:stone\",\n    \"target_block_pos\": [\n      5,\n      -59,\n      31\n    ],\n    \"camera_variant\": 3,\n    \"revisit_yaw_offset_deg\": 6.0,\n    \"revisit_pitch_offset_deg\": -2.0,\n    \"status\": \"RUNNING\"\n  },\n  \"phase_policy\": {\n    \"destroy_tick\": 54,\n    \"first_fully_out_tick\": 104,\n    \"scripted_return_end_tick\": 188,\n    \"stable_revisit_start_tick\": 194,\n    \"unstable_handling\": \"retain raw frames; exclude destroy-through-return from stable state loss\"\n  },\n  \"metrics\": {\n    \"rgb_per_episode\": 79,\n    \"pre_event_mean_mae\": 0.03831180215141612,\n    \"pre_event_high_amplitude_fraction_max\": 0.011753472222222222,\n    \"fully_out_mean_mae\": 0.005583798812399356,\n    \"fully_out_high_amplitude_fraction_max\": 0.0,\n    \"no_attack_vs_attack_miss_mean_mae\": 0.010483473980309424,\n    \"stable_revisit_mean_mae\": 3.5707754629629633,\n    \"stable_to_pre_event_mae_ratio\": 93.20301480077926,\n    \"stable_revisit_observations\": 15,\n    \"stable_revisit_ticks\": [\n      195,\n      198,\n      201,\n      204,\n      207,\n      210,\n      213,\n      216,\n      219,\n      222,\n      225,\n      228,\n      231,\n      234,\n      237\n    ],\n    \"final_target_view_angle_deg\": 6.321677990566022,\n    \"mask_fraction_mean\": 0.06672743055555555,\n    \"mask_fraction_range\": [\n      0.06672743055555555,\n      0.06672743055555555\n    ],\n    \"mask_temporal_iou_mean\": 1.0,\n    \"mask_bbox_range\": [\n      [\n        216,\n        125,\n        347,\n        259\n      ],\n      [\n        216,\n        125,\n        347,\n        259\n      ],\n      [\n        216,\n        125,\n        347,\n        259\n      ],\n      [\n        216,\n        125,\n        347,\n        259\n      ],\n      [\n        216,\n        125,\n        347,\n        259\n      ],\n      [\n        216,\n        125,\n        347,\n        259\n      ],\n      [\n        216,\n        125,\n        347,\n        259\n      ],\n      [\n        216,\n        125,\n        347,\n        259\n      ],\n      [\n        216,\n        125,\n        347,\n        259\n      ],\n      [\n        216,\n        125,\n        347,\n        259\n      ],\n      [\n        216,\n        125,\n        347,\n        259\n      ],\n      [\n        216,\n        125,\n        347,\n        259\n      ],\n      [\n        216,\n        125,\n        347,\n        259\n      ],\n      [\n        216,\n        125,\n        347,\n        259\n      ],\n      [\n        216,\n        125,\n        347,\n        259\n      ]\n    ]\n  },\n  \"checks\": {\n    \"complete_pass_triplet\": true,\n    \"manifest_identity_exact\": true,\n    \"rgb_tick_schedule_exact\": true,\n    \"camera_sequence_exact\": true,\n    \"player_sequence_exact\": true,\n    \"exit_revisit_protocol_present\": true,\n    \"final_target_is_spatially_offset\": true,\n    \"pre_event_visual_match\": false,\n    \"fully_out_visual_match\": true,\n    \"negative_action_visual_match\": true,\n    \"stable_revisit_state_contrast\": true,\n    \"stable_revisit_states_correct\": true,\n    \"counterfactual_mask_nonempty_bounded\": true,\n    \"counterfactual_mask_temporally_stable\": true\n  }\n}\n",
+      "validated_at_utc": "2026-07-14T07:24:03.753741+00:00"
+    }
+  ],
+  "validated_at_utc": "2026-07-14T07:27:55.818661+00:00",
+  "mask_path": "counterfactual_target_mask.png",
+  "mask_sha256": "f9596d274d02651c75be8e995732b1cee60cfb94361a797b8ee7691ca97d12c8",
+  "mask_semantics": "majority high-amplitude RGB difference between paired destroyed and intact stable-revisit frames; not a native semantic or instance mask",
+  "difference_threshold_max_channel": 16,
+  "majority_votes_required": 8,
+  "source_stable_ticks": [
+    195,
+    198,
+    201,
+    204,
+    207,
+    210,
+    213,
+    216,
+    219,
+    222,
+    225,
+    228,
+    231,
+    234,
+    237
+  ],
+  "mask_bbox_xyxy": [
+    216,
+    125,
+    347,
+    259
+  ],
+  "mask_pixels": 15374,
+  "mask_fraction": 0.06672743055555555,
+  "source_group_report": "outputs/minecraft_collection_v3/group_reports/f29.json"
+}

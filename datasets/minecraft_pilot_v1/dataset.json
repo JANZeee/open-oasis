@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "dataset_id": "minecraft_pilot_v1",
+  "status": "PILOT_SINGLE_EPISODE_NOT_TRAIN_READY",
+  "purpose": "validate synchronized RGB/action/voxel/object-memory conversion",
+  "episodes": 1,
+  "split_policy": "unassigned; no train/validation/test claims with one world trajectory",
+  "action_keys": [
+    "inventory",
+    "ESC",
+    "hotbar.1",
+    "hotbar.2",
+    "hotbar.3",
+    "hotbar.4",
+    "hotbar.5",
+    "hotbar.6",
+    "hotbar.7",
+    "hotbar.8",
+    "hotbar.9",
+    "forward",
+    "back",
+    "left",
+    "right",
+    "cameraX",
+    "cameraY",
+    "jump",
+    "sneak",
+    "sprint",
+    "swapHands",
+    "attack",
+    "use",
+    "pickItem",
+    "drop"
+  ],
+  "action_semantics": {
+    "discrete": "max over client ticks since previous RGB observation",
+    "cameraX_cameraY": "sum of pose-derived yaw/pitch deltas in degrees",
+    "warning": "derived action proxy; not raw mouse delta or calibrated OASIS action"
+  },
+  "observation_semantics": "post-tick clean world RGB candidate without HUD/hand/text",
+  "voxel_semantics": "post-tick client view of integrated-server state; palette-compressed YZX",
+  "provenance": {
+    "source_type": "user-owned official Minecraft Java local single-player session",
+    "redistribution": "not granted; local research artifact",
+    "minecraft_version": "26.2",
+    "fabric_loader_version": "0.19.3",
+    "fabric_api_version": "0.154.2+26.2",
+    "recorder_version": "0.1.0",
+    "world_seed": 20260713,
+    "source_session": "minecraft_recorder_mod/official_run/oasis_recorder/sessions/session_20260713T045529.553Z",
+    "source_hashes_sha256": {
+      "manifest.json": "439879a6ea8d3ff00f9adb6c6ec7511f5d75c8e500f6211c15bcbad477827746",
+      "ticks.jsonl": "38b2787f8157b31a444e47129af39d194597a6ad9f59970aedfa860d3c9bc7d9",
+      "frames.jsonl": "35f75f0945ef909b48a47e0a387365593756a4d3c6e17b681df34d300e3d67d4",
+      "rgb.jsonl": "dd7d1a3b3fc37b56e729c9feefe345830f58bcee34618d47eaf9939213dc0c91",
+      "rgb_drops.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "post_session_world_sha256": "a60632c148cce9ec1bf87ade3b3b0468c472d531f630b64eb8247b9369e2cb98",
+    "privacy": "no account, token, player name/UUID, chat, or server fields"
+  },
+  "known_limitations": [
+    "single world, single interaction, no counterfactual control",
+    "no raw mouse delta; camera action is pose-derived",
+    "no depth, semantic mask, or instance mask",
+    "voxel truth is observed from the integrated-server client view, not a server event hook",
+    "target visibility is a conservative 50-degree view-angle approximation"
+  ]
+}

@@ -1,0 +1,93 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"oasis_recorder" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+
+	runs {
+		client {
+			def recorderScenario = project.findProperty('recorderScenario') ?: ''
+			runDir "run"
+			vmArg "-Doasis.recorder.enabled=true"
+			vmArg "-Doasis.recorder.scenario=${recorderScenario}"
+			vmArg "-Doasis.recorder.scenario_variant=${project.findProperty('recorderScenarioVariant') ?: '0'}"
+			vmArg "-Doasis.recorder.group_id=${project.findProperty('recorderGroupId') ?: 'legacy'}"
+			vmArg "-Doasis.recorder.arena_variant=${project.findProperty('recorderArenaVariant') ?: '0'}"
+			vmArg "-Doasis.recorder.layout_variant=${project.findProperty('recorderLayoutVariant') ?: '-1'}"
+			vmArg "-Doasis.recorder.scene_id=${project.findProperty('recorderSceneId') ?: 'legacy'}"
+			vmArg "-Doasis.recorder.scene_seed=${project.findProperty('recorderSceneSeed') ?: '0'}"
+			vmArg "-Doasis.recorder.blueprint_sha256=${project.findProperty('recorderBlueprintSha256') ?: 'legacy'}"
+			vmArg "-Doasis.recorder.scene_contract_sha256=${project.findProperty('recorderSceneContractSha256') ?: 'legacy'}"
+			vmArg "-Doasis.recorder.target_eye_distance=${project.findProperty('recorderTargetEyeDistance') ?: 'NaN'}"
+			vmArg "-Doasis.recorder.session_namespace=${project.findProperty('recorderSessionNamespace') ?: ''}"
+			vmArg "-Doasis.recorder.target_block_id=${project.findProperty('recorderTargetBlockId') ?: 'minecraft:grass_block'}"
+			vmArg "-Doasis.recorder.target_x=${project.findProperty('recorderTargetX') ?: '5'}"
+			vmArg "-Doasis.recorder.target_y=${project.findProperty('recorderTargetY') ?: '-60'}"
+			vmArg "-Doasis.recorder.target_z=${project.findProperty('recorderTargetZ') ?: '32'}"
+			vmArg "-Doasis.recorder.revisit_yaw_offset_deg=${project.findProperty('recorderRevisitYawOffsetDeg') ?: '0'}"
+			vmArg "-Doasis.recorder.revisit_pitch_offset_deg=${project.findProperty('recorderRevisitPitchOffsetDeg') ?: '0'}"
+			if (!recorderScenario) {
+				// Isolated metadata smoke test only. These switches are absent
+				// from both controlled collection and the official profile.
+				vmArg "-Doasis.recorder.smoke_look_down=true"
+				vmArg "-Doasis.recorder.smoke_attack=true"
+			}
+			vmArg "-Doasis.recorder.capture_rgb=true"
+			vmArg "-Doasis.recorder.rgb_interval_ticks=${project.findProperty('recorderRgbIntervalTicks') ?: '3'}"
+			vmArg "-Doasis.recorder.rgb_downscale=${project.findProperty('recorderRgbDownscale') ?: '2'}"
+			vmArg "-Doasis.recorder.max_ticks=${project.findProperty('recorderMaxTicks') ?: '0'}"
+			vmArg "-Doasis.recorder.warmup_ticks=${project.findProperty('recorderWarmupTicks') ?: '40'}"
+			programArg "--width"
+			programArg "640"
+			programArg "--height"
+			programArg "360"
+			programArg "--quickPlaySingleplayer"
+			programArg "OASIS_RECORDER_DEV"
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	inputs.property "version", project.version
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	from("../LICENSE") {
+		rename { "LICENSE_oasis-recorder" }
+	}
+}

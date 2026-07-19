@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "group_id": "f18",
+  "arena_variant": 2,
+  "replicate": 0,
+  "split_role": "train_pool",
+  "target_block_id": "minecraft:dirt",
+  "target_block_pos": [
+    6,
+    -59,
+    32
+  ],
+  "camera_variant": 3,
+  "revisit_yaw_offset_deg": 18.0,
+  "revisit_pitch_offset_deg": -2.0,
+  "status": "PASS",
+  "validated_at_utc": "2026-07-14T07:08:11.428322+00:00",
+  "mask_path": "counterfactual_target_mask.png",
+  "mask_sha256": "7e8b925169471965ac299e1a6702d152f33432121a211108783d282f94077ed1",
+  "mask_semantics": "majority high-amplitude RGB difference between paired destroyed and intact stable-revisit frames; not a native semantic or instance mask",
+  "difference_threshold_max_channel": 16,
+  "majority_votes_required": 8,
+  "source_stable_ticks": [
+    195,
+    198,
+    201,
+    204,
+    207,
+    210,
+    213,
+    216,
+    219,
+    222,
+    225,
+    228,
+    231,
+    234,
+    237
+  ],
+  "mask_bbox_xyxy": [
+    180,
+    149,
+    281,
+    233
+  ],
+  "mask_pixels": 8136,
+  "mask_fraction": 0.0353125,
+  "source_group_report": "outputs/minecraft_collection_v3/group_reports/f18.json"
+}

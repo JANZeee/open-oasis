@@ -57,7 +57,8 @@ def run(cfg):
              score=round(float(score), 2), events=e.mem_events)
     del e
     import gc; gc.collect()
-    torch.mps.empty_cache()
+    if torch.backends.mps.is_available():
+        torch.mps.empty_cache()
     return m, frames
 
 

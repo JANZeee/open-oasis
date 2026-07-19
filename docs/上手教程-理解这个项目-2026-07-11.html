@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>上手教程 · 理解这个项目的技术细节</title>
+<style>
+  :root {
+    --surface-1: #fcfcfb; --surface-2: #f4f3ee; --text-primary: #0b0b0b;
+    --text-secondary: #52514e; --text-muted: #898781; --grid: #e1e0d9;
+    --accent: #2a78d6; --ok: #1baf7a; --warn: #eda100; --bad: #e34948;
+    --code-bg: #f4f3ee; --code-fg: #24408e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface-1: #1a1a19; --surface-2: #232320; --text-primary: #f4f4f2;
+      --text-secondary: #c3c2b7; --text-muted: #898781; --grid: #33322f;
+      --accent: #4a94ea; --ok: #2bbf88; --warn: #d49a2a; --bad: #e66767;
+      --code-bg: #232320; --code-fg: #8fb3f5;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--surface-1); color: var(--text-primary);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.78; max-width: 940px; margin: 0 auto; padding: 44px 28px 96px;
+  }
+  header { border-bottom: 2px solid var(--text-primary); padding-bottom: 20px; margin-bottom: 8px; }
+  h1 { font-size: 27px; font-weight: 700; letter-spacing: -0.3px; }
+  .sub { color: var(--text-secondary); font-size: 14.5px; margin-top: 6px; }
+  h2 { font-size: 20px; font-weight: 680; margin: 46px 0 14px; padding-left: 11px;
+       border-left: 4px solid var(--accent); }
+  h3 { font-size: 16px; font-weight: 660; margin: 26px 0 8px; }
+  p, li { font-size: 14.8px; color: var(--text-primary); }
+  ul, ol { padding-left: 24px; margin: 8px 0 12px; }
+  li { margin: 5px 0; }
+  code { font-family: Menlo, Monaco, monospace; font-size: 13px;
+         background: var(--code-bg); color: var(--code-fg); padding: 1.5px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--grid); border-radius: 8px;
+        padding: 14px 16px; overflow-x: auto; margin: 12px 0; }
+  pre code { background: none; padding: 0; color: var(--text-primary); font-size: 12.5px; line-height: 1.6; }
+  .file { color: var(--accent); font-weight: 600; font-family: Menlo, Monaco, monospace; font-size: 12.5px; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 13.5px; }
+  th, td { border: 1px solid var(--grid); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 640; }
+  .callout { background: var(--surface-2); border-left: 4px solid var(--accent);
+             border-radius: 0 8px 8px 0; padding: 13px 17px; margin: 16px 0; font-size: 14px; }
+  .callout.ok { border-left-color: var(--ok); }
+  .callout.warn { border-left-color: var(--warn); }
+  .callout.bad { border-left-color: var(--bad); }
+  .callout .tag { font-weight: 700; font-size: 12.5px; text-transform: uppercase;
+                  letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+  .ok .tag { color: var(--ok); } .warn .tag { color: var(--warn); } .bad .tag { color: var(--bad); }
+  .accent .tag { color: var(--accent); }
+  .toc { background: var(--surface-2); border: 1px solid var(--grid); border-radius: 10px;
+         padding: 18px 24px; margin: 24px 0; }
+  .toc h3 { margin: 0 0 8px; font-size: 14px; color: var(--text-secondary);
+            text-transform: uppercase; letter-spacing: 0.6px; }
+  .toc ol { margin: 0; padding-left: 22px; }
+  .toc a { color: var(--accent); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .num { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .kbd { font-family: Menlo, monospace; font-size: 12px; background: var(--surface-2);
+         border: 1px solid var(--grid); border-radius: 4px; padding: 1px 6px; }
+  hr { border: none; border-top: 1px solid var(--grid); margin: 40px 0; }
+  .lead { font-size: 15.5px; color: var(--text-secondary); margin: 10px 0 4px; }
+  .footnote { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+  .step { background: var(--surface-2); border: 1px solid var(--grid); border-radius: 10px;
+          padding: 16px 20px; margin: 14px 0; }
+  .step .n { display: inline-block; background: var(--accent); color: #fff; font-weight: 700;
+             width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%;
+             font-size: 13px; margin-right: 8px; }
+  em { color: var(--text-secondary); }
+  strong { font-weight: 680; }
+</style>
+</head>
+<body>
+<header>
+  <h1>上手教程:读懂这个项目的技术细节</h1>
+  <div class="sub">open-oasis 本地推理 fork · 面向作者本人的学习路径 · 2026-07-11</div>
+</header>
+
+<p class="lead">这份教程不是通用扩散模型科普。它把这一路做的每件技术事,都锚定到<strong>你自己仓库里的真实文件、真实行号、真实实测数字</strong>——你可以边读边打开对应文件、边跑对应命令。目标是:读完后你能独立向别人解释"这个项目在干什么、为什么这么做",并知道下一步该自己动手学什么。</p>
+
+<div class="callout accent">
+  <span class="tag">读之前先建立的一句话认知</span>
+  这是一个<strong>推理侧工程项目</strong>:拿别人训练好的 837M 世界模型,让它在一台 16GB 的 Mac 上跑得动、跑得快、几秒钟内不崩。我们<strong>没有训练任何模型</strong>。所有"聪明"都在"怎么让它跑起来",不在"怎么让它变聪明"。
+</div>
+
+<div class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#p1">世界模型是什么:一句话与一张数据流图</a></li>
+    <li><a href="#p2">模型长什么样:VAE + DiT,以及那个"837M 不是 500M"</a></li>
+    <li><a href="#p3">扩散生成一帧:噪声 → 图,以及"少步"为什么够</a></li>
+    <li><a href="#p4">核心贡献:KV 缓存加速,以及"数学无损"到底什么意思</a></li>
+    <li><a href="#p5">长时序为什么会崩:三种失败模式与缓解手段</a></li>
+    <li><a href="#p6">记忆模块与那场审计:一堂关于科研纪律的课</a></li>
+    <li><a href="#p7">动手学习路径:先读哪、先跑哪、先改哪</a></li>
+    <li><a href="#p8">名词小词典</a></li>
+  </ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="p1">1. 世界模型是什么</h2>
+
+<p>一句话:<strong>给定一张起始画面 + 一串动作,预测"如果你这样操作,接下来会看到什么"。</strong>它是一个"可玩的梦境引擎"——输入键盘动作(前进/转头),它逐帧生成 Minecraft 画面,像游戏一样,但画面不是渲染出来的,是模型脑补出来的。</p>
+
+<p>三样东西缺一不可,这也回答了"视频到底依靠什么":</p>
+<table>
+  <tr><th>要素</th><th>决定了什么</th><th>在我们项目里是谁提供的</th></tr>
+  <tr><td>起始帧</td><td>世界的样子、风格</td><td>一张 PNG(<span class="file">sample_data/*.png</span>)</td></tr>
+  <tr><td>动作序列</td><td>相机怎么运动(转/走/停)</td><td>我们写的脚本(<span class="file">make_demo_clip.py</span> 里的 <code>*_script()</code>)</td></tr>
+  <tr><td>模型权重</td><td>把前两者"续写"成连贯画面</td><td>官方预训练的 837M 权重</td></tr>
+</table>
+
+<div class="callout">
+  <span class="tag">关键区分</span>
+  动作指令控制的是<strong>"相机怎么动"</strong>,不是<strong>"画面里有什么"</strong>。你给 <code>forward</code>,画面产生前进的光流;但"前方有水、有草、有棵树"完全是模型根据起始帧脑补的。<em>运动是我们给的,内容是模型给的。</em>
+</div>
+
+<h3>数据流(一帧的一生)</h3>
+<pre><code>起始 RGB 图 (360×640)
+   │  VAE 编码
+   ▼
+latent 潜空间张量 [1, T, 16, 18, 32]      ← 把 360×640 压成 18×32×16 的"压缩表示"
+   │  patch 2×2 切块
+   ▼
+token 网格 9×16 = 144 个 token / 帧,每个 1024 维
+   │  16 层 DiT block(空间注意力 + 时间注意力 + 动作条件)
+   ▼
+扩散去噪(4 步)→ 干净的下一帧 latent
+   │  VAE 解码
+   ▼
+下一帧 RGB 图 → 显示 / 存 mp4</code></pre>
+<p class="footnote">这张图对应的代码就是 <span class="file">oasis_engine.py</span> 的 <code>reset()</code>(编码起始帧,第 239 行)和 <code>step()</code>(生成一帧,第 336 行)。</p>
+
+<!-- ============================================================ -->
+<h2 id="p2">2. 模型长什么样</h2>
+
+<p>模型由两部分组成,代码在 <span class="file">vae.py</span> 和 <span class="file">dit.py</span>:</p>
+
+<table>
+  <tr><th>组件</th><th>作用</th><th>参数量</th><th>结构(见 <span class="file">dit.py:323</span> <code>DiT_S_2()</code>)</th></tr>
+  <tr><td><strong>VAE</strong>(ViT-L/20)</td><td>RGB ↔ latent 互转(两头)</td><td>229.25M</td><td>encoder 6 层 / decoder 12 层,宽 1024</td></tr>
+  <tr><td><strong>DiT</strong>(动力学)</td><td>逐帧自回归预测</td><td>607.94M</td><td>depth=16,hidden=1024,16 heads</td></tr>
+  <tr><td colspan="2"><strong>合计</strong></td><td><strong>837.19M</strong></td><td>fp32 权重 3.12 GiB</td></tr>
+</table>
+
+<div class="callout warn">
+  <span class="tag">第一个反直觉点</span>
+  权重文件叫 <code>oasis500m.pt</code>、项目也叫 "Oasis 500M",但<strong>真实参数是 837M</strong>(DiT 就有 608M)。"500M" 是个约数/营销名。你可以自己数:<code>sum(p.numel() for p in model.parameters())</code>。
+</div>
+
+<h3>为什么这个数字重要</h3>
+<ul>
+  <li><strong>它决定了能不能本地跑</strong>:837M × fp32 = 3.12 GiB 权重,加激活/临时张量,峰值 ~3.5–4 GB。16GB 的 M2 Pro 装得下——这是整个项目成立的前提。</li>
+  <li><strong>它也说明这不是"小模型"</strong>:是"能在统一内存设备上跑的中型模型"。要做成真正轻量的小模型需要蒸馏/量化,那需要训练算力(我们没有)。</li>
+</ul>
+
+<h3>一个必须理解的结构细节:时间注意力是"逐空间位置"的</h3>
+<p>打开 <span class="file">attention.py</span> 第 14 行的 <code>TemporalAxialAttention</code>。它把张量重排成 <code>(B·H·W, heads, T, d)</code>——意思是:<strong>144 个空间位置,每个位置独立地在时间维 T 上做注意力。</strong>左上角这个 patch 只和"历史帧里同样左上角"的 patch 交互。</p>
+<div class="callout bad">
+  <span class="tag">为什么这个细节后面很关键</span>
+  正因为时间注意力"只在相同 patch 坐标之间跨时间",所以如果你想把"历史某帧的记忆"注入进来,而那帧视角变了(树移到了别的位置),硬按相同 patch 索引注入 = 把"历史的树"喂给"现在的天空位置"→ 糊化。这就是第 6 节记忆模块翻车的结构性根因。<em>记住这一点,它是全项目最深的一个坑。</em>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="p3">3. 扩散怎么生成一帧</h2>
+
+<p>扩散模型的核心思想:<strong>从纯噪声开始,一步步"去噪"成一张干净的图。</strong>训练时模型学会"给一张加了噪的图,预测该去掉的噪声";推理时反过来用,从随机噪声迭代若干步,得到干净图。</p>
+
+<p>在 <span class="file">oasis_engine.py</span> 的 <code>step()</code> 里(第 336 行起),生成一帧的循环是这样:</p>
+<pre><code># 简化版,对应 step() 内的去噪循环
+chunk = torch.randn(...)          # 1. 从纯噪声开始(新帧的初始状态)
+for idx in reversed(range(1, ddim_steps+1)):   # 2. 迭代 ddim_steps 步
+    v = self._forward_one(x, t_cur, act, ...)  #    模型预测(v-prediction)
+    x = 一步去噪(x, v, ...)                    #    往干净方向走一步
+# x 现在是干净的下一帧 latent</code></pre>
+
+<h3>"步数"是什么,别和训练步混淆</h3>
+<div class="callout warn">
+  <span class="tag">第二个反直觉点</span>
+  这里的 <code>ddim_steps=4</code> 是<strong>去噪步(denoising steps)</strong>——"生成一帧要迭代几次",和"训练了多少步/epoch"完全无关。<strong>我们训练了 0 步、0 epoch。</strong>画质全部来自官方预训练权重。
+</div>
+
+<h3>为什么 4 步就够(而且更稳)</h3>
+<p>常规扩散要 20–50 步。我们用了两个技巧压到 4 步:</p>
+<ul>
+  <li><strong>DPM-Solver++(2M)</strong>:一个二阶 ODE 求解器(<span class="file">oasis_engine.py</span> 的 <code>sampler="dpm2m"</code> 分支),4 步质量 ≈ 普通 DDIM 10 步。</li>
+  <li><strong>少步反而更抗漂移</strong>:这是实测发现的反直觉结论——多步会把每帧的高频细节都精细拟合出来,喂回自回归后越滚越尖锐(过锐化)。少步生成偏"软",恰好抵消这种累积。</li>
+</ul>
+<div class="callout warn">
+  <span class="tag">诚实标注</span>
+  "4 步 ≈ 10 步"这个结论,审计指出它<strong>没有在配对的长 rollout 上严格验证过</strong>(只比过单帧)。所以把它当"工作假设"而非"已证事实"。这正是下一节要讲的科研纪律。
+</div>
+
+<!-- ============================================================ -->
+<h2 id="p4">4. 核心贡献:KV 缓存加速</h2>
+
+<p>这是整个项目<strong>最硬、审计也认可的贡献</strong>。官方推理在 M2 Pro 上要 5–18 秒/帧,根本没法用。我们做到 <strong>0.7 秒/帧,快 7–22 倍</strong>。原理值得你彻底搞懂。</p>
+
+<h3>浪费在哪</h3>
+<p>官方每个去噪步都把<strong>整个 T 帧序列</strong>重新前向一遍(见 <span class="file">generate.py</span> 第 87–122 行的循环:每步都 <code>model(x_curr, t, actions)</code>,x_curr 是整段)。但仔细想:去噪循环里,<strong>上下文帧(历史帧)的内容根本不变</strong>——它们的 latent 固定、timestep 固定(恒为 14)、动作固定。只有正在生成的那一帧在变。</p>
+
+<h3>省法</h3>
+<p>因为时间注意力是因果的(新帧只看历史,历史不看新帧),历史帧在每一层的输出<strong>跨去噪步恒定</strong>。所以:</p>
+<pre><code>prefill  (reset 时):历史帧整体前向一次,缓存每层时间注意力的 K/V
+step     (每去噪步):只前向"正在去噪的那 1 帧",时间注意力复用缓存的 K/V
+extend   (定稿后):把新帧单独前向一次,K/V 追加进缓存</code></pre>
+<p>把计算量从"每步前向 T 帧"降到"每步前向 1 帧"。缓存的实现是 <span class="file">oasis_engine.py:104</span> 的 <code>_BlockCache</code>,注入逻辑在 <code>_block_forward()</code>(第 521 行),那行 <code>scaled_dot_product_attention</code>(第 565 行)就是拼了缓存 K/V 的注意力。</p>
+
+<h3>"数学无损"到底什么意思——以及怎么自己验证</h3>
+<p>"加速"最容易骗人:画面看起来差不多,其实结果已经变了。我们能理直气壮说"无损",是因为有一个<strong>逐位验证</strong>:</p>
+<pre><code>.venv/bin/python oasis_engine.py --selftest</code></pre>
+<p>它(代码在 <span class="file">oasis_engine.py:702</span> 的 <code>selftest()</code>)做的事:同样的输入,分别走"官方整序列前向"和"我们的缓存单帧路径",比较两者输出的<strong>最大逐元素差</strong>。结果:</p>
+<div class="callout ok">
+  <span class="tag">实测</span>
+  <code>max abs diff = 2.98e-6</code> —— 这是 fp32 浮点舍入级别的差异,等于说两条路径<strong>数学上等价</strong>。加速没有改变任何输出,画质还是模型的,只是"能不能跑出来"是我们的。
+</div>
+<p class="footnote">注意:selftest 只覆盖"基础缓存路径",不含 stream 滑窗丢弃、上下文加噪、记忆注入等——这个边界现在被明确打印出来(审计 E22 的修正)。别把它当成"整个系统都无损"。</p>
+
+<h3>为什么加速只能靠算法,不能靠降精度</h3>
+<div class="callout">
+  <span class="tag">Apple Silicon 特有的坑(实测)</span>
+  在 MPS 上,fp16 几乎不提速(Apple GPU 无 fp16 tensor core)、bf16 matmul 反而掉一半、<code>torch.compile</code> 负优化 3.4×。所以我们全程 fp32,加速<strong>全部来自减少计算量</strong>(KV 缓存 + 少步),而非降精度。这条经验对任何想在 Mac 上跑扩散模型的人都通用。
+</div>
+
+<!-- ============================================================ -->
+<h2 id="p5">5. 长时序为什么会崩</h2>
+
+<p>你亲眼见过:短片跑到 60–70 帧后,画面边缘开始糊成白墙。这不是 bug,是<strong>自回归世界模型的固有难题</strong>。理解它,你就理解了这类模型的天花板在哪。</p>
+
+<h3>根源:exposure bias(暴露偏差)</h3>
+<p>训练时,模型看到的"历史"是<strong>真实数据</strong>;推理时,模型看到的"历史"是<strong>它自己前面生成的、带误差的帧</strong>。它把自己的输出当输入,误差逐帧复利放大。这是训练-推理的分布不匹配,纯推理侧无法根治(根治要 self-forcing 那样的重训)。</p>
+
+<h3>三种具体失败模式(都实测诊断过)</h3>
+<table>
+  <tr><th>模式</th><th>现象</th><th>机制</th></tr>
+  <tr><td>过锐化</td><td>~50 帧后纹理噪点化</td><td>ε 幅度系统偏大 + 高频失衡累积</td></tr>
+  <tr><td>暗化塌缩</td><td>100 帧后画面变暗/发灰</td><td>锐化把上下文推出分布 → 输出趋向低对比均值 → 正反馈</td></tr>
+  <tr><td>近景白墙</td><td>相机贴近大物体时糊成白块</td><td>模型无法在近距离解析大物体,自回归中逐帧退化</td></tr>
+</table>
+
+<h3>缓解手段(不是根治,是"扬长避短")</h3>
+<p>这些是推理侧后处理,都在 <code>step()</code> 尾部:</p>
+<ul>
+  <li><strong>上下文加噪</strong>(<code>context_noise</code>, <code>stab_t=50</code>):把历史帧加噪到训练分布,打破"静止吸引子"。见 <code>_stab()</code>(<span class="file">oasis_engine.py:657</span>)。</li>
+  <li><strong>VAE 回投</strong>(<code>reproject_every=2</code>):每 2 帧把 latent decode→encode 走一遍,把漂出流形的 latent 拉回图像流形。</li>
+  <li><strong>色彩锚定</strong>(<code>color_anchor=1.0</code>):在像素域把色调拉回起始帧,防止"紫色黄昏"漂移。</li>
+</ul>
+<div class="callout bad">
+  <span class="tag">这里有一个诚实性教训</span>
+  色彩锚定让"直方图漂移"这个指标变好了,但它<strong>直接优化的就是那个指标本身</strong>(把颜色拉回起始帧,自然离起始帧更近)。审计指出:颜色稳 ≠ 世界稳,树/墙/地形的几何和身份仍在变。<em>当一个"改善"恰好优化了你的评价指标本身,要高度警惕。</em>
+</div>
+
+<h3>我们做短片时的实操结论</h3>
+<p>既然长时序会崩,做"几秒钟稳定视频"的正确策略不是硬扛,而是<strong>扬长避短</strong>:①选开阔的起始帧(无近景大物体);②运镜绕开物体、走开阔地;③控制在稳定窗口内。实测:换开阔起始帧后,干净段从 27 帧 → 67 帧。这在 <span class="file">make_demo_clip.py</span> 里可复现。</p>
+
+<!-- ============================================================ -->
+<h2 id="p6">6. 记忆模块与那场审计</h2>
+
+<p>这一节是<strong>最有教育意义的</strong>——不是关于代码,是关于科研纪律。</p>
+
+<h3>我们想做什么</h3>
+<p>"转头走开再回来,原来的树被重新编造了"——这是有限上下文窗(只记 8 帧)的必然。我们想加个"记忆":动作已知 → 积分出相机位姿 → 重访某地时,把那地历史帧的 K/V 注入回来。这叫 WorldMem-lite。</p>
+
+<h3>审计发现了什么(2026-07-10)</h3>
+<p>一份系统审计(存档在 <span class="file">open-oasis-diagnostic/</span>)指出记忆模块和评测有一批确定的缺陷。最关键的几条,以及为什么它们是<strong>方法论错误</strong>而不只是 bug:</p>
+<table>
+  <tr><th>问题</th><th>为什么是方法论错误</th></tr>
+  <tr><td><strong>历史 K/V 未做视角对齐</strong>就按相同 patch 注入</td><td>直接违反第 2 节那个"时间注意力逐空间位置"的结构 → 必然糊化。是设计缺陷,不是参数没调好。</td></tr>
+  <tr><td><strong>ON/OFF 对照不是同噪声</strong></td><td>记忆开启时会额外消耗随机数,导致后续每帧噪声都和关闭时不同 → "记忆有害"这个结论被随机性污染,<strong>不是干净的因果对照</strong>。</td></tr>
+  <tr><td><strong>"转了 360°"是假的</strong></td><td>用"动作值 × 20°/帧"的常数标注角度,但光流实测只转了 ~25°/圈。所以"闭环回到起点"根本没发生,基于它的 SSIM 结论失真。</td></tr>
+  <tr><td><strong>记忆表示每次检索都重新随机</strong></td><td>同一历史帧的 K/V 每帧都在抖 → 不确定、不可复现。</td></tr>
+</table>
+
+<div class="callout accent">
+  <span class="tag">这堂课的核心</span>
+  这些问题的共同点:<strong>不是"结论错了",而是"没有资格下这个结论"。</strong>随机数没拆分 → 对照实验无效;角度标签错了 → 几何结论无效;指标被后处理直接优化 → 改善是虚的。科研里,<em>"看起来变好了"和"有严格证据变好了"之间,隔着整个实验设计。</em>审计的价值就是把一堆"看起来的结论"打回"待验证"。
+</div>
+
+<h3>我们据此改了什么(可复现的修复)</h3>
+<ul>
+  <li><strong>拆分随机数流</strong>(sample/context/memory 三条独立 <code>Generator</code>):现在 ON/OFF 是严格配对实验。实测验证:触发前两者<strong>逐像素完全相同(diff=0)</strong>。</li>
+  <li><strong>记忆噪声确定化</strong>:每条记忆帧写入时固定一份噪声。实测:重跑完全一致(diff=0)。</li>
+  <li><strong>记忆默认关闭</strong>:<code>--memory</code> 才启用,UI 标 EXPERIMENTAL。有已知缺陷的东西不该是默认体验。</li>
+  <li><strong>严格权重加载</strong>:报告 missing/unexpected key(查出 34 个是重算的 rotary buffer,无害),不再静默 <code>strict=False</code>。</li>
+  <li><strong>诚实标签</strong>:去掉"360°"字面标注,改报实测视觉转角。</li>
+</ul>
+<p class="footnote">这些修复的完整清单和验证证据,在项目 README 顶部和 <span class="file">open-oasis-diagnostic/</span> 里。</p>
+
+<!-- ============================================================ -->
+<h2 id="p7">7. 动手学习路径</h2>
+
+<p>不要从头读论文。按下面顺序,<strong>边读代码边跑边改</strong>,每一步都有立即可见的反馈。</p>
+
+<div class="step"><span class="n">1</span><strong>先跑起来,建立体感(10 分钟)</strong>
+<pre><code>cd ~/Experiments/open-oasis
+.venv/bin/python oasis_engine.py --selftest          # 看"数学无损"证据
+.venv/bin/python make_demo_clip.py --frames 40       # 生成一段短片
+open outputs/demo_clip/contact.png                    # 看接触表</code></pre>
+先感受"输入动作→输出画面"和"逐帧健康指标",不用懂原理。</div>
+
+<div class="step"><span class="n">2</span><strong>读引擎主流程(半天)</strong>
+按这个顺序读 <span class="file">oasis_engine.py</span>:<code>reset()</code>(239)→ <code>step()</code>(336)的去噪循环 → <code>_forward_one()</code>(674)→ <code>_block_forward()</code>(521)。<strong>目标</strong>:能指着代码说清"一帧是怎么从噪声变出来的、KV 缓存省在哪一步"。读不懂的地方,对照第 3、4 节。</div>
+
+<div class="step"><span class="n">3</span><strong>做一个"破坏性实验"理解每个旋钮(1 天)</strong>
+逐个关掉稳定手段,看画面怎么崩——这是理解它们作用的最快方式:
+<pre><code># 关掉上下文加噪,看"静止吸引子"(画面转不动)
+.venv/bin/python make_demo_clip.py --frames 60 --name test_no_ctxnoise
+# (在 make_demo_clip.py 里临时把 context_noise 设 False)</code></pre>
+每关一个,对照第 5 节的三种失败模式。<strong>亲手把它弄崩,比读十篇论文记得牢。</strong></div>
+
+<div class="step"><span class="n">4</span><strong>读模型结构(1–2 天)</strong>
+<span class="file">dit.py</span>(整体架构)+ <span class="file">attention.py</span>(空间/时间注意力)。<strong>重点搞懂</strong>那个"时间注意力逐空间位置"的重排(<span class="file">attention.py:39</span>),它是第 2 节和第 6 节所有坑的根。</div>
+
+<div class="step"><span class="n">5</span><strong>读那场审计,学科研纪律(1 天)</strong>
+读 <span class="file">open-oasis-diagnostic/open_oasis_systematic_diagnosis_zh.md</span>。不是学"记忆怎么修",是学<strong>"怎么判断一个实验结论到底成不成立"</strong>——随机数拆分、配对对照、指标是否被自己优化。这是从"会调参"到"会做研究"的分水岭。</div>
+
+<div class="step"><span class="n">6</span><strong>补外部基础(按需,不用一次学完)</strong>
+遇到不懂的概念再去查,推荐顺序:
+<ul>
+  <li><strong>扩散模型入门</strong>:Lilian Weng 的 "What are Diffusion Models?" 博客(最清晰的中英文都有)。</li>
+  <li><strong>DiT</strong>:原论文 "Scalable Diffusion Models with Transformers"(理解 AdaLN 条件注入)。</li>
+  <li><strong>这个模型本身</strong>:Diffusion Forcing(arXiv:2407.01392)——Oasis 的训练范式;WorldMem(arXiv:2504.12369)——记忆机制的正确做法。</li>
+  <li><strong>长视频漂移</strong>:Self-Forcing(arXiv:2506.08009)——exposure bias 的训练侧解法(理解"为什么纯推理治不了根")。</li>
+</ul></div>
+
+<div class="callout ok">
+  <span class="tag">学习心法</span>
+  这个项目最值钱的不是任何单个技术,是那条主线:<strong>先跑实验、再信文献</strong>(比如实测推翻了"VAE 回投低优先"的调研推断),以及<strong>先建立可信的对照、再下结论</strong>(审计那一课)。技术会过时,这两条纪律不会。
+</div>
+
+<!-- ============================================================ -->
+<h2 id="p8">8. 名词小词典</h2>
+<table>
+  <tr><th>名词</th><th>一句话解释</th></tr>
+  <tr><td>latent(潜空间)</td><td>把 360×640 图压成 18×32×16 的紧凑表示,模型在这个空间里工作,省算力。</td></tr>
+  <tr><td>VAE</td><td>负责 RGB↔latent 互转的编解码器。</td></tr>
+  <tr><td>DiT</td><td>Diffusion Transformer,做去噪预测的主干网络。</td></tr>
+  <tr><td>自回归</td><td>用前面生成的帧当输入,预测下一帧,逐帧滚动。</td></tr>
+  <tr><td>去噪步(ddim_steps)</td><td>生成一帧要迭代几次去噪。≠ 训练步。</td></tr>
+  <tr><td>KV 缓存</td><td>把历史帧在注意力里的 Key/Value 存下来复用,避免每步重算。加速核心。</td></tr>
+  <tr><td>因果注意力</td><td>每帧只能"看"历史帧,不能看未来帧——这是 KV 缓存能无损的前提。</td></tr>
+  <tr><td>RoPE(旋转位置编码)</td><td>把"第几帧"的位置信息编进注意力,靠相对距离而非绝对位置。</td></tr>
+  <tr><td>exposure bias</td><td>训练看真实历史、推理看自己生成的历史,分布不匹配导致误差累积。</td></tr>
+  <tr><td>stream / exact</td><td>上下文滑窗满后:stream 直接丢最老 K/V(快,近似);exact 重算(慢,精确)。</td></tr>
+</table>
+
+<hr>
+<p class="footnote">本教程锚定的核心文件:<span class="file">oasis_engine.py</span>(引擎)、<span class="file">dit.py</span> / <span class="file">attention.py</span>(模型)、<span class="file">make_demo_clip.py</span>(短片生成)、<span class="file">open-oasis-diagnostic/</span>(审计)。所有行号基于 2026-07-11 的代码状态,若日后改动请以实际文件为准。这份教程本身也遵循项目的诚实原则:凡"待验证"的结论都已标注,没有把工作假设写成已证事实。</p>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "episodes": 1,
+  "rgb_observations": 116,
+  "source_ticks": 351,
+  "duration_seconds": 17.55,
+  "attack_active_ticks": 3,
+  "forward_active_ticks": 4,
+  "back_active_ticks": 3,
+  "destroy_events": 1,
+  "tracked_observations": 89,
+  "tracked_in_view_approx": 63,
+  "tracked_out_of_view_approx": 26,
+  "rgb_bytes": 30619286
+}

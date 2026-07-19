@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Open-OASIS 2026-07-13 问答整理：WorldBridge、空间 Adapter、物理对齐、实时性与交互边界。">
+  <title>Open-OASIS · WorldBridge 与 Adapter 问答手册 · 2026-07-13</title>
+  <style>
+    :root {
+      --bg: #081018;
+      --surface: #101c28;
+      --surface-2: #142433;
+      --surface-3: #192c3d;
+      --line: #2a4053;
+      --text: #f0f6fb;
+      --muted: #aab9c6;
+      --blue: #69afff;
+      --green: #53d99e;
+      --yellow: #f2c661;
+      --red: #ff8585;
+      --violet: #b8a2ff;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 92% 2%, rgba(80, 139, 205, .18), transparent 31rem),
+        radial-gradient(circle at 4% 24%, rgba(53, 180, 124, .09), transparent 28rem),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                   "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.75;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre { font-family: "SFMono-Regular", Consolas, monospace; }
+    code { color: #d8eaff; }
+    .shell { width: min(1160px, calc(100% - 36px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(105, 175, 255, .18);
+      background: rgba(8, 16, 24, .88);
+      backdrop-filter: blur(18px);
+    }
+    .topbar .shell {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { font-weight: 760; letter-spacing: .035em; white-space: nowrap; }
+    .brand span { color: var(--green); }
+    nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 16px; font-size: 13px; }
+    nav a { color: var(--muted); }
+
+    .hero { padding: 86px 0 52px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px;
+      border: 1px solid rgba(83, 217, 158, .35);
+      border-radius: 999px;
+      color: var(--green);
+      background: rgba(83, 217, 158, .07);
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 16px var(--green); }
+    h1 { margin: 24px 0 16px; font-size: clamp(42px, 7vw, 72px); line-height: 1.07; letter-spacing: -.045em; }
+    h1 span { color: var(--blue); }
+    .lead { max-width: 930px; margin: 0; color: var(--muted); font-size: clamp(18px, 2.2vw, 23px); }
+
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px; margin-top: 36px; }
+    .card, .panel, details.qa {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(16, 28, 40, .86);
+      box-shadow: var(--shadow);
+    }
+    .card { padding: 27px; }
+    .card h2, .panel h3 { margin: 0 0 10px; }
+    .card p, .panel p { color: var(--muted); }
+    .card p:last-child, .panel p:last-child { margin-bottom: 0; }
+    .verdict { border-color: rgba(83, 217, 158, .42); }
+    .verdict strong { display: block; margin: 14px 0 8px; color: var(--green); font-size: 25px; line-height: 1.42; }
+    .boundary { border-color: rgba(242, 198, 97, .4); }
+    .boundary strong { color: var(--yellow); }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-top: 20px; }
+    .stat { padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: rgba(16, 28, 40, .72); }
+    .stat .label { display: block; color: var(--muted); font-size: 12px; }
+    .stat .value { display: block; margin-top: 6px; color: var(--green); font-size: 24px; font-weight: 760; line-height: 1.25; }
+    .stat .unit { color: var(--muted); font-size: 11px; }
+
+    main section { padding: 68px 0 14px; scroll-margin-top: 68px; }
+    .section-head { display: grid; grid-template-columns: 82px 1fr; gap: 20px; margin-bottom: 28px; }
+    .section-no { padding-top: 7px; color: var(--blue); font-size: 13px; letter-spacing: .11em; }
+    h2 { margin: 0; font-size: clamp(29px, 4vw, 43px); line-height: 1.2; letter-spacing: -.025em; }
+    .section-head p { max-width: 880px; margin: 9px 0 0; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .panel { padding: 25px; }
+    .panel h3 { font-size: 20px; }
+    .callout { border-left: 4px solid var(--blue); }
+    .callout.good { border-left-color: var(--green); }
+    .callout.warn { border-left-color: var(--yellow); }
+    .callout.bad { border-left-color: var(--red); }
+
+    .tag {
+      display: inline-block;
+      margin: 0 6px 7px 0;
+      padding: 4px 9px;
+      border: 1px solid rgba(105, 175, 255, .23);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(105, 175, 255, .08);
+      font-size: 12px;
+    }
+    .tag.pass { color: var(--green); border-color: rgba(83, 217, 158, .3); background: rgba(83, 217, 158, .08); }
+    .tag.limit { color: var(--yellow); border-color: rgba(242, 198, 97, .3); background: rgba(242, 198, 97, .07); }
+
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+    .flow-item { position: relative; min-height: 168px; padding: 23px 19px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); }
+    .flow-item:not(:last-child)::after { content: "→"; position: absolute; right: -23px; top: 50%; color: var(--blue); font-size: 25px; transform: translateY(-50%); }
+    .flow-item strong { display: block; margin-bottom: 9px; color: var(--blue); font-size: 17px; }
+    .flow-item span { color: var(--muted); font-size: 13px; }
+
+    .code {
+      overflow-x: auto;
+      margin: 18px 0 0;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      color: #dcecff;
+      background: #071019;
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre;
+    }
+
+    details.qa { margin-bottom: 15px; overflow: hidden; box-shadow: none; }
+    details.qa[open] { border-color: rgba(105, 175, 255, .44); }
+    details.qa summary { cursor: pointer; list-style: none; padding: 20px 58px 20px 23px; font-weight: 700; position: relative; }
+    details.qa summary::-webkit-details-marker { display: none; }
+    details.qa summary::after { content: "+"; position: absolute; right: 22px; top: 15px; color: var(--blue); font-size: 26px; font-weight: 400; }
+    details.qa[open] summary::after { content: "−"; }
+    .answer { padding: 0 23px 22px; border-top: 1px solid rgba(42, 64, 83, .72); }
+    .answer p, .answer li { color: var(--muted); }
+    .answer strong { color: var(--text); }
+    .say { margin-top: 14px; padding: 15px 17px; border-left: 3px solid var(--violet); border-radius: 0 12px 12px 0; background: rgba(184, 162, 255, .07); color: #dfd6ff; }
+    .warning { color: var(--yellow) !important; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 17px; background: rgba(16, 28, 40, .72); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 13px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--muted); background: rgba(255, 255, 255, .016); }
+    tr:last-child td { border-bottom: 0; }
+    td.good { color: var(--green); }
+    td.warn { color: var(--yellow); }
+    td.bad { color: var(--red); }
+
+    .media { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #04090d; box-shadow: var(--shadow); }
+    .media img, .media video { display: block; width: 100%; height: auto; }
+    .caption { padding: 13px 17px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+    .checklist { margin: 0; padding-left: 22px; }
+    .checklist li { margin: 8px 0; color: var(--muted); }
+    .checklist li::marker { color: var(--green); }
+    .file-list { margin: 0; padding-left: 20px; }
+    .file-list li { margin: 8px 0; color: var(--muted); overflow-wrap: anywhere; }
+
+    footer { margin-top: 72px; padding: 28px 0 46px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .footer-grid { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .topbar { position: static; }
+      .topbar .shell { align-items: flex-start; flex-direction: column; padding: 16px 0; }
+      nav { justify-content: flex-start; }
+      .hero-grid, .grid-2, .grid-3, .media-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .flow { grid-template-columns: 1fr; gap: 13px; }
+      .flow-item { min-height: auto; }
+      .flow-item:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -24px; transform: translateX(50%); }
+    }
+    @media (max-width: 560px) {
+      .shell { width: min(100% - 24px, 1160px); }
+      .hero { padding-top: 54px; }
+      .stats { grid-template-columns: 1fr; }
+      .section-head { grid-template-columns: 1fr; gap: 3px; }
+      .card, .panel { padding: 20px; }
+    }
+    @media print {
+      :root { --bg: #fff; --surface: #fff; --text: #111; --muted: #435363; --line: #cad4dd; }
+      body { background: #fff; color: #111; }
+      .topbar { display: none; }
+      .card, .panel, details.qa, .media, .table-wrap, .stat, .flow-item { background: #fff; box-shadow: none; break-inside: avoid; }
+      .answer p, .answer li, .panel p, .lead, .caption, .checklist li, .file-list li { color: #435363; }
+      details.qa:not([open]) .answer { display: block; }
+      a { color: #155fa0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell">
+      <div class="brand"><span>OPEN</span>-OASIS · QA 0713</div>
+      <nav aria-label="页面导航">
+        <a href="#overview">一分钟理解</a>
+        <a href="#architecture">系统架构</a>
+        <a href="#qa">今日问答</a>
+        <a href="#evidence">实验依据</a>
+        <a href="#boundary">能力边界</a>
+        <a href="#next">下一步</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="dot"></span>2026-07-13 · INTERNAL LEARNING NOTE</div>
+      <h1 id="page-title">WorldBridge 与 Adapter<br><span>问答学习手册</span></h1>
+      <p class="lead">整理今日关于物理对齐、裂痕渲染、WorldBridge、空间 Adapter、方块消失输入、实时性、视角记忆与背包放置的全部核心问答。目的不是包装 Demo，而是形成一份可以复述、核查和继续开发的共同事实基线。</p>
+
+      <div class="hero-grid">
+        <article class="card verdict">
+          <h2>一句话定义</h2>
+          <strong>WorldBridge 是连接“确定性的游戏规则”与“概率性的生成画面”的权威状态中间层。</strong>
+          <p>WorldBridge 决定世界里真实发生了什么；Adapter 把状态翻译成 OASIS 能理解的局部条件；OASIS 负责生成环境画面；传统渲染负责必须精确稳定的前景。</p>
+        </article>
+        <article class="card boundary">
+          <h2>当前边界</h2>
+          <p><strong>目前不是实时、自由视角、任意物体交互系统。</strong></p>
+          <p>已验证的是单个训练方块、固定中心视角、离线 OASIS + Adapter 两态控制。动态视角、长期生成稳定性和背包物品放入生成世界仍未完成。</p>
+        </article>
+      </div>
+
+      <div class="stats" aria-label="当前关键参数">
+        <div class="stat"><span class="label">Bridge 状态</span><span class="value">64 维</span><span class="unit">BridgeStateV1</span></div>
+        <div class="stat"><span class="label">空间 Adapter</span><span class="value">140,545</span><span class="unit">trainable parameters</span></div>
+        <div class="stat"><span class="label">目标空间条件</span><span class="value">9 × 16</span><span class="unit">patch mask</span></div>
+        <div class="stat"><span class="label">本机单帧推理</span><span class="value">约 1.1–1.6 s</span><span class="unit">M2 Pro 16GB · DDIM 10</span></div>
+      </div>
+    </section>
+
+    <main>
+      <section id="overview">
+        <div class="section-head">
+          <div class="section-no">01 / OVERVIEW</div>
+          <div>
+            <h2>一分钟理解整个项目</h2>
+            <p>传统游戏引擎通常同时保存世界状态并渲染画面；OASIS 擅长生成画面，却没有可靠的对象账本。我们的工作是在二者之间补上一层可验证、可持久的状态系统。</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="panel">
+            <h3>传统渲染</h3>
+            <p>负责准心、手部、工具、HUD、背包、文字、裂痕和粒子。它们需要像素稳定、低延迟和精确反馈。</p>
+            <span class="tag pass">可高帧率</span><span class="tag pass">确定性</span>
+          </article>
+          <article class="panel">
+            <h3>WorldBridge</h3>
+            <p>负责相机、射线命中、voxel、对象 ID、存在状态、损坏、库存、事件和版本。它保存世界的“事实”。</p>
+            <span class="tag pass">权威状态</span><span class="tag pass">可重放</span>
+          </article>
+          <article class="panel">
+            <h3>OASIS + Adapter</h3>
+            <p>负责环境视觉。Adapter 将结构化状态和空间 mask 注入冻结 OASIS，使目标区域尽量服从 WorldBridge。</p>
+            <span class="tag limit">当前离线</span><span class="tag limit">泛化待验证</span>
+          </article>
+        </div>
+
+        <div class="panel callout good" style="margin-top:18px">
+          <h3>最适合向别人讲的比喻</h3>
+          <p><strong>WorldBridge 是裁判和账本，OASIS 是画师，Adapter 是把裁判指令翻译给画师的翻译器。</strong>画师偶尔画错，不会改变裁判保存的比赛结果；下一次生成仍应服从同一份权威状态。</p>
+        </div>
+      </section>
+
+      <section id="architecture">
+        <div class="section-head">
+          <div class="section-no">02 / ARCHITECTURE</div>
+          <div>
+            <h2>系统如何完成一次破坏</h2>
+            <p>交互逻辑先发生，画面随后服从。不是让生成画面反过来猜测玩家是否击中了什么。</p>
+          </div>
+        </div>
+
+        <div class="flow" aria-label="交互数据流">
+          <div class="flow-item"><strong>1 · 玩家输入</strong><span>鼠标视角、攻击键、当前工具与快捷栏槽位。</span></div>
+          <div class="flow-item"><strong>2 · WorldBridge</strong><span>从固定中心准心发射三维射线，判断是否命中，更新损坏、voxel、库存和事件。</span></div>
+          <div class="flow-item"><strong>3 · 空间 Adapter</strong><span>接收 64 维状态和 9×16 空间 mask，将状态变成局部 OASIS token 残差。</span></div>
+          <div class="flow-item"><strong>4 · 合成输出</strong><span>OASIS 生成环境；传统层绘制手部、工具、HUD、裂痕与粒子。</span></div>
+        </div>
+
+        <pre class="code" aria-label="第三次攻击后的状态变化">target_present: true  → false
+break_progress: 0.8  → 1.0
+target voxel: block  → air
+state_version: 2     → 3
+inventory: 0         → 1
+event: block_destroyed</pre>
+
+        <div class="grid-2" style="margin-top:18px">
+          <article class="panel">
+            <h3>Adapter 的实际结构</h3>
+            <p><code>LayerNorm → Linear → SiLU → Linear → zero gate</code></p>
+            <p>它不是单个线性层，也不负责从 RGB 中识别方块。训练后的状态向量乘以空间 mask，仅影响目标 patch。</p>
+          </article>
+          <article class="panel">
+            <h3>位置从哪里来</h3>
+            <p>哪些 token 对应目标，不是 Adapter 自己猜出来的。当前位置由采集真值 mask 提供；最终系统应由 WorldBridge 根据三维 voxel、相机、FOV、深度和遮挡实时投影得到。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="qa">
+        <div class="section-head">
+          <div class="section-no">03 / Q&amp;A</div>
+          <div>
+            <h2>今日问答整理</h2>
+            <p>下面按问题原意整理。每一项最后提供一段可以直接对外复述的说法。</p>
+          </div>
+        </div>
+
+        <details class="qa" open>
+          <summary>Q1 · 上一版演示是不是没有物理对齐？准心不在中间。</summary>
+          <div class="answer">
+            <p><strong>是。上一版只是把准心从中心移动到目标位置，不能作为物理对齐证据。</strong>纠正版固定准心在源画面 <code>(320,180)</code>，目标 mask 为 <code>x=271–358, y=137–225</code>，中心射线日志证明它命中目标；没有平移画面，也没有重新放置准心。</p>
+            <p>当前证明的是固定相机下的单目标中心射线对齐，不等于自由移动视角下的完整三维对齐。</p>
+            <div class="say">可复述：旧 Demo 的准心移动属于演示错误；纠正版使用真实 Minecraft 中心命中帧，准心固定，目标真实覆盖中心射线。</div>
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>Q2 · 视频里的物理裂痕是传统渲染的吗？</summary>
+          <div class="answer">
+            <p><strong>是。</strong>WorldBridge 提供损坏进度 <code>0 → 0.4 → 0.8 → 1.0</code>，传统层根据进度绘制裂痕、粒子、手部和工具。当前 OASIS + Adapter 只验证了方块“完整 / 消失”两态，没有证明它学会逐级裂痕。</p>
+            <p>目前裂痕还是二维覆盖，尚未利用完整深度和投影矩阵贴合任意三维表面。</p>
+            <div class="say">可复述：裂痕是与权威损坏状态同步的传统视觉反馈；最终方块消失的环境结果来自 OASIS + Adapter。</div>
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>Q3 · 为什么物理对齐是必要条件？</summary>
+          <div class="answer">
+            <p>最终系统必须做到准心永远固定在屏幕中心，攻击射线从真实相机中心出发，只有射线命中对象时 WorldBridge 才允许损坏。OASIS 必须服从同一个相机、FOV、目标投影和遮挡关系。</p>
+            <p>自由视角的正确顺序是：相机移动 → WorldBridge 更新位姿 → 中心射线检测 → 计算目标投影与深度 → Adapter 条件生成。不能移动准心或移动画面去制造“看起来对齐”。</p>
+            <div class="say">可复述：物理命中由 WorldBridge 的三维射线决定，生成画面只负责服从，不拥有修改规则的权力。</div>
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>Q4 · 这是一个线性层识别画面变化，然后对象 +1 吗？</summary>
+          <div class="answer">
+            <p><strong>不是。</strong>库存 <code>+1</code>、对象消失和版本变化都由 WorldBridge 的确定性规则计算。Adapter 不从 RGB 识别变化，而是直接接收结构化状态。它内部包含两层线性投影和非线性激活，但整体功能是“状态控制”，不是“视觉识别计数”。</p>
+            <div class="say">可复述：我们不是训练识别器检测变化，而是由 WorldBridge 先决定事实，再用轻量 Adapter 让冻结 OASIS 在视觉上服从事实。</div>
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>Q5 · WorldBridge 到底是什么？</summary>
+          <div class="answer">
+            <p>WorldBridge 是生成式世界模型背后的规则、物理判断和长期记忆层。它维护相机、voxel、对象 ID、存在状态、损坏、库存、事件和状态版本，但不生成图像。</p>
+            <p>纯世界模型可能忘记已经破坏的物体；WorldBridge 保存“该对象已不存在”的事实，使转头后重访仍能向 Adapter 提交相同状态。</p>
+            <div class="say">可复述：WorldBridge 是连接确定性游戏规则与概率性生成画面的权威状态中间层。</div>
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>Q6 · 这个方块究竟是怎么消失的？</summary>
+          <div class="answer">
+            <p>第三次有效攻击后，WorldBridge 把 <code>target_present</code> 设为 0、<code>break_progress</code> 设为 1、目标 voxel 设为空气，并更新版本和库存。Adapter 将这份状态编码成向量，只作用于目标 mask 对应的 OASIS patch token，随后 OASIS 生成没有方块的画面。</p>
+            <p>这不是用黑块遮挡，也不是直接删除最终像素。</p>
+            <div class="say">可复述：WorldBridge 宣布方块不存在，Adapter 将状态注入目标区域的内部 token，OASIS 自己生成方块消失后的背景。</div>
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>Q7 · 让方块消失的直接输入是什么？</summary>
+          <div class="answer">
+            <p>对 Adapter 来说，直接输入是：</p>
+            <ul>
+              <li>64 维 BridgeStateV1，例如对象存在、损坏、voxel、相机、投影、深度和版本；</li>
+              <li>9×16 空间 mask，说明应该影响哪些 OASIS patch；</li>
+              <li>OASIS 仍接收当前提示画面、动作条件和采样噪声。</li>
+            </ul>
+            <p>推理时不会输入“正确的消失后图片”。那张 Minecraft 图片只作为训练和评估真值。</p>
+            <div class="say">可复述：直接条件不是图像差分，而是“对象已不存在”的结构化状态加目标空间 mask。</div>
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>Q8 · 当前是实时的还是离线的？</summary>
+          <div class="answer">
+            <p><strong>当前生成层是离线的。</strong>WorldBridge、HUD、手部、工具和裂痕可以实时运行；OASIS + Adapter 的完整/消失画面提前生成并验收。Demo 在销毁事件发生后切换到合格的消失画面，并保持最近一次合格世界帧。</p>
+            <p>本机单次 OASIS 推理约 1.1–1.6 秒，暂时不能随玩家每个显示帧实时更新。</p>
+            <div class="say">可复述：规则与传统前景是实时的，生成式环境层目前是离线或低频异步的，还不是自由视角实时闭环。</div>
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>Q9 · 最终想法是不是传统前景 + Bridge + Adapter + OASIS + 记忆？</summary>
+          <div class="answer">
+            <p><strong>是。</strong>传统渲染替代生成模型最不稳定、最需要精确交互的区域；WorldBridge 保存权威状态与对象身份；Adapter 让 OASIS 环境画面服从状态；玩家转头离开时，WorldBridge 保留对象事实，转回来后根据新相机重新投影并提交同一对象版本。</p>
+            <p>这里有两种记忆：WorldBridge 的符号记忆保证事实，OASIS 的视觉记忆负责纹理、光照和场景外观。前者必须可靠，后者仍需训练改善。</p>
+            <div class="say">可复述：传统层保证精确交互，WorldBridge 保证事实不会遗忘，OASIS 负责自然画面，Adapter 负责让画面服从事实。</div>
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>Q10 · 能破坏方块，是不是说明我们可以改渲染？</summary>
+          <div class="answer">
+            <p>只能说我们能<strong>局部控制一部分生成结果</strong>，不能说已经有完整可编辑渲染器。传统层确实直接绘制 HUD 和裂痕；方块消失则是 Adapter 改变 OASIS 的局部生成条件，OASIS 主模型仍然冻结。</p>
+            <div class="say">可复述：不是直接修改 Minecraft 渲染器，也不是任意编辑像素，而是通过 Adapter 改变冻结 OASIS 的局部生成条件。</div>
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>Q11 · 是不是对准以后，Adapter 把那块像素抹除重建？</summary>
+          <div class="answer">
+            <p>可以作为直觉类比，但技术上不是像素擦除或传统 inpainting。目标 mask 对应的是低分辨率 patch token；Adapter 改变内部特征，OASIS 重新生成下一帧。当前 Demo 也不是玩家现场对准后立即推理，而是使用提前生成的合格状态帧。</p>
+            <div class="say">可复述：类似“带局部状态条件的重新生成”，不是“删除像素后补洞”。</div>
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>Q12 · Adapter 得训练才知道哪些 token 吗？每个互动对象都要重新训练？</summary>
+          <div class="answer">
+            <p>哪些 token 对应目标由空间 mask 外部提供，Adapter 不需要学习位置。它需要学习的是“状态变化应如何影响这些 token”。理想情况下，同类方块的新实例或新位置不需要重新训练，只需重新计算 mask。</p>
+            <p>但当前数据很少，换材质、视角和背景尚无可靠泛化证据；箱子开合、门旋转、生物形变等新交互语义仍需新数据和训练。</p>
+            <div class="say">可复述：不是一个对象训练一个 Adapter；目标是一个通用空间 Adapter，但新的对象类别和交互类型需要覆盖相应训练数据。</div>
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>Q13 · 现在能从背包拿东西放进生成世界吗？</summary>
+          <div class="answer">
+            <p><strong>还不能。</strong>传统层可以显示背包、快捷栏和手持物；WorldBridge 可以管理库存；但“选择物品 → 计算放置 voxel → 库存 −1 → OASIS 在正确三维位置生成新物体 → 转头重访仍存在”的链路尚未完成。</p>
+            <p>最小可行实验是只支持一种方块，采集相同相机下的放置前/后配对数据，让 Adapter 同时学习 <code>存在→消失</code> 和 <code>不存在→存在</code>。</p>
+            <div class="say">可复述：库存和手持表现已经可以确定性实现，但把背包物品可靠放入 OASIS 世界仍需放置数据和新一轮 Adapter 训练。</div>
+          </div>
+        </details>
+      </section>
+
+      <section id="evidence">
+        <div class="section-head">
+          <div class="section-no">04 / EVIDENCE</div>
+          <div>
+            <h2>今天的实验依据</h2>
+            <p>下面是纠正准心问题后重新完成的中心视角 A/B、十帧漂移检查和纯 Demo。PASS 与 NO_GO 同时保留。</p>
+          </div>
+        </div>
+
+        <div class="media">
+          <video controls preload="metadata" poster="../outputs/pure_interaction_demo_physically_aligned/contact_sheet.png">
+            <source src="../outputs/pure_interaction_demo_physically_aligned/pure_demo_physically_aligned.mp4" type="video/mp4">
+            当前浏览器不支持视频播放。可<a href="../outputs/pure_interaction_demo_physically_aligned/pure_demo_physically_aligned.mp4">直接打开 MP4</a>。
+          </video>
+          <div class="caption">纠正版纯 Demo：960×540 · 12 FPS · 7.5 秒。准心固定，不做图像平移；OASIS 世界层使用“保持最近一次已验收生成帧”的低频异步策略。</div>
+        </div>
+
+        <div class="media-grid" style="margin-top:18px">
+          <figure class="media" style="margin:0">
+            <img src="../outputs/spatial_adapter_centered_attack/contact_sheet.png" alt="中心视角完整与破坏状态 A/B">
+            <figcaption class="caption">中心视角单帧 A/B：完整与消失状态均通过；目标 mask 覆盖真实屏幕中心。</figcaption>
+          </figure>
+          <figure class="media" style="margin:0">
+            <img src="../outputs/pure_interaction_demo_physically_aligned/contact_sheet.png" alt="物理中心对齐 Demo 关键帧">
+            <figcaption class="caption">Demo 关键帧：完整、80% 裂痕、销毁粒子与持续保持。裂痕、粒子、手部和 HUD 为传统层。</figcaption>
+          </figure>
+        </div>
+
+        <div class="table-wrap" style="margin-top:18px">
+          <table>
+            <thead><tr><th>验收项</th><th>结果</th><th>数据</th><th>解释</th></tr></thead>
+            <tbody>
+              <tr><td>中心射线命中</td><td class="good">PASS</td><td>中心 (320,180) 在 mask 内</td><td>真实 Minecraft 日志确认命中目标 voxel。</td></tr>
+              <tr><td>完整状态单帧</td><td class="good">PASS</td><td>mask MAE 16.03</td><td>低于预设阈值 20。</td></tr>
+              <tr><td>消失状态单帧</td><td class="good">PASS</td><td>mask MAE 11.94</td><td>显著更接近已破坏真值。</td></tr>
+              <tr><td>局部控制性</td><td class="good">PASS</td><td>目标区 / 区外 ≈ 167.5×</td><td>状态影响集中在目标空间区域。</td></tr>
+              <tr><td>零 mask 中性</td><td class="good">PASS</td><td>RGB / latent 逐位一致</td><td>未指定区域时 Adapter 不污染基线。</td></tr>
+              <tr><td>中心视角 10 帧持续</td><td class="bad">NO_GO</td><td>误差 11.22 → 18.58</td><td>10/10 帧仍判为消失，但误差持续增长，违反漂移阈值。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel callout warn" style="margin-top:18px">
+          <h3>为什么 Demo 采用“保持最近一次合格帧”</h3>
+          <p>连续 10 帧测试在约第 5 帧开始出现淡残影，因此不能把长 rollout 宣称为成功。当前纯 Demo 使用已通过单帧验收的完整/消失世界帧，传统前景以 12 FPS 更新，世界层保持最近一次合格结果。这是低算力异步架构的可行策略，但不是连续生成能力的证明。</p>
+        </div>
+      </section>
+
+      <section id="boundary">
+        <div class="section-head">
+          <div class="section-no">05 / BOUNDARY</div>
+          <div>
+            <h2>可以说什么，不能说什么</h2>
+            <p>这张表用于对外交流时快速校准表述，避免把局部原型说成完整系统。</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>主题</th><th>可以说</th><th>暂时不能说</th></tr></thead>
+            <tbody>
+              <tr><td>WorldBridge</td><td>已经实现确定性损坏、消失、库存和版本状态。</td><td>已经拥有完整 Minecraft 物理或复杂实体系统。</td></tr>
+              <tr><td>Adapter</td><td>冻结 OASIS 下，轻量空间 Adapter 能控制一个训练方块的完整/消失。</td><td>可以任意编辑所有物体和所有场景。</td></tr>
+              <tr><td>物理对齐</td><td>固定相机、单目标、中心射线样本已验证。</td><td>自由移动相机下已经保持完整三维对齐。</td></tr>
+              <tr><td>实时性</td><td>规则与传统前景可实时；生成层可低频异步。</td><td>OASIS 已经以游戏帧率实时闭环生成。</td></tr>
+              <tr><td>长期记忆</td><td>WorldBridge 能持久保存对象事实和版本。</td><td>OASIS 已经在任意重访视角稳定还原所有对象外观。</td></tr>
+              <tr><td>背包交互</td><td>可以确定性显示和管理库存。</td><td>已经可以从背包放置任意生成式对象。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px">
+          <article class="panel callout good">
+            <h3>当前最准确的项目描述</h3>
+            <p>这是一个面向冻结生成式游戏世界模型的低数据交互原型：WorldBridge 维护确定性 voxel 与对象状态，轻量空间 Adapter 控制局部 OASIS 生成，传统渲染提供精确前景和失败回退。</p>
+          </article>
+          <article class="panel callout bad">
+            <h3>应避免的描述</h3>
+            <p>不要说“我们已经改造出实时可玩的 OASIS”“Adapter 会自动识别并删除任意物体”或“已经实现任意视角长期一致的物理世界”。这些说法超过现有证据。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="next">
+        <div class="section-head">
+          <div class="section-no">06 / NEXT</div>
+          <div>
+            <h2>下一步学习与开发目标</h2>
+            <p>下一阶段不应继续美化演示，而应补齐动态几何、连续训练和放置交互三条证据链。</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="panel">
+            <h3>1 · 动态物理对齐</h3>
+            <ul class="checklist">
+              <li>自由更新 yaw、pitch 和相机位置；</li>
+              <li>实时投影目标 mask、深度和遮挡；</li>
+              <li>命中 / 差几像素未命中的反事实测试；</li>
+              <li>目标离屏再回望，ID 与状态不变。</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>2 · 多帧 Adapter 训练</h3>
+            <ul class="checklist">
+              <li>加入中心攻击和移动视角序列；</li>
+              <li>使用多步 rollout 监督；</li>
+              <li>抑制第 5–10 帧残影累积；</li>
+              <li>在未见场景和方块材质上验证。</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>3 · 最小放置闭环</h3>
+            <ul class="checklist">
+              <li>只支持一种方块；</li>
+              <li>射线选择相邻空 voxel；</li>
+              <li>库存 −1，air → block；</li>
+              <li>训练放置前/后与转头重访数据。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="panel callout good" style="margin-top:18px">
+          <h3>低算力运行目标</h3>
+          <p>WorldBridge、射线和传统前景保持 30–60 FPS；OASIS + Adapter 以约 1–5 FPS 异步更新；生成间隔使用保持或重投影；相机停稳、攻击完成和状态变化时优先请求新世界帧；生成不合格时回退到传统代理。</p>
+        </div>
+
+        <div class="panel" style="margin-top:18px">
+          <h3>关联文件与证据</h3>
+          <ul class="file-list">
+            <li><a href="../spatial_state_adapter.py">spatial_state_adapter.py · Adapter 实际结构</a></li>
+            <li><a href="../bridge_state.py">bridge_state.py · 64 维 BridgeStateV1</a></li>
+            <li><a href="../world_bridge.py">world_bridge.py · 权威状态与交互规则</a></li>
+            <li><a href="../outputs/spatial_adapter_centered_attack/report.json">中心视角单帧 A/B 报告</a></li>
+            <li><a href="../outputs/spatial_adapter_centered_persistence/report.json">中心视角十帧漂移报告</a></li>
+            <li><a href="../outputs/pure_interaction_demo_physically_aligned/report.json">物理中心对齐纯 Demo 报告</a></li>
+            <li><a href="0712工作日志.html">0712 工作日志</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-grid">
+        <span>Open-OASIS · WorldBridge 与 Adapter 问答手册</span>
+        <span>整理日期：2026-07-13 · 依据：本地代码、验收报告与今日问答</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

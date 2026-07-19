@@ -1,0 +1,386 @@
+[
+  {
+    "episode_id": "g00_break_revisit",
+    "group_id": "g00",
+    "scenario": "break_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T053951.968Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g00_break_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g00.json"
+  },
+  {
+    "episode_id": "g00_no_attack_revisit",
+    "group_id": "g00",
+    "scenario": "no_attack_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T054019.261Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g00_no_attack_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g00.json"
+  },
+  {
+    "episode_id": "g00_attack_miss",
+    "group_id": "g00",
+    "scenario": "attack_miss",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T054046.546Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g00_attack_miss.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g00.json"
+  },
+  {
+    "episode_id": "g01_break_revisit",
+    "group_id": "g01",
+    "scenario": "break_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T054719.863Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g01_break_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g01.json"
+  },
+  {
+    "episode_id": "g01_no_attack_revisit",
+    "group_id": "g01",
+    "scenario": "no_attack_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T054746.941Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g01_no_attack_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g01.json"
+  },
+  {
+    "episode_id": "g01_attack_miss",
+    "group_id": "g01",
+    "scenario": "attack_miss",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T054813.968Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g01_attack_miss.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g01.json"
+  },
+  {
+    "episode_id": "g02_break_revisit",
+    "group_id": "g02",
+    "scenario": "break_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T054842.987Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g02_break_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g02.json"
+  },
+  {
+    "episode_id": "g02_no_attack_revisit",
+    "group_id": "g02",
+    "scenario": "no_attack_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T054910.194Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g02_no_attack_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g02.json"
+  },
+  {
+    "episode_id": "g02_attack_miss",
+    "group_id": "g02",
+    "scenario": "attack_miss",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T054937.500Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g02_attack_miss.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g02.json"
+  },
+  {
+    "episode_id": "g03_break_revisit",
+    "group_id": "g03",
+    "scenario": "break_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055006.386Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g03_break_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g03.json"
+  },
+  {
+    "episode_id": "g03_no_attack_revisit",
+    "group_id": "g03",
+    "scenario": "no_attack_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055034.217Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g03_no_attack_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g03.json"
+  },
+  {
+    "episode_id": "g03_attack_miss",
+    "group_id": "g03",
+    "scenario": "attack_miss",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055101.291Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g03_attack_miss.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g03.json"
+  },
+  {
+    "episode_id": "g04_break_revisit",
+    "group_id": "g04",
+    "scenario": "break_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055130.242Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g04_break_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g04.json"
+  },
+  {
+    "episode_id": "g04_no_attack_revisit",
+    "group_id": "g04",
+    "scenario": "no_attack_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055157.313Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g04_no_attack_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g04.json"
+  },
+  {
+    "episode_id": "g04_attack_miss",
+    "group_id": "g04",
+    "scenario": "attack_miss",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055225.242Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g04_attack_miss.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g04.json"
+  },
+  {
+    "episode_id": "g05_break_revisit",
+    "group_id": "g05",
+    "scenario": "break_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055254.198Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g05_break_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g05.json"
+  },
+  {
+    "episode_id": "g05_no_attack_revisit",
+    "group_id": "g05",
+    "scenario": "no_attack_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055321.397Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g05_no_attack_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g05.json"
+  },
+  {
+    "episode_id": "g05_attack_miss",
+    "group_id": "g05",
+    "scenario": "attack_miss",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055348.577Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g05_attack_miss.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g05.json"
+  },
+  {
+    "episode_id": "g06_break_revisit",
+    "group_id": "g06",
+    "scenario": "break_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055417.634Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g06_break_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g06.json"
+  },
+  {
+    "episode_id": "g06_no_attack_revisit",
+    "group_id": "g06",
+    "scenario": "no_attack_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055444.844Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g06_no_attack_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g06.json"
+  },
+  {
+    "episode_id": "g06_attack_miss",
+    "group_id": "g06",
+    "scenario": "attack_miss",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055512.077Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g06_attack_miss.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g06.json"
+  },
+  {
+    "episode_id": "g07_break_revisit",
+    "group_id": "g07",
+    "scenario": "break_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055541.725Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g07_break_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g07.json"
+  },
+  {
+    "episode_id": "g07_no_attack_revisit",
+    "group_id": "g07",
+    "scenario": "no_attack_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055608.750Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g07_no_attack_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g07.json"
+  },
+  {
+    "episode_id": "g07_attack_miss",
+    "group_id": "g07",
+    "scenario": "attack_miss",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055636.681Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g07_attack_miss.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g07.json"
+  },
+  {
+    "episode_id": "g08_break_revisit",
+    "group_id": "g08",
+    "scenario": "break_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T054533.884Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g08_break_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g08.json"
+  },
+  {
+    "episode_id": "g08_no_attack_revisit",
+    "group_id": "g08",
+    "scenario": "no_attack_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T054601.007Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g08_no_attack_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g08.json"
+  },
+  {
+    "episode_id": "g08_attack_miss",
+    "group_id": "g08",
+    "scenario": "attack_miss",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T054628.288Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g08_attack_miss.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g08.json"
+  },
+  {
+    "episode_id": "g09_break_revisit",
+    "group_id": "g09",
+    "scenario": "break_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055706.486Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g09_break_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g09.json"
+  },
+  {
+    "episode_id": "g09_no_attack_revisit",
+    "group_id": "g09",
+    "scenario": "no_attack_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055733.575Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g09_no_attack_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g09.json"
+  },
+  {
+    "episode_id": "g09_attack_miss",
+    "group_id": "g09",
+    "scenario": "attack_miss",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055801.058Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g09_attack_miss.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g09.json"
+  },
+  {
+    "episode_id": "g10_break_revisit",
+    "group_id": "g10",
+    "scenario": "break_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055829.904Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g10_break_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g10.json"
+  },
+  {
+    "episode_id": "g10_no_attack_revisit",
+    "group_id": "g10",
+    "scenario": "no_attack_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055857.742Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g10_no_attack_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g10.json"
+  },
+  {
+    "episode_id": "g10_attack_miss",
+    "group_id": "g10",
+    "scenario": "attack_miss",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T055924.894Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g10_attack_miss.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g10.json"
+  },
+  {
+    "episode_id": "g11_break_revisit",
+    "group_id": "g11",
+    "scenario": "break_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T060234.185Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g11_break_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g11.json"
+  },
+  {
+    "episode_id": "g11_no_attack_revisit",
+    "group_id": "g11",
+    "scenario": "no_attack_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T060301.231Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g11_no_attack_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g11.json"
+  },
+  {
+    "episode_id": "g11_attack_miss",
+    "group_id": "g11",
+    "scenario": "attack_miss",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T060328.573Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g11_attack_miss.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g11.json"
+  },
+  {
+    "episode_id": "g12_break_revisit",
+    "group_id": "g12",
+    "scenario": "break_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T060359.039Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g12_break_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g12.json"
+  },
+  {
+    "episode_id": "g12_no_attack_revisit",
+    "group_id": "g12",
+    "scenario": "no_attack_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T060426.295Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g12_no_attack_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g12.json"
+  },
+  {
+    "episode_id": "g12_attack_miss",
+    "group_id": "g12",
+    "scenario": "attack_miss",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T060453.589Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g12_attack_miss.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g12.json"
+  },
+  {
+    "episode_id": "g13_break_revisit",
+    "group_id": "g13",
+    "scenario": "break_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T060524.131Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g13_break_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g13.json"
+  },
+  {
+    "episode_id": "g13_no_attack_revisit",
+    "group_id": "g13",
+    "scenario": "no_attack_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T060551.325Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g13_no_attack_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g13.json"
+  },
+  {
+    "episode_id": "g13_attack_miss",
+    "group_id": "g13",
+    "scenario": "attack_miss",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T060618.574Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g13_attack_miss.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g13.json"
+  },
+  {
+    "episode_id": "g14_break_revisit",
+    "group_id": "g14",
+    "scenario": "break_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T060649.166Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g14_break_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g14.json"
+  },
+  {
+    "episode_id": "g14_no_attack_revisit",
+    "group_id": "g14",
+    "scenario": "no_attack_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T060716.314Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g14_no_attack_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g14.json"
+  },
+  {
+    "episode_id": "g14_attack_miss",
+    "group_id": "g14",
+    "scenario": "attack_miss",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T060743.631Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g14_attack_miss.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g14.json"
+  },
+  {
+    "episode_id": "g15_break_revisit",
+    "group_id": "g15",
+    "scenario": "break_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T054341.885Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g15_break_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g15.json"
+  },
+  {
+    "episode_id": "g15_no_attack_revisit",
+    "group_id": "g15",
+    "scenario": "no_attack_revisit",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T054409.113Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g15_no_attack_revisit.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g15.json"
+  },
+  {
+    "episode_id": "g15_attack_miss",
+    "group_id": "g15",
+    "scenario": "attack_miss",
+    "session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T054436.647Z",
+    "episode_validation_report": "outputs/minecraft_collection_v2/reports/g15_attack_miss.json",
+    "group_validation_report": "outputs/minecraft_collection_v2/group_reports/g15.json"
+  }
+]

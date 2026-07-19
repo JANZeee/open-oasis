@@ -1,0 +1,21 @@
+{
+  "episodes": 12,
+  "counterfactual_groups": 4,
+  "source_ticks": 2880,
+  "rgb_observations": 948,
+  "rgb_drops": 0,
+  "destroy_events": 4,
+  "visual_transient_observations": 18,
+  "state_supervision_eligible_observations": 636,
+  "rgb_bytes": 236411029,
+  "splits": {
+    "train": 6,
+    "validation": 3,
+    "test": 3
+  },
+  "scenario_counts": {
+    "break_revisit": 4,
+    "no_attack_revisit": 4,
+    "attack_miss": 4
+  }
+}

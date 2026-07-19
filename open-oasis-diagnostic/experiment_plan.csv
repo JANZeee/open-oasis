@@ -1,0 +1,23 @@
+﻿id,阶段,目的,变体,主指标,预期/门槛,优先级
+A0,正确性,重建无记忆可复现基线,exact / stream；6-step；memory off,逐帧输出hash、failure time、p50/p95延迟,同配置重复运行结果一致,P0
+A1,正确性,隔离随机数因果,预生成 frame/context/memory noise,noise hash、ON/OFF逐帧差异,开关不改变非目标随机量,P0
+A2,正确性,部署与评测同配置,play manifest vs eval manifest,配置diff,除输出路径外为零差异,P0
+A3,正确性,权重兼容和完整性,官方 safetensors / 转换 pt,missing/unexpected、SHA-256、输出hash,strict load 通过,P0
+A4,缓存,验证基础缓存,full sequence / exact cached / stream,每层 max abs error、长期误差,exact 在数值容差内,P0
+B0,采样,找长时速度质量 Pareto,DDIM/DPM2M × 4/6/10/15 steps,200/1000帧失败率、动作F1、LPIPS、延迟,选非支配配置,P0
+B1,上下文噪声,确定稳定性最优区间,off / t14/25/50/100,flicker、warp error、failure time,不是只看颜色漂移,P0
+B2,缓存,控制 stream 隐状态漂移,exact / stream / recache8 / recache16,长期结构指标、延迟、KV norm,periodic recache 找到折中,P1
+B3,回投,分离周期与强度,period 0/1/2/4/8 × beta 0.1/0.25/0.5/1,VAE round-trip、flicker、延迟、failure,选最小必要回投或关闭,P1
+B4,色彩,验证是否掩盖指标,anchor 0/0.25/0.5/1；scene gate on/off,合法场景变化、结构指标、histogram,不以histogram为主,P1
+C0,记忆安全,量化 legacy memory 危害,off vs legacy raw K/V,false trigger、非重访回归、硬切,建立负面基线,P0
+C1,记忆编码,验证 live-cache 污染,legacy vs isolated-cache K/V,触发跳变、attention、DINO/LPIPS,isolated 不应恶化非重访,P0
+C2,记忆对齐,验证空间配准必要性,unwarped K/V / warped latent / masked warped feature,revisit及non-revisit指标,对齐方案显著更安全,P0
+C3,位姿,比较索引来源,command / flow / true pose,pose error、retrieval precision/recall,true pose 作为上限,P0
+C4,状态机,抑制连续误注入,none / departure / cooldown / streak cap,最大连注、false trigger、动作冻结,false trigger<1%,P0
+C5,记忆负样本,防相似地点错配,同地点正样本 / 相似纹理不同地点 / 过期状态,检索AUPRC、错误复制率,hard negative明显降低误检,P0
+D0,训练型记忆,最小有效 adapter,late4 / every4 / all blocks；10/20/30M,revisit、non-revisit、训练显存,零初始化且无回归,P1
+D1,训练策略,闭合 exposure gap,teacher / mixed / self-forcing,1000帧失败率、tLPIPS、action F1,self-generated history 改善,P1
+D2,联合去噪,减慢误差传播,1 / 2 / 4 frame joint denoise,延迟、长期一致、动作响应,2-4帧取得折中,P2
+E0,本地部署,精度/后端基准,MPS fp32/fp16/bf16；MLX fp16/int8/int4,p50/p95、峰值内存、200/1000帧质量,先8bit再4bit,P1
+E1,蒸馏,缩小 dynamics,608M / 350M / 250M student,质量、动作、延迟、内存,选稳定非支配模型,P2
+E2,VAE压缩,减少解码与回投成本,229M VAE / distilled 120M / 80M,重建LPIPS、累计漂移、延迟,最终不依赖每帧回投,P2

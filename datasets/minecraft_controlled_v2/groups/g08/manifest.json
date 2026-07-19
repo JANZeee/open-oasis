@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "group_id": "g08",
+  "arena_variant": 2,
+  "target_block_id": "minecraft:grass_block",
+  "target_block_pos": [
+    6,
+    -59,
+    32
+  ],
+  "camera_variant": 2,
+  "revisit_yaw_offset_deg": -18.0,
+  "revisit_pitch_offset_deg": 3.0,
+  "status": "PASS",
+  "validated_at_utc": "2026-07-13T06:01:49.433431+00:00",
+  "mask_path": "counterfactual_target_mask.png",
+  "mask_sha256": "842926291ce7c38053aca91dd0b63725a87b59bb5df66f0eaccd9c902b673c47",
+  "mask_semantics": "majority high-amplitude RGB difference between paired destroyed and intact stable-revisit frames; not a native semantic or instance mask",
+  "difference_threshold_max_channel": 16,
+  "majority_votes_required": 8,
+  "source_stable_ticks": [
+    192,
+    195,
+    198,
+    201,
+    204,
+    207,
+    210,
+    213,
+    216,
+    219,
+    222,
+    225,
+    228,
+    231,
+    234,
+    237
+  ],
+  "mask_bbox_xyxy": [
+    353,
+    124,
+    455,
+    213
+  ],
+  "mask_pixels": 7989,
+  "mask_fraction": 0.03467447916666667,
+  "source_group_report": "outputs/minecraft_collection_v2/group_reports/g08.json"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "episode_id": "v03_no_attack_revisit",
+  "scenario": "no_attack_revisit",
+  "variant": 3,
+  "split": "test",
+  "transitions": 79,
+  "source_ticks": 240,
+  "rgb_drops": 0,
+  "destroy_tick": null,
+  "destroy_events": 0,
+  "visual_transient_observations": 0,
+  "state_supervision_eligible_observations": 54,
+  "source_session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T052245.847Z",
+  "source_validation_report": "outputs/minecraft_collection/reports/v03_no_attack_revisit.json",
+  "source_hashes_sha256": {
+    "manifest.json": "d0cbb53a3c96e6ffd490b07eddcaa5227f8c827291bfbc313dde9ead7d2296a8",
+    "ticks.jsonl": "f71308b383b13528320ea79a5fb74a80a5c4f8a867d2fe3895798ed083af10a8",
+    "frames.jsonl": "11baf9a98b2122d1579a9805dd2d091b613c9f60507a14c8145d434c241ab3d7",
+    "rgb.jsonl": "19aceb99b60de1617976d05032b66a440a8cec3c5af511d9d60c907860b40987",
+    "rgb_drops.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

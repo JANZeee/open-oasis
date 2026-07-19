@@ -1,0 +1,25 @@
+﻿id,结论等级,优先级,领域,问题,本地证据,影响,建议
+E01,确定,P0,项目性质,仓库是纯推理侧 fork，不含本地训练链路,README.md:1-5；未发现 trainer/dataloader/loss/optimizer,当前无法针对根因训练修复,新增数据与 adapter/self-forcing 训练路径
+E02,确定,P0,默认配置,已知有害的 memory 仍在交互入口默认开启,"play_oasis.py:54-64,169-172；README.md:42-49",默认用户直接遭遇误注入,改为 --memory 显式开启，生产默认 off
+E03,确定,P0,空间记忆,历史 temporal K/V 未做视角/空间对齐,attention.py:39-48；oasis_engine.py:496-500,物体身份混淆、几何扭曲、硬切,弃用 raw unwarped K/V；使用 pose-aware aligned memory
+E04,高概率,P0,记忆编码,memory K/V 提取读取当前 live cache,oasis_engine.py:492-545,历史表示被当前时间线污染,使用独立空 cache 或专用 memory encoder
+E05,确定,P1,动作条件,memory K/V 用 zero action 重算,oasis_engine.py:543-545,历史帧条件与真实生成条件不一致,保存历史 action 并复用
+E06,确定,P0,随机性,memory K/V 每次经 _stab 重新采样噪声,"oasis_engine.py:539-546,601-606",记忆目标抖动；破坏配对消融,固定/预计算 memory token；拆分 RNG
+E07,确定,P0,位姿时序,新帧写入 memory 后才用光流更新 pose,oasis_engine.py:409-445,图像与 pose 至少错配一帧,区分 pre-action/predicted/post-observation pose
+E08,确定,P1,状态机,mem_lock 定义但未读取；_mem_lock_kv 未消费,"oasis_engine.py:156-166,571-599",同一错误帧可无限锁定,实现 TTL/streak cap/cooldown 或删除死参数
+E09,确定,P1,增益,_mem_ramp=[1.0]，时间渐入退化,"oasis_engine.py:156-163,308-312",触发首帧强注入,实现可测试 schedule；限制 max gain
+E10,确定,P0,实验因果,memory ON 在采样前额外消耗全局 RNG,"oasis_engine.py:298-320,539-546；diag_onoff_grid.py:14-33",ON/OFF 不是严格同噪声对照,预生成逐帧噪声并使用独立 Generator
+E11,确定,P0,评测协议,72/140/360°来自错误固定转速常数,eval_spin.py:54；action_script.py:79-96；research/memory-misinjection-2026-07-07.md,闭环、away、revisit 标签失真,使用真实 simulator pose；验证实际到达误差
+E12,高概率,P0,位姿估计,全帧 Farneback 光流无 mask/置信度且受生成错误反馈,"oasis_engine.py:258-289,442-445",静止吸引子与错误检索形成正反馈,优先真实 pose；视觉里程计仅回退
+E13,确定,P0,配置一致性,play 强制 smooth+memory；eval_rollout 未启用,play_oasis.py:54-64；eval_rollout.py:67-83,报告未验证实际部署默认,统一 EngineConfig 和 build_engine
+E14,确定,P0,回投语义,smooth=True 时 reproject_every>0 均每帧回投,oasis_engine.py:386-407；play_oasis.py:60-61,CLI 参数含义错误；额外延迟/重建偏差,拆分 period 与 strength
+E15,确定,P1,评价偏差,color_anchor 直接优化到 reset 的 RGB histogram,oasis_engine.py:395-405；eval_rollout.py:51-64,指标改善不等于世界状态稳定,取消 histogram 主指标；scene-aware 低频校正
+E16,高概率,P0,长时自回归,有限 32 帧上下文外推且无 self-generated history 训练,dit.py:200-212；仓库无训练脚本,exposure bias、误差累积、结构坍塌,self-forcing/rollout fine-tuning
+E17,高概率,P1,缓存,stream 只 drop oldest、不重算保留 K/V,oasis_engine.py:420-436,退化历史成为隐藏递归状态,exact/periodic recache/训练型 cache 管理消融
+E18,待实验,P1,采样器,4-step DPM2M 被称为近似 10-step，但缺原始长时证据,README.md:34；缺少 raw paired results,少步误差可能被长序列放大,4/6/10/15 step 长时 Pareto
+E19,确定,P0,权重加载,engine 只 torch.load .pt；DiT strict=False,oasis_engine.py:181-187；README.md:14-18,官方 safetensors 无法直接加载；错权重可静默运行,suffix-aware strict loader + hash
+E20,确定,P0,资产完整性,权重、默认 actions、依赖锁、raw outputs、训练数据缺失,missing_and_expected_files.csv,无法复现或端到端运行,发布 manifest、最小样例和结果包
+E21,确定,P1,平台兼容,无条件 torch.mps.empty_cache；旧 torchvision video API,sweep_spin.py:60；exp_memory_revisit.py:74；generate.py:9,跨平台脚本崩溃,平台 guard；统一 PyAV/video_io
+E22,确定,P1,测试范围,selftest 仅覆盖窄基础 cached path,oasis_engine.py:642-666,“整体数学无损”表述过度,为 stream/noise/memory/reproject 增加独立测试
+E23,确定,P1,扫参可信度,eval_spin 接受未被引擎消费的字段,eval_spin.py:68-71,扫参可能产生 no-op 结果,配置 schema 拒绝未知字段
+E24,确定,P0,视觉结果,200 帧优化结果仍有几何简化、白墙化和身份变化,docs/figures 与 contact sheet,不能称为稳定世界状态,采用几何/身份/失败率指标重评

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "episode_id": "v00_attack_miss",
+  "scenario": "attack_miss",
+  "variant": 0,
+  "split": "train",
+  "transitions": 79,
+  "source_ticks": 240,
+  "rgb_drops": 0,
+  "destroy_tick": null,
+  "destroy_events": 0,
+  "visual_transient_observations": 0,
+  "state_supervision_eligible_observations": 54,
+  "source_session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T051721.200Z",
+  "source_validation_report": "outputs/minecraft_collection/reports/v00_attack_miss.json",
+  "source_hashes_sha256": {
+    "manifest.json": "ce28649294982a18c5d6d8234e822b1aad0d30ac5d6e1ddcb54616bebb3f2b4c",
+    "ticks.jsonl": "4db2e9fdf8fe1c58ee3f9836e61be4734c7b3c60e0108e0c23a764345a2e8bdd",
+    "frames.jsonl": "0ed74c6b11c5eb482230edb47e97f9379528aefb63a2d2cd245b2a21f196b3b8",
+    "rgb.jsonl": "44909d374b73135319db751226d2ae4d3bc17742bfbca172f97964a3dae94c0f",
+    "rgb_drops.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

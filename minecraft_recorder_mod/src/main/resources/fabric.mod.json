@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "oasis_recorder",
+  "version": "${version}",
+  "name": "OASIS Recorder",
+  "description": "Tick-aligned local Minecraft recorder for the Open-OASIS research prototype.",
+  "authors": [
+    "Open-OASIS local research project"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "ai.openoasis.recorder.OasisRecorderMod"
+    ],
+    "client": [
+      "ai.openoasis.recorder.OasisRecorderClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "episode_id": "f13_break_revisit",
+  "group_id": "f13",
+  "scenario": "break_revisit",
+  "split": "train_pool",
+  "arena_variant": 1,
+  "camera_variant": 1,
+  "target_block_id": "minecraft:stone",
+  "target_block_pos": [
+    4,
+    -59,
+    32
+  ],
+  "revisit_yaw_offset_deg": -18.0,
+  "revisit_pitch_offset_deg": -2.0,
+  "transitions": 79,
+  "source_ticks": 240,
+  "rgb_drops": 0,
+  "destroy_events": 1,
+  "break_visual_transient_observations": 47,
+  "state_supervision_eligible_observations": 16,
+  "source_session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260714T065944.946Z",
+  "source_validation_report": "outputs/minecraft_collection_v3/reports/f13_break_revisit.json",
+  "source_group_validation_report": "outputs/minecraft_collection_v3/group_reports/f13.json",
+  "source_manifest_identity": {
+    "controlled_group_id": "f13",
+    "controlled_arena_variant": 1,
+    "controlled_target_block_id": "minecraft:stone",
+    "controlled_target_block_pos": [
+      4,
+      -59,
+      32
+    ]
+  },
+  "source_hashes_sha256": {
+    "manifest.json": "cd756edf3e760eb28b6e39ea31ee35aadd1f1985fd0c96311f530a79340d8607",
+    "ticks.jsonl": "84b52decca08bd150be0da79f86509458c81068328ea4df84d9c23ddea078a14",
+    "frames.jsonl": "d6156341e8c6e9a3fd9b51a7296bc3f814eb5ba7a186e54a8cbd3df5788cd9b5",
+    "rgb.jsonl": "3a302737ed057cc0415a6a1846ccdc98039829863d3a13ef53e6ad874e140616",
+    "rgb_drops.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

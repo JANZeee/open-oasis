@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "group_id": "g01",
+  "arena_variant": 0,
+  "target_block_id": "minecraft:dirt",
+  "target_block_pos": [
+    5,
+    -59,
+    32
+  ],
+  "camera_variant": 1,
+  "revisit_yaw_offset_deg": -6.0,
+  "revisit_pitch_offset_deg": -7.0,
+  "status": "PASS",
+  "validated_at_utc": "2026-07-13T06:01:24.895753+00:00",
+  "mask_path": "counterfactual_target_mask.png",
+  "mask_sha256": "e34d5d4157db4264c2e457e9c6fe43f287ea15ac74e83bd8b146079fdbe1c072",
+  "mask_semantics": "majority high-amplitude RGB difference between paired destroyed and intact stable-revisit frames; not a native semantic or instance mask",
+  "difference_threshold_max_channel": 16,
+  "majority_votes_required": 8,
+  "source_stable_ticks": [
+    192,
+    195,
+    198,
+    201,
+    204,
+    207,
+    210,
+    213,
+    216,
+    219,
+    222,
+    225,
+    228,
+    231,
+    234,
+    237
+  ],
+  "mask_bbox_xyxy": [
+    298,
+    168,
+    388,
+    261
+  ],
+  "mask_pixels": 7947,
+  "mask_fraction": 0.0344921875,
+  "source_group_report": "outputs/minecraft_collection_v2/group_reports/g01.json"
+}

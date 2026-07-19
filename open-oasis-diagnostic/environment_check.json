@@ -1,0 +1,50 @@
+{
+  "python": "3.13.5 (main, May  5 2026, 21:05:52) [GCC 14.2.0]",
+  "platform": "Linux-4.4.0-x86_64-with-glibc2.41",
+  "packages": {
+    "torch": {
+      "installed": true,
+      "version": "2.10.0+cpu"
+    },
+    "torchvision": {
+      "installed": true,
+      "version": "0.25.0+cpu"
+    },
+    "einops": {
+      "installed": true,
+      "version": "0.8.2"
+    },
+    "cv2": {
+      "installed": true,
+      "version": "4.13.0"
+    },
+    "safetensors": {
+      "installed": true,
+      "version": "0.7.0"
+    },
+    "timm": {
+      "installed": false,
+      "error": "ModuleNotFoundError: No module named 'timm'"
+    },
+    "av": {
+      "installed": false,
+      "error": "ModuleNotFoundError: No module named 'av'"
+    },
+    "pygame": {
+      "installed": false,
+      "error": "ModuleNotFoundError: No module named 'pygame'"
+    },
+    "matplotlib": {
+      "installed": true,
+      "version": "3.10.8"
+    },
+    "tqdm": {
+      "installed": true,
+      "version": "4.67.3"
+    },
+    "diffusers": {
+      "installed": false,
+      "error": "ModuleNotFoundError: No module named 'diffusers'"
+    }
+  }
+}

@@ -289,7 +289,7 @@ class DiT(nn.Module):
         imgs = x.reshape(shape=(x.shape[0], c, h * p, w * p))
         return imgs
 
-    def forward(self, x, t, external_cond=None):
+    def forward(self, x, t, external_cond=None, spatial_residual=None):
         """
         Forward pass of DiT.
         x: (B, T, C, H, W) tensor of spatial inputs (images or latent representations of images)
@@ -303,6 +303,13 @@ class DiT(nn.Module):
         x = self.x_embedder(x)  # (B*T, C, H, W) -> (B*T, H/2, W/2, D) , C = 16, D = d_model
         # restore shape
         x = rearrange(x, "(b t) h w d -> b t h w d", t=T)
+        if spatial_residual is not None:
+            if spatial_residual.shape != x.shape:
+                raise ValueError(
+                    f"spatial_residual must match patch tokens {tuple(x.shape)}, "
+                    f"got {tuple(spatial_residual.shape)}"
+                )
+            x = x + spatial_residual.to(device=x.device, dtype=x.dtype)
         # embed noise steps
         t = rearrange(t, "b t -> (b t)")
         c = self.t_embedder(t)  # (N, D)

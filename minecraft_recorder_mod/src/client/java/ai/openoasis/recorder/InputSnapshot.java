@@ -1,0 +1,64 @@
+package ai.openoasis.recorder;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.registries.BuiltInRegistries;
+
+/** Input state sampled at START_CLIENT_TICK, before the resulting state is recorded. */
+record InputSnapshot(
+        long monotonicTimeNs,
+        float startYawDeg,
+        float startPitchDeg,
+        boolean inventory,
+        boolean[] hotbar,
+        boolean forward,
+        boolean back,
+        boolean left,
+        boolean right,
+        boolean jump,
+        boolean sneak,
+        boolean sprint,
+        boolean swapHands,
+        boolean attack,
+        boolean use,
+        boolean pickItem,
+        boolean drop,
+        boolean mouseGrabbed,
+        int selectedHotbarSlot,
+        String selectedItemId,
+        int selectedItemCount) {
+
+    static InputSnapshot capture(Minecraft client) {
+        boolean[] hotbar = new boolean[9];
+        for (int index = 0; index < hotbar.length; index++) {
+            hotbar[index] = client.options.keyHotbarSlots[index].isDown();
+        }
+        Inventory inventory = client.player.getInventory();
+        ItemStack selected = inventory.getSelectedItem();
+        String itemId = selected.isEmpty() ? "minecraft:air"
+                : BuiltInRegistries.ITEM.getKey(selected.getItem()).toString();
+        return new InputSnapshot(
+                System.nanoTime(),
+                client.player.getYRot(),
+                client.player.getXRot(),
+                client.options.keyInventory.isDown(),
+                hotbar,
+                client.options.keyUp.isDown(),
+                client.options.keyDown.isDown(),
+                client.options.keyLeft.isDown(),
+                client.options.keyRight.isDown(),
+                client.options.keyJump.isDown(),
+                client.options.keyShift.isDown(),
+                client.options.keySprint.isDown(),
+                client.options.keySwapOffhand.isDown(),
+                client.options.keyAttack.isDown(),
+                client.options.keyUse.isDown(),
+                client.options.keyPickItem.isDown(),
+                client.options.keyDrop.isDown(),
+                client.mouseHandler.isMouseGrabbed(),
+                inventory.getSelectedSlot() + 1,
+                itemId,
+                selected.getCount());
+    }
+}

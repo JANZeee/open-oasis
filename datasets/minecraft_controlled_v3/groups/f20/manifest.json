@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "group_id": "f20",
+  "arena_variant": 2,
+  "replicate": 0,
+  "split_role": "train_pool",
+  "target_block_id": "minecraft:stone",
+  "target_block_pos": [
+    6,
+    -59,
+    32
+  ],
+  "camera_variant": 0,
+  "revisit_yaw_offset_deg": -18.0,
+  "revisit_pitch_offset_deg": 3.0,
+  "status": "PASS",
+  "validated_at_utc": "2026-07-14T07:11:06.691013+00:00",
+  "mask_path": "counterfactual_target_mask.png",
+  "mask_sha256": "f9c696a7886fb7ede8d23e40b18a015a496b5a2179412bd512b09c41902efefb",
+  "mask_semantics": "majority high-amplitude RGB difference between paired destroyed and intact stable-revisit frames; not a native semantic or instance mask",
+  "difference_threshold_max_channel": 16,
+  "majority_votes_required": 9,
+  "source_stable_ticks": [
+    189,
+    192,
+    195,
+    198,
+    201,
+    204,
+    207,
+    210,
+    213,
+    216,
+    219,
+    222,
+    225,
+    228,
+    231,
+    234,
+    237
+  ],
+  "mask_bbox_xyxy": [
+    353,
+    124,
+    455,
+    213
+  ],
+  "mask_pixels": 8030,
+  "mask_fraction": 0.03485243055555556,
+  "source_group_report": "outputs/minecraft_collection_v3/group_reports/f20.json"
+}

@@ -71,7 +71,9 @@ def run_case(deg_label, turn_frames):
         print(f"  memory={memory}: 回望 SSIM={s_ret:.3f}  转开={s_away:.3f}  "
               f"mem_events={eng.mem_events}")
         del eng
-        import gc; gc.collect(); torch.mps.empty_cache()
+        import gc; gc.collect()
+        if torch.backends.mps.is_available():
+            torch.mps.empty_cache()
 
     # 并排图:上排 memory off,下排 on
     def row(frs, tag):

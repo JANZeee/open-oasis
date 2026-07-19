@@ -55,7 +55,8 @@ for i in range(N_TURN):
 
 print(f"\n总触发帧数 mem_events={eng.mem_events}")
 # 保存帧序列供肉眼看过渡
-import cv2
+import cv2, os
+os.makedirs("outputs", exist_ok=True)
 out = "outputs/diag_spin_trace.mp4"
 h, w, _ = frames[0].shape
 vw = cv2.VideoWriter(out, cv2.VideoWriter_fourcc(*"mp4v"), 10, (w, h))

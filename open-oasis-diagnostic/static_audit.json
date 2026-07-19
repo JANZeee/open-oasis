@@ -1,0 +1,940 @@
+{
+  "imports": {
+    "action_script.py": [
+      "sys",
+      "pathlib.Path",
+      "torch",
+      "utils.ACTION_KEYS"
+    ],
+    "attention.py": [
+      "typing.Optional",
+      "collections.namedtuple",
+      "torch",
+      "torch.nn",
+      "torch.nn.functional",
+      "einops.rearrange",
+      "rotary_embedding_torch.RotaryEmbedding,apply_rotary_emb"
+    ],
+    "diag_onoff_grid.py": [
+      "cv2",
+      "numpy",
+      "torch",
+      "oasis_engine.make_action",
+      "eval_spin.build,_ssim"
+    ],
+    "diag_spin_smooth.py": [
+      "numpy",
+      "oasis_engine.make_action",
+      "eval_spin.build,_ssim,_framediff"
+    ],
+    "diag_spin_trace.py": [
+      "numpy",
+      "oasis_engine.make_action",
+      "eval_spin.build",
+      "cv2"
+    ],
+    "diag_turnrate.py": [
+      "numpy",
+      "cv2",
+      "oasis_engine.make_action",
+      "eval_spin.build"
+    ],
+    "dit.py": [
+      "typing.Optional,Literal",
+      "torch",
+      "torch.nn",
+      "rotary_embedding_torch.RotaryEmbedding",
+      "einops.rearrange",
+      "attention.SpatialAxialAttention,TemporalAxialAttention",
+      "timm.models.vision_transformer.Mlp",
+      "timm.layers.helpers.to_2tuple",
+      "math"
+    ],
+    "dream_nature.py": [
+      "subprocess",
+      "sys",
+      "datetime.datetime",
+      "pathlib.Path",
+      "json",
+      "matplotlib",
+      "matplotlib.pyplot",
+      "numpy",
+      "av"
+    ],
+    "eval_rollout.py": [
+      "argparse",
+      "json",
+      "pathlib.Path",
+      "cv2",
+      "numpy",
+      "torch",
+      "oasis_engine.OasisEngine,make_action"
+    ],
+    "eval_spin.py": [
+      "sys",
+      "pathlib.Path",
+      "cv2",
+      "numpy",
+      "torch",
+      "oasis_engine.OasisEngine,make_action",
+      "gc"
+    ],
+    "exp_memory_revisit.py": [
+      "sys",
+      "pathlib.Path",
+      "cv2",
+      "numpy",
+      "torch",
+      "oasis_engine.OasisEngine,make_action",
+      "gc"
+    ],
+    "generate.py": [
+      "torch",
+      "dit.DiT_models",
+      "vae.VAE_models",
+      "torchvision.io.read_video,write_video",
+      "utils.load_prompt,load_actions,sigmoid_beta_schedule",
+      "tqdm.tqdm",
+      "einops.rearrange",
+      "torch.autocast",
+      "safetensors.torch.load_model",
+      "argparse",
+      "pprint.pprint",
+      "os"
+    ],
+    "generate_mps.py": [
+      "argparse",
+      "json",
+      "os",
+      "time",
+      "pprint.pprint",
+      "torch",
+      "einops.rearrange",
+      "safetensors.torch.load_model",
+      "video_io.write_video",
+      "tqdm.tqdm",
+      "dit.DiT_models",
+      "utils.load_actions,load_prompt,sigmoid_beta_schedule",
+      "vae.VAE_models",
+      "numpy"
+    ],
+    "interactive_oasis.py": [
+      "argparse",
+      "sys",
+      "time",
+      "datetime.datetime",
+      "pathlib.Path",
+      "matplotlib",
+      "matplotlib.pyplot",
+      "numpy",
+      "torch",
+      "oasis_engine.OasisEngine,make_action",
+      "cv2"
+    ],
+    "make_action_figures.py": [
+      "pathlib.Path",
+      "av",
+      "cv2",
+      "matplotlib",
+      "matplotlib.pyplot",
+      "numpy"
+    ],
+    "make_lookback_far_figures.py": [
+      "pathlib.Path",
+      "av",
+      "cv2",
+      "matplotlib",
+      "matplotlib.pyplot",
+      "numpy"
+    ],
+    "make_lookback_figures.py": [
+      "pathlib.Path",
+      "av",
+      "cv2",
+      "matplotlib",
+      "matplotlib.pyplot",
+      "numpy"
+    ],
+    "oasis_engine.py": [
+      "time",
+      "pathlib.Path",
+      "torch",
+      "einops.rearrange",
+      "torch.nn.functional",
+      "dit.DiT_models",
+      "utils.ACTION_KEYS,sigmoid_beta_schedule,load_prompt",
+      "vae.VAE_models",
+      "time",
+      "sys",
+      "math",
+      "cv2",
+      "numpy",
+      "cv2",
+      "math"
+    ],
+    "play_oasis.py": [
+      "argparse",
+      "time",
+      "datetime.datetime",
+      "pathlib.Path",
+      "numpy",
+      "pygame",
+      "torch",
+      "oasis_engine.OasisEngine,make_action",
+      "cv2"
+    ],
+    "rotary_embedding_torch.py": [
+      "__future__.annotations",
+      "math.pi,log",
+      "torch",
+      "torch.nn.Module,ModuleList",
+      "torch.amp.autocast",
+      "torch.nn,einsum,broadcast_tensors,Tensor",
+      "einops.rearrange,repeat",
+      "typing.Literal"
+    ],
+    "sweep_spin.py": [
+      "sys",
+      "pathlib.Path",
+      "numpy",
+      "torch",
+      "cv2",
+      "oasis_engine.OasisEngine,make_action",
+      "eval_spin.spin_script,_ssim",
+      "gc"
+    ],
+    "utils.py": [
+      "math",
+      "torch",
+      "torch.nn",
+      "torchvision.io.read_image",
+      "video_io.read_video",
+      "torchvision.transforms.functional.resize",
+      "einops.rearrange",
+      "typing.Mapping,Sequence"
+    ],
+    "vae.py": [
+      "numpy",
+      "math",
+      "functools",
+      "collections.namedtuple",
+      "torch",
+      "torch.nn",
+      "torch.nn.functional",
+      "einops.rearrange",
+      "timm.models.vision_transformer.Mlp",
+      "timm.layers.helpers.to_2tuple",
+      "rotary_embedding_torch.RotaryEmbedding,apply_rotary_emb",
+      "dit.PatchEmbed"
+    ],
+    "video_io.py": [
+      "av",
+      "numpy",
+      "torch"
+    ]
+  },
+  "attrs": {
+    "action_script.py": {
+      "reads": {},
+      "writes": {}
+    },
+    "attention.py": {
+      "reads": {
+        "inner_dim": 4,
+        "to_out": 2,
+        "heads": 9,
+        "rotary_emb": 5,
+        "is_causal": 1,
+        "to_qkv": 2
+      },
+      "writes": {
+        "inner_dim": 4,
+        "heads": 2,
+        "head_dim": 2,
+        "to_qkv": 2,
+        "to_out": 2,
+        "rotary_emb": 2,
+        "is_causal": 1
+      }
+    },
+    "diag_onoff_grid.py": {
+      "reads": {},
+      "writes": {}
+    },
+    "diag_spin_smooth.py": {
+      "reads": {},
+      "writes": {}
+    },
+    "diag_spin_trace.py": {
+      "reads": {},
+      "writes": {}
+    },
+    "diag_turnrate.py": {
+      "reads": {},
+      "writes": {}
+    },
+    "dit.py": {
+      "reads": {
+        "flatten": 1,
+        "blocks": 2,
+        "out_channels": 2,
+        "proj": 1,
+        "norm": 1,
+        "timestep_embedding": 1,
+        "frequency_embedding_size": 1,
+        "mlp": 1,
+        "linear": 1,
+        "x_embedder": 5,
+        "initialize_weights": 1,
+        "apply": 1,
+        "t_embedder": 3,
+        "final_layer": 5,
+        "unpatchify": 1,
+        "grid_size": 2,
+        "norm_final": 1,
+        "external_cond": 1,
+        "img_size": 4,
+        "adaLN_modulation": 1,
+        "s_adaLN_modulation": 1,
+        "s_attn": 1,
+        "s_mlp": 1,
+        "t_adaLN_modulation": 1,
+        "t_attn": 1,
+        "t_mlp": 1,
+        "spatial_rotary_emb": 1,
+        "temporal_rotary_emb": 1,
+        "s_norm1": 1,
+        "s_norm2": 1,
+        "t_norm1": 1,
+        "t_norm2": 1
+      },
+      "writes": {
+        "img_size": 1,
+        "patch_size": 2,
+        "grid_size": 1,
+        "num_patches": 1,
+        "flatten": 1,
+        "proj": 1,
+        "norm": 1,
+        "mlp": 1,
+        "frequency_embedding_size": 1,
+        "norm_final": 1,
+        "linear": 1,
+        "adaLN_modulation": 1,
+        "is_causal": 1,
+        "s_norm1": 1,
+        "s_attn": 1,
+        "s_norm2": 1,
+        "s_mlp": 1,
+        "s_adaLN_modulation": 1,
+        "t_norm1": 1,
+        "t_attn": 1,
+        "t_norm2": 1,
+        "t_mlp": 1,
+        "t_adaLN_modulation": 1,
+        "in_channels": 1,
+        "out_channels": 1,
+        "num_heads": 1,
+        "max_frames": 1,
+        "x_embedder": 1,
+        "t_embedder": 1,
+        "spatial_rotary_emb": 1,
+        "temporal_rotary_emb": 1,
+        "external_cond": 1,
+        "blocks": 1,
+        "final_layer": 1
+      }
+    },
+    "dream_nature.py": {
+      "reads": {},
+      "writes": {}
+    },
+    "eval_rollout.py": {
+      "reads": {},
+      "writes": {}
+    },
+    "eval_spin.py": {
+      "reads": {},
+      "writes": {}
+    },
+    "exp_memory_revisit.py": {
+      "reads": {},
+      "writes": {}
+    },
+    "generate.py": {
+      "reads": {},
+      "writes": {}
+    },
+    "generate_mps.py": {
+      "reads": {},
+      "writes": {}
+    },
+    "interactive_oasis.py": {
+      "reads": {
+        "held": 6,
+        "running": 1,
+        "frames": 6,
+        "times": 7,
+        "on_press": 1,
+        "on_release": 1,
+        "show": 2,
+        "im": 2,
+        "reset": 2,
+        "save": 1,
+        "fig": 12,
+        "eng": 2,
+        "status": 2,
+        "action_from_held": 1,
+        "ax": 3
+      },
+      "writes": {
+        "eng": 1,
+        "held": 1,
+        "frames": 2,
+        "times": 1,
+        "running": 2,
+        "status": 1,
+        "im": 2,
+        "fig": 1,
+        "ax": 1
+      }
+    },
+    "make_action_figures.py": {
+      "reads": {},
+      "writes": {}
+    },
+    "make_lookback_far_figures.py": {
+      "reads": {},
+      "writes": {}
+    },
+    "make_lookback_figures.py": {
+      "reads": {},
+      "writes": {}
+    },
+    "oasis_engine.py": {
+      "reads": {
+        "flow_pose": 3,
+        "_cam": 12,
+        "memory": 3,
+        "alphas_cumprod": 2,
+        "model": 6,
+        "_mem_lock_idx": 1,
+        "caches": 4,
+        "device": 13,
+        "_prefill": 3,
+        "_decode": 2,
+        "_prev_gray": 2,
+        "pos_base": 3,
+        "renorm_alpha": 2,
+        "lowpass_alpha": 3,
+        "reproject_smooth": 2,
+        "_extend_cache": 1,
+        "context_frames": 1,
+        "anchor": 1,
+        "frames_generated": 2,
+        "_embed": 1,
+        "_cond": 1,
+        "_run_stack": 4,
+        "stab_t": 4,
+        "_mem_pose": 3,
+        "mem_yaw_thresh": 5,
+        "mem_inner_frac": 1,
+        "context_noise": 1,
+        "actions": 5,
+        "k": 7,
+        "v": 5,
+        "vae": 7,
+        "latents": 11,
+        "fov_deg": 2,
+        "_integrate_pose": 1,
+        "_retrieve_memory": 1,
+        "_mem_ramp": 1,
+        "_forward_one": 1,
+        "sampler": 1,
+        "renorm_mode": 1,
+        "reproject_every": 2,
+        "_ref_pix_stats": 2,
+        "mem_max": 1,
+        "_update_pose_from_flow": 1,
+        "action_scale": 1,
+        "_block_forward": 1,
+        "_mem_lat": 6,
+        "_stab": 3,
+        "mem_min_gap": 2,
+        "_mem_kv_for": 1,
+        "mem_max_gain": 2,
+        "ddim_steps": 1,
+        "eps_scale": 2,
+        "_ref_mean": 1,
+        "color_anchor": 3,
+        "window_mode": 1,
+        "mem_pos_thresh": 3,
+        "_mem_streak": 2,
+        "_ref_std": 2,
+        "reproject_beta": 2,
+        "noise_range": 2
+      },
+      "writes": {
+        "k": 4,
+        "v": 4,
+        "anchor": 1,
+        "sampler": 1,
+        "renorm_alpha": 1,
+        "renorm_mode": 1,
+        "eps_scale": 1,
+        "lowpass_alpha": 1,
+        "reproject_every": 1,
+        "color_anchor": 1,
+        "_ref_pix_stats": 2,
+        "_ref_mean": 2,
+        "_ref_std": 2,
+        "context_frames": 1,
+        "ddim_steps": 1,
+        "window_mode": 1,
+        "action_scale": 1,
+        "context_noise": 1,
+        "stab_t": 1,
+        "nan_events": 2,
+        "memory": 1,
+        "mem_pos_thresh": 1,
+        "mem_yaw_thresh": 1,
+        "mem_max": 1,
+        "mem_min_gap": 1,
+        "mem_events": 3,
+        "_mem_streak": 4,
+        "mem_max_gain": 1,
+        "_mem_ramp": 1,
+        "mem_lock": 1,
+        "mem_inner_frac": 1,
+        "_mem_lock_idx": 6,
+        "_mem_lock_kv": 4,
+        "reproject_smooth": 1,
+        "reproject_beta": 1,
+        "_mem_lat": 4,
+        "_mem_pose": 4,
+        "_cam": 3,
+        "flow_pose": 1,
+        "fov_deg": 1,
+        "_prev_gray": 5,
+        "device": 1,
+        "model": 2,
+        "vae": 2,
+        "alphas_cumprod": 1,
+        "noise_range": 1,
+        "latents": 5,
+        "actions": 5,
+        "pos_base": 4,
+        "caches": 1,
+        "frames_generated": 3
+      }
+    },
+    "play_oasis.py": {
+      "reads": {},
+      "writes": {}
+    },
+    "rotary_embedding_torch.py": {
+      "reads": {
+        "use_xpos": 5,
+        "register_buffer": 6,
+        "dummy": 1,
+        "interpolate_factor": 1,
+        "default_seq_dim": 3,
+        "get_seq_pos": 3,
+        "forward": 4,
+        "rotate_queries_or_keys": 2,
+        "cache_if_possible": 2,
+        "cache_max_seq_len": 2,
+        "cached_scales": 3,
+        "scale_base": 1,
+        "scale": 1,
+        "learned_freq": 1,
+        "freqs_for": 4,
+        "cached_freqs": 3,
+        "get_scale": 3,
+        "cached_scales_seq_len": 2,
+        "time_freqs": 1,
+        "freqs": 1,
+        "cached_freqs_seq_len": 2,
+        "device": 2
+      },
+      "writes": {
+        "freqs_for": 1,
+        "freqs": 1,
+        "cache_if_possible": 1,
+        "cache_max_seq_len": 1,
+        "learned_freq": 1,
+        "seq_before_head_dim": 1,
+        "default_seq_dim": 1,
+        "interpolate_factor": 1,
+        "use_xpos": 1,
+        "scale_base": 1,
+        "apply_rotary_emb": 1,
+        "time_freqs": 1
+      }
+    },
+    "sweep_spin.py": {
+      "reads": {},
+      "writes": {}
+    },
+    "utils.py": {
+      "reads": {},
+      "writes": {}
+    },
+    "vae.py": {
+      "reads": {
+        "deterministic": 1,
+        "mean": 4,
+        "encoder": 1,
+        "decoder": 1,
+        "logvar": 3,
+        "register_buffer": 1,
+        "rotary_freqs": 2,
+        "proj": 1,
+        "seq_h": 7,
+        "seq_w": 7,
+        "use_variational": 4,
+        "patch_dim": 4,
+        "initialize_weights": 1,
+        "apply": 1,
+        "_init_weights": 1,
+        "seq_len": 1,
+        "input_height": 1,
+        "input_width": 1,
+        "patch_embed": 2,
+        "enc_norm": 1,
+        "quant_conv": 1,
+        "post_quant_conv": 1,
+        "dec_norm": 1,
+        "predictor": 2,
+        "unpatchify": 1,
+        "encode": 1,
+        "decode": 1,
+        "autoencode": 1,
+        "std": 1,
+        "frame_height": 4,
+        "frame_width": 4,
+        "num_heads": 3,
+        "attn": 1,
+        "mlp": 1,
+        "qkv": 1,
+        "norm1": 1,
+        "norm2": 1,
+        "patch_size": 4,
+        "parameters": 2
+      },
+      "writes": {
+        "parameters": 1,
+        "logvar": 2,
+        "deterministic": 1,
+        "std": 2,
+        "var": 2,
+        "num_heads": 1,
+        "frame_height": 1,
+        "frame_width": 1,
+        "qkv": 1,
+        "proj": 1,
+        "norm1": 1,
+        "attn": 1,
+        "norm2": 1,
+        "mlp": 1,
+        "input_height": 1,
+        "input_width": 1,
+        "patch_size": 1,
+        "seq_h": 1,
+        "seq_w": 1,
+        "seq_len": 1,
+        "patch_dim": 1,
+        "latent_dim": 1,
+        "enc_dim": 1,
+        "dec_dim": 1,
+        "patch_embed": 1,
+        "encoder": 1,
+        "enc_norm": 1,
+        "use_variational": 1,
+        "quant_conv": 1,
+        "post_quant_conv": 1,
+        "decoder": 1,
+        "dec_norm": 1,
+        "predictor": 1,
+        "mean": 1,
+        "dims": 2
+      }
+    },
+    "video_io.py": {
+      "reads": {},
+      "writes": {}
+    }
+  },
+  "missing_refs": [
+    [
+      ".vscode/launch.json",
+      "custom_actions/explore.one_hot_actions.pt"
+    ],
+    [
+      ".vscode/launch.json",
+      "custom_actions/look_back.one_hot_actions.pt"
+    ],
+    [
+      ".vscode/launch.json",
+      "outputs/custom_explore.mp4"
+    ],
+    [
+      ".vscode/launch.json",
+      "outputs/custom_look_back.mp4"
+    ],
+    [
+      "README.md",
+      "的重访判据每帧成立 → 同一历史帧被连续误注入数十帧;③ ON/OFF 逐帧 grid 对照,记忆触发帧起 SSIM 从 1.000 骤降到 ~0.54,坐实"
+    ],
+    [
+      "diag_onoff_grid.py",
+      "outputs/_grid_onoff.png"
+    ],
+    [
+      "diag_spin_trace.py",
+      "outputs/diag_spin_trace.mp4"
+    ],
+    [
+      "diag_turnrate.py",
+      "visual_deg/帧"
+    ],
+    [
+      "diag_turnrate.py",
+      "引擎航位推算转速 6.0°/帧"
+    ],
+    [
+      "dit.py",
+      "DiT-S/2"
+    ],
+    [
+      "dream_nature.py",
+      " / "
+    ],
+    [
+      "dream_nature.py",
+      ".timing.json"
+    ],
+    [
+      "dream_nature.py",
+      "sample_data/sample_actions_0.one_hot_actions.pt"
+    ],
+    [
+      "eval_rollout.py",
+      " / "
+    ],
+    [
+      "eval_rollout.py",
+      "Epsilon Scaling lambda (1.005-1.02); eps /= lambda"
+    ],
+    [
+      "exp_memory_revisit.py",
+      " / f"
+    ],
+    [
+      "generate.py",
+      "DiT-S/2"
+    ],
+    [
+      "generate.py",
+      "oasis500m.safetensors"
+    ],
+    [
+      "generate.py",
+      "sample_data/sample_actions_0.one_hot_actions.pt"
+    ],
+    [
+      "generate.py",
+      "video.mp4"
+    ],
+    [
+      "generate.py",
+      "vit-l-20.safetensors"
+    ],
+    [
+      "generate_mps.py",
+      ".timing.json"
+    ],
+    [
+      "generate_mps.py",
+      "DiT-S/2"
+    ],
+    [
+      "generate_mps.py",
+      "oasis500m.pt"
+    ],
+    [
+      "generate_mps.py",
+      "sample_data/sample_actions_0.one_hot_actions.pt"
+    ],
+    [
+      "generate_mps.py",
+      "video_mps.mp4"
+    ],
+    [
+      "generate_mps.py",
+      "vit-l-20.pt"
+    ],
+    [
+      "interactive_oasis.py",
+      "已重置 · 按住 wasd/jl 开始行走"
+    ],
+    [
+      "make_action_figures.py",
+      " / out_name, dpi=150, bbox_inches="
+    ],
+    [
+      "make_action_figures.py",
+      ": OUT / "
+    ],
+    [
+      "make_action_figures.py",
+      "strip_explore.png"
+    ],
+    [
+      "make_action_figures.py",
+      "平均垂直光流 dy（px/帧）"
+    ],
+    [
+      "make_action_figures.py",
+      "平均水平光流 dx（px/帧）"
+    ],
+    [
+      "oasis_engine.py",
+      "DiT-S/2"
+    ],
+    [
+      "oasis_engine.py",
+      "oasis500m.pt"
+    ],
+    [
+      "oasis_engine.py",
+      "vit-l-20.pt"
+    ],
+    [
+      "oasis_engine.py",
+      "算出记忆库第 idx 帧的 per-block 已旋转 K/V(RoPE 位置=pos_new-1)。"
+    ],
+    [
+      "play_oasis.py",
+      "if you want day/night to be allowed to change)"
+    ],
+    [
+      "play_oasis.py",
+      "ready - hold wasd/jl/ik to walk, shift=sprint, x=turbo, r=reset, q=quit"
+    ],
+    [
+      "research/action-latent.md",
+      "(截断+缓存复用+冻结生成,目标 2-3s/帧,卖点是画质与真动作),tinyworlds 走"
+    ],
+    [
+      "research/longrun-error-accum.md",
+      "时/空高频能量超增"
+    ],
+    [
+      "research/scale-size-vs-drift.md",
+      "(WHAM/MineWorld 曲线),不影响"
+    ],
+    [
+      "research/scale-size-vs-drift.md",
+      "变暗/变紫"
+    ],
+    [
+      "sweep_spin.py",
+      " / "
+    ],
+    [
+      "utils.py",
+      ".one_hot_actions.pt"
+    ],
+    [
+      "video_io.py",
+      "read_video/write_video replacements via PyAV — new torchvision dropped them."
+    ]
+  ],
+  "hashes": {
+    ".gitattributes": "c2f4b9ee5e21a23a3e90bad23435dac607bb7b58eac254d312eccccf2f530296",
+    ".gitignore": "8d83f0fe309bc91734d69e73187e7a777906b71898d1052efaf07a0bb33c86b1",
+    ".vscode/launch.json": "53e8f96d0a90380d7ffa1127f98706d80d24a02946cff0d72571b8e8839d46a6",
+    ".vscode/settings.json": "12d0838ff8b7eeaf2766d0343fa881cfe5512549ed65ea52cf2efc5be3a1244f",
+    "INTERACTIVE.md": "52e7e56153075f6dd389deec35b7ca966cf02e8f5fc4766e550a7a5306dd1a9f",
+    "LICENSE": "a677a3b16635512bc1dcbe0502ac8555702c7f4e3247ca6a94b8b83332f8ba9a",
+    "LONGHORIZON.md": "fbc244bd58e3fb16a26fb7b832738f07c55a174242b081a4bc8b509ddec0b16c",
+    "Oasis_Interactive.png": "8ead2ab6c64c5c48f0f471f210220fa83838aa759bffd5b62094281152d32006",
+    "README.md": "8fed52851829358efcd2b4f3f90393c2a29d854cdc578a85fa527dd1ec571ebf",
+    "README_upstream.md": "f31543f21294d6a83797b5b5b173f5d68d3736378b2897e67225ffdd6c369355",
+    "__pycache__/action_script.cpython-313.pyc": "62a71c543522b4a41552fd28cf803904524494e80839b4dd341e65c18de4902c",
+    "__pycache__/attention.cpython-313.pyc": "70bbd43a764a505efaef0775a6a020acfc3b9c62be36c6740168957b1c0033ec",
+    "__pycache__/diag_onoff_grid.cpython-313.pyc": "7636f81f861317908e5ce8838cd607f427262634efd0aca981e71e9af04684f0",
+    "__pycache__/diag_spin_smooth.cpython-313.pyc": "65052eb9a2e0c6080f3b6e207dd0a7002eae6f536ac09971f6c2d863a2b33d1f",
+    "__pycache__/diag_spin_trace.cpython-313.pyc": "ff53d37e78bccf8020cd94bf426c85c0501f03884d6790d004c93a1e215dae61",
+    "__pycache__/diag_turnrate.cpython-313.pyc": "cad81b8d830460e2ed70f72819c1342d60696229783d87460ff6fe6d09514454",
+    "__pycache__/dit.cpython-313.pyc": "4e9084552b48ab22a5f39af5ca111f81a459e28af899dfd9249cdae7151c8ede",
+    "__pycache__/dream_nature.cpython-313.pyc": "f07dac92bc12eb1edf5082cc63a10951a9093a37d5d79b02ddc5b5ec2d52b829",
+    "__pycache__/eval_rollout.cpython-313.pyc": "3c3a08ad5576ab9ceaf0a8e50876d6943c0314cf107f2dc3c5e671f9e7026fdd",
+    "__pycache__/eval_spin.cpython-313.pyc": "c3f6ec57010c06a43a569f149339d37568e2851a8896ee720555e2244501ef0d",
+    "__pycache__/exp_memory_revisit.cpython-313.pyc": "deee1f227604d2fe2bb2b896b453031e31ffb2316aa2593ec93bf53de832f964",
+    "__pycache__/generate.cpython-313.pyc": "8f69f4b790c7622139b63ed6be746698f7f64cf6933952dcc6b579179e465e80",
+    "__pycache__/generate_mps.cpython-313.pyc": "eec4ea45173be4fc89d00e0c6fa11750cbe363c0f5a1febd7d376947d0663214",
+    "__pycache__/interactive_oasis.cpython-313.pyc": "0ce31732215456e48cc23ae30793c677afd351cf7cec57ed67eed2e08fc0c0b8",
+    "__pycache__/make_action_figures.cpython-313.pyc": "bfd95b12482ce2bfd2d110328b5c21a8b99e42600ab2227d7a83d4a356268ca8",
+    "__pycache__/make_lookback_far_figures.cpython-313.pyc": "77eda580aa5bd434c8eb8712b3c5484335de92505ab8b4aaf3618c743ebef694",
+    "__pycache__/make_lookback_figures.cpython-313.pyc": "95943692c8197b10c5cf5722db5bcc6969d9ad90e190f20fb4f842abce728215",
+    "__pycache__/oasis_engine.cpython-313.pyc": "f4f6cc0bb1bd2c8403bc0fafe9a5825b521af3b30ac94fa4902965473265ff16",
+    "__pycache__/play_oasis.cpython-313.pyc": "acf39ae78794ac3edc8ffcba6eb122481635144406698354dcfe2b4ee7ba9e4d",
+    "__pycache__/rotary_embedding_torch.cpython-313.pyc": "49f280651937a24494b246f76718123f617ccee7b3b2aba440e8a1acd2ac911a",
+    "__pycache__/sweep_spin.cpython-313.pyc": "3773dea5cff7c4bbab22009a5aeb0c8745bb89b69078d5a7152c7de28483bc08",
+    "__pycache__/utils.cpython-313.pyc": "ed3e318a9ea12de1ebd075104a7562d6d68fe3e09037e9b58d4d5dcf4128e05e",
+    "__pycache__/vae.cpython-313.pyc": "62ae078cee6b37767906c4d97f91f2dc0153831588b866bcdeba11de42368228",
+    "__pycache__/video_io.cpython-313.pyc": "6174942064da0c78125bfb5c869ab9bbaeb44b8c0668275b6a2ee43de2a8eb5b",
+    "action_script.py": "0d97e7fe486c5f194e6dfd6d353244b531ef8f2ac43d724df5089300f3b5e84f",
+    "attention.py": "9714a7948bc3671c3b13697df28ff331992b744086d8e1593204fb21c2668ae5",
+    "diag_onoff_grid.py": "89b59d1644a588e03927ba119dc2b6988932e9092693caca2b94150fc5562fe4",
+    "diag_spin_smooth.py": "9ede727d0db6b30deb6b276c63e3ca11433cb2fd6e11125ade05b20204f5bf5b",
+    "diag_spin_trace.py": "a29151b93e73c70e10d2d794d2f57ee9c38e8ebc32dfec66e52f976c7b271bf1",
+    "diag_turnrate.py": "b1caa0cd7a68d1572f49743115b6538aeb2bc832ca187b3fe5f6c1bb8b8d9fbf",
+    "dit.py": "5b76f1c85acd9b88878b71f2267b76a1a811763b31e90f485767da3031e3faaf",
+    "docs/WorldMem移植与位姿记忆-2026-07-06.html": "bb12c71b70ab8391fd15f4c5bb5a383ac69bcb0d6edc2df0aec0b18312b527aa",
+    "docs/figures/baseline_milestones.png": "d1d4b2d26f4a37980b74a3a50315b8a48f496e98fa7e150313ba5a005bf94290",
+    "docs/figures/memory_revisit_140deg.png": "a9508b95a8d54e0914f2901301165834edb8fa6d003ae3d934b4ef8e3affe81f",
+    "docs/figures/spin_final_startend.png": "026373587451d7703e3565d0197c963b3f370045f0f81e2cdc0ff5adf0a6e552",
+    "docs/figures/user_session_strip.png": "04efef7c2eb72a1b3668f908fd4d324e6a159525f21de409d0c0dab1561ee225",
+    "docs/figures/winner_ca100_milestones.png": "343d0956827c6c47ba735ce5ef2e8c7f06dc3420ba1fc67f483b965014aa95bd",
+    "docs/幻觉诊断与优化报告-2026-07-06.html": "e7100c64525f469f36077d8393fec16c1d7a12896153122d98683a52274e9332",
+    "docs/转圈丝滑度迭代-2026-07-06.html": "886f819687154a1ce2f81591be6d67868390f2d14d79b0c66c1ab1f9e3b1433f",
+    "dream_nature.py": "a396992571a541c80a653cc599e1a585921b0644e9a5142154081ef976fd7061",
+    "eval_rollout.py": "135f8eebc1461488a7e6b5e3c6ca0a0e8e39969fc37988ee197606c450bb4e1f",
+    "eval_spin.py": "19e9aae2ad998102af7cfa950895ba71e100d5a21b1930cb0c4e7a1058816307",
+    "exp_memory_revisit.py": "a823e7474d349f021f8a9433259a111fcb6fa40587ce6c5a36da8d667fd1c47d",
+    "generate.py": "9ba707750f54b67a3ee53d0403406102bb46c7e56ef04973139dc02cf35cc417",
+    "generate_mps.py": "ff2f141beaf7b0776244005f3ecfd31d9c5b1aa2835168bc8277258643741faa",
+    "interactive_oasis.py": "a17f32485e0b8eed2955a06032cac0509b9331c41162692416f202549cb2503b",
+    "make_action_figures.py": "0c05f3004d467eb6b67c85722db6f3bac403ae133878871be60022db2437c3e3",
+    "make_lookback_far_figures.py": "59f16cd1348c45ebdab7352eb6b85567fead44ccb95eadff0a2a065af33fe3b0",
+    "make_lookback_figures.py": "54b2153c9748285ca617f65d5a8b78cc7fd1ed9a2167cd3453d5535c4a001bd7",
+    "media/arch.png": "d4756adaf6ef6df87921aa6c4b15ab37af24da35dbde91474699e76478cfbe08",
+    "media/sample_0.gif": "684d0b42eed5f82d6285dbc46b0c69dbe4661c91fdb92043c3c298c300249574",
+    "media/sample_1.gif": "d771ac40069b4e7a424d18d7c91c64904e560e5c61cc52f51f67eb6c667c39f9",
+    "media/thumb.png": "413d73ee1b09576289edd621549c3f44be97d43152c5e1dd957d030f92ad046b",
+    "oasis_engine.py": "785b408dc2f8a742047f0711eac1a5438fc2d156a6952a98319b0e37009bef0f",
+    "play_oasis.py": "47541d501670467202b7cfd6019206019ef10aeafa14992987129305d9e491d0",
+    "research/ROADMAP.md": "e705907f89c3cba8702928067a700d97b51b90032cb82327563d79fff8d4fa06",
+    "research/action-latent.md": "1a7e0015e6c542417b51e7ff7a8fb49bb448460b2f6efacd2d787448071e4a58",
+    "research/apple-silicon.md": "4ea9131d8407e46d11fe555e1ebc8fc0e2b3765dcc0564ac43766e8f0050cf41",
+    "research/diffusion-speedup.md": "0608ae05088cfa5887b7eb3d415f8dd5b9f5033d57809fe14c1b5aa6c5716f93",
+    "research/longrun-PRIORITIES.md": "a75b8d5f64626448d9245d23b98c3cc29ee5f9909dbd0de7e334b4526b773806",
+    "research/longrun-error-accum.md": "cf8b72975819466a7ffe01e8b4bae0de1ee0e97bd49227316c61031779f45c75",
+    "research/longrun-eval.md": "797e7740f04254591957040fc11684f8466a5a5cc90416f2f1e83b286ec47738",
+    "research/longrun-memory.md": "1851fca0c206966ca973152ad7d8ab849f5e0ffa150136622817084cf5d53437",
+    "research/memory-misinjection-2026-07-07.md": "c8f9e82fb5fe97a6ff895f7325dff0864ef97f7371e296f1fc7fecf5f575865b",
+    "research/playable-wm.md": "4da4f2f30fb93a2edaaaf1a229df244a793afff63e5ede41400922a0c9de44f3",
+    "research/scale-SYNTHESIS.md": "15ef60964141115050de8fef804ba708b0f06750605fb0569a93591964921b4b",
+    "research/scale-size-vs-drift.md": "d16ab86459eab99c7547cc4ae80ecd39f3c54a547d56a15ec3554f27e5fda48f",
+    "research/scale-smallwm-catalog.md": "45971c76335ee4232c504804a41dec9cd9e3b0e773fd6ab3b38a7eebfa51dee4",
+    "rotary_embedding_torch.py": "d420aa166c329853c7920ac71fe3f7ac7047dd22bc726036796659bd365888f2",
+    "sample_data/sample_image_0.png": "abb0c8b45caf95282bac01f77ddc7e6d346c39f5d36786cceca33ee17eee0b80",
+    "sweep_spin.py": "cdeae795d213e5d985d53ca681ca205d7dbd6a6c2da29baa7681586b9094a351",
+    "utils.py": "5b1fae55b638c590c58412899f2f1fa11f8bbfe51d993b0c09bc7e062b6d92a3",
+    "vae.py": "3d7035488fafe32adf6675cdd4484af282996514f41ba23d2893a831e8fe16ac",
+    "video_io.py": "ebf7ef160cd5d153c004b62ff3fd91b4a1832e3afaf2a924fe8591f89393b46b"
+  }
+}

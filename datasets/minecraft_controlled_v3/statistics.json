@@ -1,0 +1,33 @@
+{
+  "episodes": 96,
+  "counterfactual_groups": 32,
+  "source_ticks": 23040,
+  "rgb_observations": 7584,
+  "rgb_drops": 0,
+  "destroy_events": 32,
+  "break_visual_transient_observations": 1496,
+  "state_supervision_eligible_observations": 1536,
+  "counterfactual_masks": 32,
+  "rgb_bytes": 1659003863,
+  "splits": {
+    "formal_holdout": 24,
+    "train_pool": 72
+  },
+  "scenario_counts": {
+    "break_revisit": 32,
+    "no_attack_revisit": 32,
+    "attack_miss": 32
+  },
+  "arena_counts": {
+    "0": 24,
+    "1": 24,
+    "2": 24,
+    "3": 24
+  },
+  "block_counts": {
+    "minecraft:dirt": 24,
+    "minecraft:grass_block": 24,
+    "minecraft:oak_log": 24,
+    "minecraft:stone": 24
+  }
+}

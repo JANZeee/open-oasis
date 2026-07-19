@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "episode_id": "v00_break_revisit",
+  "scenario": "break_revisit",
+  "variant": 0,
+  "split": "train",
+  "transitions": 79,
+  "source_ticks": 240,
+  "rgb_drops": 0,
+  "destroy_tick": 48,
+  "destroy_events": 1,
+  "visual_transient_observations": 5,
+  "state_supervision_eligible_observations": 49,
+  "source_session": "minecraft_recorder_mod/run/oasis_recorder/sessions/session_20260713T051445.063Z",
+  "source_validation_report": "outputs/minecraft_collection/reports/v00_break_revisit.json",
+  "source_hashes_sha256": {
+    "manifest.json": "1fefe103c65afd30cc7b7cf23d9fac42e4f86107d6570263338e6a5eafc5f487",
+    "ticks.jsonl": "2a23445f55e4b677521dbf9fb6da560ea03b6b73ef3b23f175449839a78c78e5",
+    "frames.jsonl": "3eb0930682443a0e4c31e53b67a94788a51f844280f1d12ef4598c747feb8f07",
+    "rgb.jsonl": "3f19169e6a3949ddd52f51bc01019246070fb1fa86841a5bf1c03b2968d4ac15",
+    "rgb_drops.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

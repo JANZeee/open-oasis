@@ -1,0 +1,74 @@
+{
+  "status": "FAIL",
+  "dataset": "/Users/jiangziyue/Experiments/open-oasis/datasets/minecraft_controlled_v2",
+  "statistics": {
+    "episodes": 48,
+    "counterfactual_groups": 16,
+    "source_ticks": 11520,
+    "rgb_observations": 3792,
+    "rgb_drops": 0,
+    "destroy_events": 16,
+    "break_visual_transient_observations": 748,
+    "state_supervision_eligible_observations": 768,
+    "counterfactual_masks": 16,
+    "rgb_bytes": 830700708,
+    "splits": {
+      "train": 24,
+      "validation": 12,
+      "test": 12
+    },
+    "scenario_counts": {
+      "break_revisit": 16,
+      "no_attack_revisit": 16,
+      "attack_miss": 16
+    },
+    "arena_counts": {
+      "0": 12,
+      "1": 12,
+      "2": 12,
+      "3": 12
+    },
+    "block_counts": {
+      "minecraft:dirt": 12,
+      "minecraft:grass_block": 12,
+      "minecraft:oak_log": 12,
+      "minecraft:stone": 12
+    }
+  },
+  "audit_metrics": {
+    "mask_pair_iou_min": 1.0,
+    "mask_center_x_range": [
+      215.5,
+      410.5
+    ],
+    "mask_center_y_range": [
+      144.0,
+      215.5
+    ],
+    "unique_mask_centers": 16,
+    "stable_to_pre_event_mae_ratio_min": 15.270029989675686,
+    "stable_to_pre_event_mae_ratio_max": 8079.999100719425
+  },
+  "checks": {
+    "dataset_status_honest": true,
+    "complete_counterfactual_grid": true,
+    "episode_and_group_counts": true,
+    "balanced_conditions": true,
+    "zero_rgb_drops": true,
+    "image_hash_integrity": true,
+    "voxel_hash_integrity": true,
+    "target_voxel_matches_tracked_state": true,
+    "source_hash_integrity": true,
+    "scenario_state_outcomes": true,
+    "state_phase_and_mask_policy_exact": true,
+    "counterfactual_mask_integrity": true,
+    "paired_ticks_camera_player_exact": true,
+    "counterfactual_mask_matches_pairs": true,
+    "complete_group_not_split": true,
+    "arena_held_out_split_exact": true,
+    "screen_position_diversity": false,
+    "statistics_recompute_exact": true,
+    "privacy_fields_absent": true,
+    "limitations_explicit": true
+  }
+}

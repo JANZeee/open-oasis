@@ -26,6 +26,7 @@
     .venv/bin/python oasis_engine.py --selftest
 """
 import time
+from time import perf_counter as _pc
 from pathlib import Path
 
 import torch
@@ -35,9 +36,55 @@ from torch.nn import functional as F
 from dit import DiT_models
 from utils import ACTION_KEYS, sigmoid_beta_schedule, load_prompt
 from vae import VAE_models
+from state_condition_adapter import GatedStateConditionAdapter
+from spatial_state_adapter import (
+    GatedSpatialStateAdapter,
+    MaskAwareTokenMixingInvariantSpatialStateAdapter,
+    OBJECT_VISUAL_STATE_INDICES,
+    RowwiseSceneCompletionVisualCoupler,
+    TokenMixingInvariantSpatialStateAdapter,
+    TokenAwareSpatialStateAdapter,
+    load_mask_aware_token_mixing_invariant_spatial_adapter_checkpoint,
+    load_rowwise_scene_completion_visual_coupler_checkpoint,
+    load_spatial_adapter_checkpoint,
+    load_token_mixing_invariant_spatial_adapter_checkpoint,
+    load_token_aware_invariant_spatial_adapter_checkpoint,
+    load_token_aware_spatial_adapter_checkpoint,
+)
 
 ROOT = Path(__file__).resolve().parent
 KEY_IDX = {k: i for i, k in enumerate(ACTION_KEYS)}
+
+
+def _load_state_dict_reporting(model, path, label):
+    """Suffix-aware, key-checked weight loading (审计 E19)。
+    .safetensors → safetensors 加载器;.pt/.pth → torch.load(weights_only)。
+    不再用 strict=False 静默吞掉 missing/unexpected,而是显式报告;
+    仅当"零 key 匹配"(拿错文件/改名当转换)时硬失败。"""
+    path = str(path)
+    if path.endswith(".safetensors"):
+        from safetensors.torch import load_file
+        sd = load_file(path)
+    else:
+        sd = torch.load(path, weights_only=True, map_location="cpu")
+    res = model.load_state_dict(sd, strict=False)
+    n_model = len(model.state_dict())
+    # rotary_emb.freqs 是 init 时按公式重算的非持久 buffer,不入 checkpoint 属正常,
+    # 不计作"缺失学习权重"(实测 selftest 逐位一致印证其无害)。
+    real_missing = [k for k in res.missing_keys if not k.endswith("rotary_emb.freqs")]
+    n_unexpected = len(res.unexpected_keys)
+    matched = n_model - len(res.missing_keys)
+    if matched == 0:
+        raise RuntimeError(
+            f"[ckpt] {label}: 0/{n_model} keys matched from {path} — 文件或格式不对"
+            "(把 .safetensors 改名成 .pt 不会转换格式)。")
+    if real_missing or n_unexpected:
+        print(f"[ckpt] {label}: 匹配 {matched}/{n_model};缺失学习权重={len(real_missing)} "
+              f"unexpected={n_unexpected}(首个:{(real_missing or res.unexpected_keys)[:2]})")
+    else:
+        skipped = len(res.missing_keys)
+        note = f"(跳过 {skipped} 个重算 rotary buffer)" if skipped else ""
+        print(f"[ckpt] {label}: 全部学习权重匹配{note}。")
 SCALING = 0.07843137255
 STABILIZATION = 15  # 官方 stabilization_level;上下文帧 timestep 恒为 15-1=14
 NOISE_ABS_MAX = 20
@@ -164,10 +211,25 @@ class OasisEngine:
         self.mem_inner_frac = 0.15    # 软 gain 内圈比例(dyaw<inner×thresh 时满强度)
         self._mem_lock_idx = None     # 当前锁定的记忆帧索引
         self._mem_lock_kv = None      # 锁定帧的 K/V 缓存(命中期复用,省一次前向+固定噪声)
-        self.reproject_smooth = False # 每帧半强度均摊 reproject(消周期抖动)
-        self.reproject_beta = 0.5     # 均摊比例(≈1/reproject_every)
+        self.reproject_smooth = False # 每帧均摊 reproject(消周期抖动)
+        self.reproject_beta = 0.5     # smooth 模式下 N 帧内的累计回拉强度(每帧 β 按周期换算)
+        # reproject 越界诊断(审计建议):记录 color_anchor 后 clamp 前的像素范围
+        self._reproj_img_min = 0.0
+        self._reproj_img_max = 0.0
+        self._reproj_clip_frac = 0.0
+        # 模块级 profiling(审计 §10.1-2):profile=True 时 step() 分段计时。
+        # MPS 是异步的,分段前必须 synchronize 才能量准 → 有开销,故默认关。
+        self.profile = False
+        self._timings = None
+        # 周期性确定性 recache(审计 §3.3):>0 时每 N 帧对当前窗口重 prefill,
+        # 清 stream 滑窗积累的隐藏递归污染。0=关闭(默认,保持原 stream 行为)。
+        self.recache_every = 0
+        self._recache_events = 0
+        self._ctx_noise = None       # [1,T,16,18,32] 每帧固定的 context noise,与 latents 对齐
         self._mem_lat = None          # [N,16,18,32] 历史干净 latent
         self._mem_pose = None         # [N,3] (x, z, yaw_deg)
+        self._mem_spatial_state = None  # [N,D] authoritative object state
+        self._mem_spatial_mask = None   # [N,9,16] historical object ROI
         self._cam = None              # 当前相机 (x, z, yaw_deg, pitch_deg)
         # 光流驱动位姿:yaw/pitch 由画面实测转动积分,而非动作×常数(见文件头注释)。
         # flow_pose=False 时退回旧的常数航位推算(对照用)。
@@ -175,16 +237,21 @@ class OasisEngine:
         self.fov_deg = DEFAULT_FOV_DEG
         self._prev_gray = None        # 上一帧灰度图(光流测转动用)
         self.device = torch.device(device or ("mps" if torch.backends.mps.is_available() else "cpu"))
+        # 拆分随机数流(审计 E06/E10):sample=新帧初始噪声,context=上下文加噪,
+        # memory=记忆帧 stabilization 噪声。三者独立 → 开关某功能不再扰动其它随机量,
+        # memory ON/OFF 因此是严格同噪声配对实验。种子在 reset() 里按 base_seed 派生。
+        self.base_seed = 0
+        self._g_sample = torch.Generator(device=self.device)
+        self._g_context = torch.Generator(device=self.device)
+        self._g_memory = torch.Generator(device=self.device)
 
         print(f"[engine] loading DiT-S/2 + VAE ({self.device}, fp32, "
               f"ctx={context_frames}, ddim={ddim_steps}, window={window_mode})…")
         self.model = DiT_models["DiT-S/2"]()
-        self.model.load_state_dict(torch.load(ROOT / oasis_ckpt, weights_only=True,
-                                              map_location="cpu"), strict=False)
+        _load_state_dict_reporting(self.model, ROOT / oasis_ckpt, "DiT")
         self.model = self.model.to(self.device).eval()
         self.vae = VAE_models["vit-l-20-shallow-encoder"]()
-        self.vae.load_state_dict(torch.load(ROOT / vae_ckpt, weights_only=True,
-                                            map_location="cpu"))
+        _load_state_dict_reporting(self.vae, ROOT / vae_ckpt, "VAE")
         self.vae = self.vae.to(self.device).eval()
 
         betas = sigmoid_beta_schedule(1000).float().to(self.device)
@@ -197,6 +264,29 @@ class OasisEngine:
         self.pos_base = 0          # 窗口首帧的绝对 rotary 位置
         self.caches = [_BlockCache() for _ in self.model.blocks]
         self.frames_generated = 0
+        # Optional structured-state adapter. It is installed explicitly and its
+        # gate initializes to exactly zero, preserving the pretrained model.
+        self.state_adapter = None
+        self.state_dim = 0
+        self.state_conditions = None   # [1,T,state_dim], aligned with latents/actions
+        self._next_state_condition = None
+        # The Visual Coupler (historical spatial-state adapter API) is separate
+        # from the earlier global condition adapter.  Its State Spine residual
+        # is injected into 9x16 patch tokens.
+        self.spatial_state_adapter = None
+        self.spatial_state_dim = 0
+        self.spatial_state_conditions = None  # [1,T,D]
+        self.spatial_masks = None             # [1,T,9,16]
+        self._next_spatial_state_condition = None
+        self._next_spatial_mask = None
+        # Optional fixed-scene de-occlusion reference used by the Visual
+        # Coupler during DDIM sampling.  It is a latent-space constraint, not
+        # an RGB overlay, and is consumed once by the next generated frame.
+        # The default/zero-mask path is skipped exactly.
+        self._next_latent_reference = None
+        self._next_latent_reference_mask = None
+        self._next_latent_reference_strength = 0.0
+        self._next_latent_reference_scope = None
 
     # ------------------------------------------------------------ public API
     @torch.no_grad()
@@ -208,8 +298,31 @@ class OasisEngine:
         lat = rearrange(lat, "(b t) (h w) c -> b t c h w", t=T, h=18, w=32)
         self.latents = lat
         self.actions = torch.zeros(1, T, len(ACTION_KEYS), device=self.device)
+        self.state_conditions = (torch.zeros(1, T, self.state_dim, device=self.device)
+                                 if self.state_adapter is not None else None)
+        self._next_state_condition = None
+        self.spatial_state_conditions = (
+            torch.zeros(1, T, self.spatial_state_dim, device=self.device)
+            if self.spatial_state_adapter is not None else None)
+        self.spatial_masks = (
+            torch.zeros(1, T, 9, 16, device=self.device)
+            if self.spatial_state_adapter is not None else None)
+        self._next_spatial_state_condition = None
+        self._next_spatial_mask = None
+        self._next_latent_reference = None
+        self._next_latent_reference_mask = None
+        self._next_latent_reference_strength = 0.0
+        self._next_latent_reference_scope = None
         self.pos_base = 0
         self.frames_generated = 0
+        # 每次 reset 从 base_seed 确定性派生三条独立流(偏移量任意但固定)
+        self._g_sample.manual_seed(self.base_seed)
+        self._g_context.manual_seed(self.base_seed + 10007)
+        self._g_memory.manual_seed(self.base_seed + 20011)
+        self._recache_events = 0
+        # 初始 prompt 帧的固定 context noise(与 latents 对齐;后续每帧在 step 里追加)
+        self._ctx_noise = (torch.randn(lat.shape, generator=self._g_context, device=self.device)
+                           if self.context_noise else None)
         # 参考统计:reset 真实帧的通道均值/方差([1,1,C,1,1])
         self._ref_mean = lat.mean(dim=(0, 1, 3, 4), keepdim=True)
         self._ref_std = lat.std(dim=(0, 1, 3, 4), keepdim=True)
@@ -221,7 +334,18 @@ class OasisEngine:
         # 记忆库:reset 帧作为第 0 条(相机原点)
         self._cam = [0.0, 0.0, 0.0, 0.0]  # x, z, yaw_deg, pitch_deg
         self._mem_lat = lat[0, -1:].clone()  # [1,16,18,32]
+        # 每条记忆帧固定一份 stabilization 噪声(审计 E06):写入时抽一次并存下,
+        # 检索时复用 → 同一历史帧的 K/V 不再每次抖动。形状与 latent 对齐。
+        self._mem_noise = torch.randn(lat[0, -1:].shape, generator=self._g_memory,
+                                      device=self.device)
         self._mem_pose = torch.tensor([[0.0, 0.0, 0.0]], device=self.device)
+        self._mem_spatial_state = (
+            torch.zeros(1, self.spatial_state_dim, device=self.device,
+                        dtype=self.latents.dtype)
+            if self.spatial_state_adapter is not None else None)
+        self._mem_spatial_mask = (
+            torch.zeros(1, 9, 16, device=self.device, dtype=self.latents.dtype)
+            if self.spatial_state_adapter is not None else None)
         self.mem_events = 0
         self._mem_streak = 0
         self._mem_lock_idx = None
@@ -233,6 +357,347 @@ class OasisEngine:
             import cv2
             self._prev_gray = cv2.cvtColor(frame0, cv2.COLOR_RGB2GRAY)
         return frame0
+
+    def install_state_adapter(self, state_dim=64, bottleneck=128):
+        """Install a zero-gated per-frame state adapter without altering DiT weights."""
+        if state_dim < 1 or bottleneck < 1:
+            raise ValueError("state_dim and bottleneck must be positive")
+        hidden = self.model.x_embedder.proj.out_channels
+        self.state_adapter = GatedStateConditionAdapter(
+            state_dim, hidden, bottleneck).to(self.device).eval()
+        self.state_dim = int(state_dim)
+        if self.latents is not None:
+            self.state_conditions = torch.zeros(
+                self.latents.shape[0], self.latents.shape[1], self.state_dim,
+                device=self.device, dtype=self.latents.dtype)
+            # gate=0 is exactly neutral, so installing must not rebuild or perturb
+            # existing caches. Use set_state_adapter_gate() before activation.
+        return self.state_adapter
+
+    @torch.no_grad()
+    def set_state_adapter_gate(self, value, recache=True):
+        """Set adapter strength; recache history because downstream K/V depend on it."""
+        if self.state_adapter is None:
+            raise RuntimeError("install_state_adapter() must be called first")
+        value = float(value)
+        if not torch.isfinite(torch.tensor(value)):
+            raise ValueError("adapter gate must be finite")
+        self.state_adapter.gate.fill_(value)
+        if recache and self.latents is not None:
+            self._prefill()
+
+    def set_next_state_condition(self, state):
+        """Queue state_(t+1) for the next generated/replayed frame."""
+        if self.state_adapter is None:
+            raise RuntimeError("install_state_adapter() must be called first")
+        state = torch.as_tensor(state, device=self.device, dtype=self.latents.dtype)
+        if state.ndim == 1:
+            state = state[None, None]
+        elif state.ndim == 2:
+            state = state[:, None]
+        expected = (1, 1, self.state_dim)
+        if tuple(state.shape) != expected or not torch.isfinite(state).all():
+            raise ValueError(f"expected finite state {expected}, got {tuple(state.shape)}")
+        self._next_state_condition = state.clone()
+
+    def _consume_next_state_condition(self):
+        if self.state_adapter is None:
+            return None
+        state = self._next_state_condition
+        self._next_state_condition = None
+        if state is None:
+            state = torch.zeros(1, 1, self.state_dim, device=self.device,
+                                dtype=self.latents.dtype)
+        return state
+
+    def install_spatial_state_adapter(self, checkpoint_path=None, state_dim=64,
+                                      bottleneck=128, *, architecture="v1",
+                                      token_bottleneck=64,
+                                      mixer_kernel_size=3):
+        """Install the patch-local Visual Coupler, optionally from a checkpoint.
+
+        Existing history receives an all-zero spatial mask, so installation is
+        neutral even when the loaded checkpoint has a non-zero trained gate.
+        """
+        if (state_dim < 1 or bottleneck < 1 or token_bottleneck < 1
+                or mixer_kernel_size not in {3, 5}):
+            raise ValueError("state_dim and bottleneck must be positive")
+        hidden = self.model.x_embedder.proj.out_channels
+        payload = None
+        if checkpoint_path is not None:
+            path = Path(checkpoint_path)
+            if not path.is_absolute():
+                path = ROOT / path
+            payload = torch.load(path, map_location="cpu", weights_only=True)
+            if not isinstance(payload, dict) or "format" not in payload:
+                raise ValueError("invalid spatial Adapter checkpoint")
+            if payload["format"] == "oasis_token_aware_spatial_state_adapter_v2":
+                architecture = "token_aware_v2"
+                state_dim = int(payload["state_dim"])
+                bottleneck = int(payload["state_bottleneck"])
+                token_bottleneck = int(payload["token_bottleneck"])
+            elif payload["format"] == (
+                    "oasis_token_aware_invariant_spatial_state_adapter_v3"):
+                architecture = "token_aware_invariant_v3"
+                state_dim = int(payload["state_dim"])
+                bottleneck = int(payload["state_bottleneck"])
+                token_bottleneck = int(payload["token_bottleneck"])
+            elif payload["format"] == (
+                    "oasis_token_mixing_invariant_spatial_state_adapter_v4"):
+                architecture = "token_mixing_invariant_v4"
+                state_dim = int(payload["state_dim"])
+                bottleneck = int(payload["state_bottleneck"])
+                token_bottleneck = int(payload["token_bottleneck"])
+            elif payload["format"] == (
+                    "oasis_mask_aware_token_mixing_invariant_spatial_state_adapter_v5"):
+                architecture = "mask_aware_token_mixing_invariant_v5"
+                state_dim = int(payload["state_dim"])
+                bottleneck = int(payload["state_bottleneck"])
+                token_bottleneck = int(payload["token_bottleneck"])
+            elif payload["format"] == (
+                    "oasis_rowwise_scene_completion_visual_coupler_v6"):
+                architecture = "rowwise_scene_completion_v6"
+                state_dim = int(payload["state_dim"])
+                bottleneck = int(payload["state_bottleneck"])
+                token_bottleneck = int(payload["token_bottleneck"])
+            elif payload["format"] == "oasis_spatial_state_adapter_v1":
+                architecture = "v1"
+                state_dim = int(payload["state_dim"])
+                bottleneck = int(payload["bottleneck"])
+            else:
+                raise ValueError(
+                    f"unknown spatial Adapter checkpoint format: {payload['format']}")
+        if architecture == "v1":
+            adapter = GatedSpatialStateAdapter(
+                state_dim, hidden, bottleneck=bottleneck)
+            if checkpoint_path is not None:
+                load_spatial_adapter_checkpoint(path, adapter)
+        elif architecture == "token_aware_v2":
+            adapter = TokenAwareSpatialStateAdapter(
+                state_dim, hidden, state_bottleneck=bottleneck,
+                token_bottleneck=token_bottleneck)
+            if checkpoint_path is not None:
+                load_token_aware_spatial_adapter_checkpoint(path, adapter)
+        elif architecture == "token_aware_invariant_v3":
+            feature_indices = (
+                tuple(payload["state_feature_indices"])
+                if payload is not None else OBJECT_VISUAL_STATE_INDICES)
+            adapter = TokenAwareSpatialStateAdapter(
+                state_dim, hidden, state_bottleneck=bottleneck,
+                token_bottleneck=token_bottleneck,
+                state_feature_indices=feature_indices)
+            if checkpoint_path is not None:
+                load_token_aware_invariant_spatial_adapter_checkpoint(
+                    path, adapter)
+        elif architecture == "token_mixing_invariant_v4":
+            feature_indices = (
+                tuple(payload["state_feature_indices"])
+                if payload is not None else OBJECT_VISUAL_STATE_INDICES)
+            mixer_kernel_size = (
+                int(payload["mixer_kernel_size"])
+                if payload is not None else mixer_kernel_size)
+            adapter = TokenMixingInvariantSpatialStateAdapter(
+                state_dim, hidden, state_bottleneck=bottleneck,
+                token_bottleneck=token_bottleneck,
+                state_feature_indices=feature_indices,
+                mixer_kernel_size=mixer_kernel_size)
+            if checkpoint_path is not None:
+                load_token_mixing_invariant_spatial_adapter_checkpoint(
+                    path, adapter)
+        elif architecture == "mask_aware_token_mixing_invariant_v5":
+            feature_indices = (
+                tuple(payload["state_feature_indices"])
+                if payload is not None else OBJECT_VISUAL_STATE_INDICES)
+            mixer_kernel_size = (
+                int(payload["mixer_kernel_size"])
+                if payload is not None else mixer_kernel_size)
+            context_kernel_size = (
+                int(payload["context_kernel_size"])
+                if payload is not None else 5)
+            adapter = MaskAwareTokenMixingInvariantSpatialStateAdapter(
+                state_dim, hidden, state_bottleneck=bottleneck,
+                token_bottleneck=token_bottleneck,
+                state_feature_indices=feature_indices,
+                mixer_kernel_size=mixer_kernel_size,
+                context_kernel_size=context_kernel_size)
+            if checkpoint_path is not None:
+                load_mask_aware_token_mixing_invariant_spatial_adapter_checkpoint(
+                    path, adapter)
+        elif architecture == "rowwise_scene_completion_v6":
+            feature_indices = (
+                tuple(payload["state_feature_indices"])
+                if payload is not None else OBJECT_VISUAL_STATE_INDICES)
+            mixer_kernel_size = (
+                int(payload["mixer_kernel_size"])
+                if payload is not None else mixer_kernel_size)
+            context_kernel_size = (
+                int(payload["context_kernel_size"])
+                if payload is not None else 5)
+            row_context_width = (
+                int(payload["row_context_width"])
+                if payload is not None else 5)
+            adapter = RowwiseSceneCompletionVisualCoupler(
+                state_dim, hidden, state_bottleneck=bottleneck,
+                token_bottleneck=token_bottleneck,
+                state_feature_indices=feature_indices,
+                mixer_kernel_size=mixer_kernel_size,
+                context_kernel_size=context_kernel_size,
+                row_context_width=row_context_width)
+            if checkpoint_path is not None:
+                load_rowwise_scene_completion_visual_coupler_checkpoint(
+                    path, adapter)
+        else:
+            raise ValueError(f"unknown spatial Adapter architecture: {architecture}")
+        self.spatial_state_adapter = adapter.to(self.device).eval()
+        self.spatial_state_dim = int(state_dim)
+        if self.latents is not None:
+            B, T = self.latents.shape[:2]
+            self.spatial_state_conditions = torch.zeros(
+                B, T, self.spatial_state_dim, device=self.device,
+                dtype=self.latents.dtype)
+            self.spatial_masks = torch.zeros(
+                B, T, 9, 16, device=self.device, dtype=self.latents.dtype)
+        return self.spatial_state_adapter
+
+    @torch.no_grad()
+    def set_spatial_state_adapter_gate(self, value, recache=True):
+        if self.spatial_state_adapter is None:
+            raise RuntimeError("install_spatial_state_adapter() must be called first")
+        value = float(value)
+        if not torch.isfinite(torch.tensor(value)):
+            raise ValueError("spatial adapter gate must be finite")
+        self.spatial_state_adapter.gate.fill_(value)
+        if recache and self.latents is not None:
+            self._prefill()
+
+    def set_next_spatial_state_condition(self, state, patch_mask):
+        """Queue authoritative state and a [9,16] target mask for the next frame."""
+        if self.spatial_state_adapter is None:
+            raise RuntimeError("install_spatial_state_adapter() must be called first")
+        if self.latents is None:
+            raise RuntimeError("reset() must be called before queuing spatial state")
+        state = torch.as_tensor(state, device=self.device, dtype=self.latents.dtype)
+        if state.ndim == 1:
+            state = state[None, None]
+        elif state.ndim == 2:
+            state = state[:, None]
+        expected_state = (1, 1, self.spatial_state_dim)
+        if tuple(state.shape) != expected_state or not torch.isfinite(state).all():
+            raise ValueError(
+                f"expected finite spatial state {expected_state}, got {tuple(state.shape)}")
+        mask = torch.as_tensor(
+            patch_mask, device=self.device, dtype=self.latents.dtype)
+        if mask.ndim == 2:
+            mask = mask[None, None]
+        elif mask.ndim == 3:
+            mask = mask[:, None]
+        expected_mask = (1, 1, 9, 16)
+        if tuple(mask.shape) != expected_mask or not torch.isfinite(mask).all():
+            raise ValueError(
+                f"expected finite patch mask {expected_mask}, got {tuple(mask.shape)}")
+        if torch.any(mask < 0) or torch.any(mask > 1):
+            raise ValueError("spatial patch mask values must be in [0,1]")
+        self._next_spatial_state_condition = state.clone()
+        self._next_spatial_mask = mask.clone()
+
+    def _consume_next_spatial_state_condition(self):
+        if self.spatial_state_adapter is None:
+            return None, None
+        state = self._next_spatial_state_condition
+        mask = self._next_spatial_mask
+        self._next_spatial_state_condition = None
+        self._next_spatial_mask = None
+        if state is None:
+            state = torch.zeros(
+                1, 1, self.spatial_state_dim, device=self.device,
+                dtype=self.latents.dtype)
+        if mask is None:
+            mask = torch.zeros(
+                1, 1, 9, 16, device=self.device, dtype=self.latents.dtype)
+        return state, mask
+
+    def set_next_latent_reference(self, reference, latent_mask, strength=1.0,
+                                  adaptive_scope=None):
+        """Queue one clean background latent for masked DDIM data consistency.
+
+        This fixed-scene pilot follows the same principle as diffusion
+        inpainting: OASIS still predicts every denoising step, while the clean
+        estimate inside the authoritative tombstone mask is softly projected
+        toward an OASIS-generated background reference.  No RGB pixels are
+        composited and nothing is persisted unless the caller queues it again.
+        """
+        if self.latents is None:
+            raise RuntimeError("reset() must be called before queuing a latent reference")
+        reference = torch.as_tensor(
+            reference, device=self.device, dtype=self.latents.dtype)
+        if reference.ndim == 3:
+            reference = reference[None, None]
+        elif reference.ndim == 4:
+            reference = reference[:, None]
+        expected_reference = (1, 1, *self.latents.shape[-3:])
+        if (tuple(reference.shape) != expected_reference
+                or not torch.isfinite(reference).all()):
+            raise ValueError(
+                "expected finite latent reference "
+                f"{expected_reference}, got {tuple(reference.shape)}")
+        latent_mask = torch.as_tensor(
+            latent_mask, device=self.device, dtype=self.latents.dtype)
+        if latent_mask.ndim == 2:
+            latent_mask = latent_mask[None, None, None]
+        elif latent_mask.ndim == 3:
+            latent_mask = latent_mask[None, None]
+        elif latent_mask.ndim == 4:
+            latent_mask = latent_mask[:, None]
+        expected_mask = (1, 1, 1, *self.latents.shape[-2:])
+        strength = float(strength)
+        if (tuple(latent_mask.shape) != expected_mask
+                or not torch.isfinite(latent_mask).all()):
+            raise ValueError(
+                f"expected finite latent mask {expected_mask}, "
+                f"got {tuple(latent_mask.shape)}")
+        if torch.any(latent_mask < 0) or torch.any(latent_mask > 1):
+            raise ValueError("latent reference mask values must be in [0,1]")
+        if not 0.0 <= strength <= 1.0:
+            raise ValueError("latent reference strength must be in [0,1]")
+        self._next_latent_reference = reference.clone()
+        self._next_latent_reference_mask = latent_mask.clone()
+        self._next_latent_reference_strength = strength
+        self._next_latent_reference_scope = adaptive_scope
+
+    def _consume_next_latent_reference(self):
+        reference = self._next_latent_reference
+        mask = self._next_latent_reference_mask
+        strength = self._next_latent_reference_strength
+        adaptive_scope = self._next_latent_reference_scope
+        self._next_latent_reference = None
+        self._next_latent_reference_mask = None
+        self._next_latent_reference_strength = 0.0
+        self._next_latent_reference_scope = None
+        if (reference is None or mask is None or strength == 0.0
+                or not bool(torch.count_nonzero(mask).item())):
+            return None
+        return reference, mask, strength, adaptive_scope
+
+    @staticmethod
+    def _apply_latent_reference(x_start, latent_reference):
+        """Project a clean DDIM estimate; `None` is exactly bitwise neutral."""
+        if latent_reference is None:
+            return x_start
+        # Keep the original three-item internal contract valid for historical
+        # tests and callers.  The optional fourth item is the only new path.
+        if len(latent_reference) == 3:
+            reference, mask, strength = latent_reference
+            adaptive_scope = None
+        else:
+            reference, mask, strength, adaptive_scope = latent_reference
+        if adaptive_scope is not None:
+            mask = adaptive_scope(x_start, reference, mask)
+            if (mask.shape != latent_reference[1].shape
+                    or not torch.isfinite(mask).all()
+                    or torch.any(mask < 0) or torch.any(mask > 1)):
+                raise ValueError("adaptive latent reference scope is invalid")
+        weight = mask * strength
+        return x_start + weight * (reference - x_start)
 
     def _integrate_pose(self, action_vec):
         """把一帧动作积分进相机位姿(航位推算)。返回更新后的 (x,z,yaw,pitch)。
@@ -288,12 +753,34 @@ class OasisEngine:
                     self._cam[3] = max(-90.0, min(90.0, self._cam[3] + dpitch))
         self._prev_gray = gray
 
+    def _mark(self, label, since):
+        """profiling:同步 MPS 后记录 [since→now] 到 self._timings[label],返回新的 now。
+        MPS 异步,不 sync 量到的是 enqueue 时间而非执行时间(审计强调)。"""
+        if not self.profile:
+            return since
+        if self.device.type == "mps":
+            torch.mps.synchronize()
+        now = _pc()
+        self._timings[label] = self._timings.get(label, 0.0) + (now - since)
+        return now
+
     @torch.no_grad()
     def step(self, action_vec):
         """action_vec: [25] -> 生成下一帧,返回 dict(frame, seconds, ...)"""
         t0 = time.time()
+        self._timings = {} if self.profile else None
+        tp = _pc() if self.profile else None
         act = action_vec.to(self.device).view(1, 1, -1)
         self.actions = torch.cat([self.actions, act], dim=1)
+        state_cond = self._consume_next_state_condition()
+        if state_cond is not None:
+            self.state_conditions = torch.cat([self.state_conditions, state_cond], dim=1)
+        spatial_state, spatial_mask = self._consume_next_spatial_state_condition()
+        if spatial_state is not None:
+            self.spatial_state_conditions = torch.cat(
+                [self.spatial_state_conditions, spatial_state], dim=1)
+            self.spatial_masks = torch.cat([self.spatial_masks, spatial_mask], dim=1)
+        latent_reference = self._consume_next_latent_reference()
 
         # 记忆:积分位姿 + 近重访检索(只在真正回望时付代价,其余帧零开销)
         mem_kv = None
@@ -301,7 +788,18 @@ class OasisEngine:
         if self.memory:
             self._integrate_pose(action_vec)
             T_ctx0 = self.latents.shape[1]
-            retr = self._retrieve_memory(self.pos_base + T_ctx0)
+            # A zero-gated Visual Coupler is a strict control: State Spine must not
+            # alter memory selection when its visual path is disabled.  With
+            # a non-zero gate, matching object state prevents an intact memory
+            # frame from being replayed after authoritative destruction.
+            memory_state = None
+            if (spatial_state is not None
+                    and self.spatial_state_adapter is not None
+                    and bool(torch.count_nonzero(
+                        self.spatial_state_adapter.gate).item())):
+                memory_state = spatial_state
+            retr = self._retrieve_memory(
+                self.pos_base + T_ctx0, spatial_state=memory_state)
             if retr is not None:
                 mem_kv, soft_gain = retr
                 self.mem_events += 1
@@ -316,7 +814,10 @@ class OasisEngine:
         T_ctx = self.latents.shape[1]
         pos_new = self.pos_base + T_ctx  # 新帧的绝对 rotary 位置
         # 该帧的条件向量(timestep 逐 DDIM 步变化,动作固定)
-        chunk = torch.clamp(torch.randn(1, 1, *self.latents.shape[-3:], device=self.device),
+        # 用独立 sample 流抽初始噪声(审计 E10):memory 是否触发不影响这一序列,
+        # 保证 ON/OFF 除记忆注入外逐帧同噪声。
+        chunk = torch.clamp(torch.randn(1, 1, *self.latents.shape[-3:],
+                                        generator=self._g_sample, device=self.device),
                             -NOISE_ABS_MAX, NOISE_ABS_MAX)
         x = chunk
         ac = self.alphas_cumprod
@@ -325,7 +826,10 @@ class OasisEngine:
             t_cur = int(self.noise_range[idx].item())
             t_next = int(self.noise_range[idx - 1].item())
             t_next = max(t_next, 0) if idx > 1 else t_next
-            v = self._forward_one(x, t_cur, act, pos_new, mem_kv=mem_kv, mem_gain=mem_gain)
+            v = self._forward_one(x, t_cur, act, pos_new, mem_kv=mem_kv,
+                                  mem_gain=mem_gain, state_cond=state_cond,
+                                  spatial_state=spatial_state,
+                                  spatial_mask=spatial_mask)
             if self.eps_scale != 1.0 and ac[t_cur] > 1e-2:
                 # v-param 关系:ε = √(1−ᾱ)·x_t + √ᾱ·v;缩 ε 后重算 x_start。
                 # 仅低噪声步应用:高噪声步 ᾱ→0,重算除以 √ᾱ 会把扰动放大数百倍
@@ -334,6 +838,7 @@ class OasisEngine:
                 x_start = (x - (1 - ac[t_cur]).sqrt() * eps) / ac[t_cur].sqrt()
             else:
                 x_start = ac[t_cur].sqrt() * x - (1 - ac[t_cur]).sqrt() * v
+            x_start = self._apply_latent_reference(x_start, latent_reference)
             if self.sampler == "ddim":
                 x_noise = ((1 / ac[t_cur]).sqrt() * x - x_start) / (1 / ac[t_cur] - 1).sqrt()
                 if idx == 1:
@@ -359,6 +864,8 @@ class OasisEngine:
                     h_prev = h
                 prev_x0 = x_start
 
+        tp = self._mark(f"denoise_{self.ddim_steps}step", tp)
+
         # 数值保险:NaN/发散的帧会永久污染自回归(也可能让 VAE decode 假死)
         if not torch.isfinite(x).all():
             self.nan_events += 1
@@ -383,86 +890,176 @@ class OasisEngine:
             blur = F.avg_pool2d(x.view(B * T * C, 1, Hh, Ww), 3, stride=1, padding=1)
             x = (1 - self.lowpass_alpha) * x + self.lowpass_alpha * blur.view(B, T, C, Hh, Ww)
 
-        # reproject:原每 N 帧一次全量校正会造成 N 帧周期抖动(隔帧 VAE 往返+色彩替换)。
-        # reproject_smooth=True 时改为「每帧半强度均摊」——每帧都往返但只按 β 混合回,
-        # 消除周期锯齿(实测 reproject_every=2 贡献 +3 光流突刺,均摊后消失)。
+        # reproject:VAE decode→encode 往返把漂出流形的 latent 拉回图像流形。
+        # 「周期」与「强度」解耦(审计 E14):
+        #   smooth=False → 每 reproject_every 帧触发一次,全量替换(period 语义真实)。
+        #   smooth=True  → 每帧都往返,但按 per-frame β 均摊,消 N 帧周期锯齿。
+        #     β_each 由 period 换算:1-(1-β_period)^(1/N),使不同 --reproject-every
+        #     在 smooth 下有真实区别(旧实现固定 0.5,让 period 参数变成 no-op)。
         do_reproj = (self.reproject_every > 0 and
                      (self.reproject_smooth or
                       (self.frames_generated + 1) % self.reproject_every == 0))
         if do_reproj:
             z = rearrange(x, "b t c h w -> (b t) (h w) c")
             img = self.vae.decode(z / SCALING)  # [1,3,H,W], 值域 ~[-1,1]
+            tp = self._mark("reproj_decode", tp)
             if self.color_anchor > 0 and self._ref_pix_stats is not None:
                 rm, rs = self._ref_pix_stats
                 m = img.mean(dim=(0, 2, 3), keepdim=True)
                 s = img.std(dim=(0, 2, 3), keepdim=True)
                 matched = (img - m) / (s + 1e-6) * rs + rm
                 img = (1 - self.color_anchor) * img + self.color_anchor * matched
+            # color_anchor 用 std 匹配可能把像素推出 VAE 训练值域 [-1,1](审查 §2.4):
+            # 越界值直接 encode 会引入异常。clamp 回合法域,并记录越界程度供诊断。
+            self._reproj_img_min = float(img.min().item())
+            self._reproj_img_max = float(img.max().item())
+            self._reproj_clip_frac = float(((img < -1.0) | (img > 1.0)).float().mean().item())
+            img = torch.clamp(img, -1.0, 1.0)
             z2 = self.vae.encode(img).mean * SCALING
             z2 = rearrange(z2, "(b t) (h w) c -> b t c h w", t=1, h=x.shape[-2], w=x.shape[-1])
             if self.reproject_smooth:
-                # 每帧只回拉 reproject_beta 比例(1/N 均摊,累积效果≈每 N 帧全量但无周期)
-                x = (1 - self.reproject_beta) * x + self.reproject_beta * z2
+                beta_each = 1.0 - (1.0 - self.reproject_beta) ** (1.0 / self.reproject_every)
+                x = (1 - beta_each) * x + beta_each * z2
             else:
                 x = z2
+            tp = self._mark("reproj_encode", tp)
 
         # 帧定稿:并入状态,extend/slide 缓存
         self.latents = torch.cat([self.latents, x], dim=1)
-        self._extend_cache(x, act, pos_new)
+        # 为这帧抽一份固定 context noise 并与 latent 同步维护(审计 §10.5):
+        # extend 与后续 recache 都复用它,保证 recache 是确定性的。
+        ctx_n = (torch.randn(x.shape, generator=self._g_context, device=self.device)
+                 if self.context_noise else None)
+        if self.context_noise:
+            self._ctx_noise = torch.cat([self._ctx_noise, ctx_n], dim=1)
+        self._extend_cache(
+            x, act, pos_new, noise=ctx_n, state_cond=state_cond,
+            spatial_state=spatial_state, spatial_mask=spatial_mask)
+        tp = self._mark("extend_cache", tp)
         # 记忆库追加(干净 latent + 当前位姿);超上限丢最老
         if self.memory:
             self._mem_lat = torch.cat([self._mem_lat, x[0].detach()], dim=0)
+            # 为这条记忆帧固定一份 stabilization 噪声(与 latent 同步维护)
+            n = torch.randn(x[0].shape, generator=self._g_memory, device=self.device)
+            self._mem_noise = torch.cat([self._mem_noise, n], dim=0)
             p = torch.tensor([[self._cam[0], self._cam[1], self._cam[2]]], device=self.device)
             self._mem_pose = torch.cat([self._mem_pose, p], dim=0)
+            if self._mem_spatial_state is not None:
+                self._mem_spatial_state = torch.cat(
+                    [self._mem_spatial_state, spatial_state[0].detach()], dim=0)
+                self._mem_spatial_mask = torch.cat(
+                    [self._mem_spatial_mask, spatial_mask[0].detach()], dim=0)
             if len(self._mem_lat) > self.mem_max:
                 self._mem_lat = self._mem_lat[1:]
+                self._mem_noise = self._mem_noise[1:]
                 self._mem_pose = self._mem_pose[1:]
+                if self._mem_spatial_state is not None:
+                    self._mem_spatial_state = self._mem_spatial_state[1:]
+                    self._mem_spatial_mask = self._mem_spatial_mask[1:]
         if self.latents.shape[1] > self.context_frames:
             if self.anchor:
                 # 保 slot0(真实锚帧),丢第二老;位置重编号为连续 0..T-1,
                 # rotary 位置变了必须重 prefill(锚模式固定走 exact 成本)
                 self.latents = torch.cat([self.latents[:, :1], self.latents[:, 2:]], dim=1)
                 self.actions = torch.cat([self.actions[:, :1], self.actions[:, 2:]], dim=1)
+                if self.state_conditions is not None:
+                    self.state_conditions = torch.cat(
+                        [self.state_conditions[:, :1], self.state_conditions[:, 2:]], dim=1)
+                if self.spatial_state_conditions is not None:
+                    self.spatial_state_conditions = torch.cat(
+                        [self.spatial_state_conditions[:, :1],
+                         self.spatial_state_conditions[:, 2:]], dim=1)
+                    self.spatial_masks = torch.cat(
+                        [self.spatial_masks[:, :1], self.spatial_masks[:, 2:]], dim=1)
+                if self.context_noise:
+                    self._ctx_noise = torch.cat([self._ctx_noise[:, :1], self._ctx_noise[:, 2:]], dim=1)
                 self.pos_base = 0
                 self._prefill()
             else:
                 self.latents = self.latents[:, 1:]
                 self.actions = self.actions[:, 1:]
+                if self.state_conditions is not None:
+                    self.state_conditions = self.state_conditions[:, 1:]
+                if self.spatial_state_conditions is not None:
+                    self.spatial_state_conditions = self.spatial_state_conditions[:, 1:]
+                    self.spatial_masks = self.spatial_masks[:, 1:]
+                if self.context_noise:
+                    self._ctx_noise = self._ctx_noise[:, 1:]
                 self.pos_base += 1
                 if self.window_mode == "exact":
                     self._prefill()
                 else:  # stream:直接丢最老的 K/V(近似)
                     for c in self.caches:
                         c.drop_oldest()
+        # 周期性确定性 recache(审计 §3.3):stream 模式下每 recache_every 帧,
+        # 用当前窗口 + 固定 context noise 重新 prefill 一次,清掉滑窗积累的隐藏递归污染。
+        # 依赖固定 context noise(上面维护的 _ctx_noise),否则会引入随机混杂。
+        if (self.recache_every > 0 and self.window_mode == "stream"
+                and not self.anchor and self.frames_generated > 0
+                and (self.frames_generated + 1) % self.recache_every == 0):
+            self._prefill()
+            self._recache_events += 1
         self.frames_generated += 1
+        tp = self._mark("slide_window", tp)
 
         if self.device.type == "mps":
             torch.mps.synchronize()
         frame = self._decode(x)
+        tp = self._mark("output_decode", tp)
         # 光流实测转动 → 更新 yaw/pitch(位姿由画面驱动,而非动作×常数)。
         # 用刚生成的这帧与上一帧的光流;下一 step 的记忆检索即用此更新后的朝向。
         if self.memory and self.flow_pose:
             self._update_pose_from_flow(frame, action_vec)
         return {"frame": frame, "seconds": round(time.time() - t0, 2),
+                "seconds_raw": time.time() - t0,   # 未 round,供 profiling 精确统计
                 "context_len": self.latents.shape[1],
                 "yaw": round(self._cam[2], 1) if self._cam else None,
-                "n": self.frames_generated}
+                "n": self.frames_generated,
+                # reproject 越界诊断(仅本帧发生 reproject 时更新,否则沿用上次)
+                "reproj_img_min": self._reproj_img_min,
+                "reproj_img_max": self._reproj_img_max,
+                "reproj_clip_frac": self._reproj_clip_frac,
+                "timings": dict(self._timings) if self._timings else None}
 
     # -------------------------------------------------------------- internals
-    def _cond(self, t_scalar, act, T):
+    def _cond(self, t_scalar, act, T, state_cond=None):
         """timestep+action -> 每帧条件向量 c [1, T, D]"""
         m = self.model
         t = torch.full((1, T), t_scalar, dtype=torch.long, device=self.device)
         c = m.t_embedder(rearrange(t, "b t -> (b t)"))
         c = rearrange(c, "(b t) d -> b t d", t=T)
-        return c + self.action_scale * m.external_cond(act)
+        c = c + self.action_scale * m.external_cond(act)
+        if self.state_adapter is not None:
+            if state_cond is None:
+                state_cond = torch.zeros(c.shape[0], T, self.state_dim,
+                                         device=c.device, dtype=c.dtype)
+            c = c + self.state_adapter(state_cond)
+        return c
 
-    def _embed(self, x):
+    def _embed(self, x, spatial_state=None, spatial_mask=None):
         """latent [1,T,16,18,32] -> patch 嵌入 [1,T,9,16,D]"""
         m = self.model
         T = x.shape[1]
         h = m.x_embedder(rearrange(x, "b t c h w -> (b t) c h w"))
-        return rearrange(h, "(b t) h w d -> b t h w d", t=T)
+        h = rearrange(h, "(b t) h w d -> b t h w d", t=T)
+        if self.spatial_state_adapter is not None:
+            if spatial_state is None:
+                spatial_state = torch.zeros(
+                    h.shape[0], T, self.spatial_state_dim,
+                    device=h.device, dtype=h.dtype)
+            if spatial_mask is None:
+                spatial_mask = torch.zeros(
+                    h.shape[0], T, h.shape[2], h.shape[3],
+                    device=h.device, dtype=h.dtype)
+            if isinstance(self.spatial_state_adapter,
+                          TokenAwareSpatialStateAdapter):
+                residual = self.spatial_state_adapter(
+                    h, spatial_state, spatial_mask)
+            else:
+                residual = self.spatial_state_adapter(
+                    spatial_state, spatial_mask)
+            h = h + residual
+        return h
 
     def _block_forward(self, blk, x, c, cache, pos_offset, update_cache,
                        mem=None, record=None, mem_gain=1.0):
@@ -521,11 +1118,13 @@ class OasisEngine:
         return x
 
     def _run_stack(self, x_lat, t_scalar, act, pos_offset, update_cache,
-                   mem_kv=None, records=None, mem_gain=1.0):
+                   mem_kv=None, records=None, mem_gain=1.0, state_cond=None,
+                   spatial_state=None, spatial_mask=None):
         m = self.model
         T = x_lat.shape[1]
-        x = self._embed(x_lat)
-        c = self._cond(t_scalar, act, T)
+        x = self._embed(
+            x_lat, spatial_state=spatial_state, spatial_mask=spatial_mask)
+        c = self._cond(t_scalar, act, T, state_cond=state_cond)
         for i, (blk, cache) in enumerate(zip(m.blocks, self.caches)):
             x = self._block_forward(blk, x, c, cache, pos_offset, update_cache,
                                     mem=(mem_kv[i] if mem_kv is not None else None),
@@ -537,15 +1136,26 @@ class OasisEngine:
         return rearrange(x, "(b t) c h w -> b t c h w", t=T)
 
     def _mem_kv_for(self, idx, pos_new):
-        """算出记忆库第 idx 帧的 per-block 已旋转 K/V(RoPE 位置=pos_new-1)。"""
+        """算出记忆库第 idx 帧的 per-block 已旋转 K/V(RoPE 位置=pos_new-1)。
+        用该帧写入时固定的噪声(审计 E06),使记忆表示确定、不随检索抖动。"""
         mem_lat = self._mem_lat[idx:idx + 1][None]  # [1,1,16,18,32]
+        fixed_noise = self._mem_noise[idx:idx + 1][None]
         records = [[] for _ in self.caches]
         zero_act = torch.zeros(1, 1, len(ACTION_KEYS), device=self.device)
-        self._run_stack(self._stab(mem_lat), self.stab_t, zero_act,
-                        max(pos_new - 1, 0), update_cache=False, records=records)
+        spatial_state = (
+            self._mem_spatial_state[idx:idx + 1][None]
+            if self._mem_spatial_state is not None else None)
+        spatial_mask = (
+            self._mem_spatial_mask[idx:idx + 1][None]
+            if self._mem_spatial_mask is not None else None)
+        self._run_stack(
+            self._stab(mem_lat, noise=fixed_noise), self.stab_t, zero_act,
+            max(pos_new - 1, 0), update_cache=False, records=records,
+            state_cond=None, spatial_state=spatial_state,
+            spatial_mask=spatial_mask)
         return [(r[0][0], r[0][1]) for r in records]
 
-    def _retrieve_memory(self, pos_new):
+    def _retrieve_memory(self, pos_new, spatial_state=None):
         """近重访检索。返回 (mem_kv, soft_gain) 或 None。
 
         两个防抖机制(消除光流突刺的关键):
@@ -567,16 +1177,28 @@ class OasisEngine:
         dz = cand[:, 1] - cz
         dist = torch.sqrt(dx * dx + dz * dz)
         dyaw = torch.abs(((cand[:, 2] - cyaw + 180.0) % 360.0) - 180.0)
+        state_match = torch.ones_like(dist, dtype=torch.bool)
+        if self._mem_spatial_state is not None and spatial_state is not None:
+            current = spatial_state[0, 0]
+            indices = torch.tensor(
+                OBJECT_VISUAL_STATE_INDICES, device=self.device,
+                dtype=torch.long)
+            historical = self._mem_spatial_state[:-self.mem_min_gap]
+            state_match = torch.all(
+                torch.index_select(historical, -1, indices)
+                == torch.index_select(current, -1, indices), dim=-1)
 
         # 锁定复用:上一帧锁的记忆帧若仍在放宽阈值内,继续用它(不换目标→不跳变)
         lock = self._mem_lock_idx
         reuse = (lock is not None and lock < len(cand) and
                  dist[lock] < self.mem_pos_thresh * 1.5 and
-                 dyaw[lock] < self.mem_yaw_thresh * 1.5)
+                 dyaw[lock] < self.mem_yaw_thresh * 1.5 and
+                 state_match[lock])
         if reuse:
             best = lock
         else:
-            ok = (dist < self.mem_pos_thresh) & (dyaw < self.mem_yaw_thresh)
+            ok = ((dist < self.mem_pos_thresh)
+                  & (dyaw < self.mem_yaw_thresh) & state_match)
             if not ok.any():
                 self._mem_lock_idx = None
                 self._mem_lock_kv = None
@@ -598,31 +1220,153 @@ class OasisEngine:
         # 锁定的是「选哪一帧」(防目标跳变),不是「缓存其 K/V」。
         return self._mem_kv_for(best, pos_new), float(min(1.0, soft))
 
-    def _stab(self, lat):
-        """context_noise 开启时把干净 latent 加噪到 t=stab_t(diffusion forcing 训练分布)"""
+    def _stab(self, lat, noise=None):
+        """context_noise 开启时把干净 latent 加噪到 t=stab_t(diffusion forcing 训练分布)。
+        noise 给定时用该固定噪声(记忆帧确定性,审计 E06);否则从 context 流抽
+        (审计 E10,与 sample 流隔离)。"""
         if not self.context_noise:
             return lat
         ac = self.alphas_cumprod[self.stab_t]
-        return ac.sqrt() * lat + (1 - ac).sqrt() * torch.randn_like(lat)
+        if noise is None:
+            noise = torch.randn(lat.shape, generator=self._g_context, device=self.device)
+        return ac.sqrt() * lat + (1 - ac).sqrt() * noise
 
     def _prefill(self):
         for c in self.caches:
             c.k = c.v = None
-        self._run_stack(self._stab(self.latents), self.stab_t, self.actions,
-                        self.pos_base, update_cache=True)
+        # 用每帧固定的 context noise 加噪整窗(审计 §10.5):同一 latent 无论
+        # extend 时还是后续 recache 时,加的都是同一份噪声 → recache 不引入随机混杂。
+        self._run_stack(self._stab(self.latents, noise=self._ctx_noise), self.stab_t,
+                        self.actions, self.pos_base, update_cache=True,
+                        state_cond=self.state_conditions,
+                        spatial_state=self.spatial_state_conditions,
+                        spatial_mask=self.spatial_masks)
 
-    def _forward_one(self, x_last, t_scalar, act, pos, mem_kv=None, mem_gain=1.0):
+    def _forward_one(self, x_last, t_scalar, act, pos, mem_kv=None, mem_gain=1.0,
+                     state_cond=None, spatial_state=None, spatial_mask=None):
         return self._run_stack(x_last, t_scalar, act, pos, update_cache=False,
-                               mem_kv=mem_kv, mem_gain=mem_gain)
+                               mem_kv=mem_kv, mem_gain=mem_gain,
+                               state_cond=state_cond,
+                               spatial_state=spatial_state,
+                               spatial_mask=spatial_mask)
 
-    def _extend_cache(self, x_new, act, pos):
-        self._run_stack(self._stab(x_new), self.stab_t, act, pos, update_cache=True)
+    def _extend_cache(self, x_new, act, pos, noise=None, state_cond=None,
+                      spatial_state=None, spatial_mask=None):
+        self._run_stack(self._stab(x_new, noise=noise), self.stab_t, act, pos,
+                        update_cache=True, state_cond=state_cond,
+                        spatial_state=spatial_state,
+                        spatial_mask=spatial_mask)
 
     def _decode(self, lat):
         z = rearrange(lat, "b t c h w -> (b t) (h w) c")
         img = (self.vae.decode(z / SCALING) + 1) / 2
         img = rearrange(img, "(b t) c h w -> b t h w c", t=1)
         return (torch.clamp(img, 0, 1)[0, 0] * 255).byte().cpu().numpy()
+
+    @torch.no_grad()
+    def replace_latest_from_rgb(self, frame_rgb):
+        """实验性 loop-closure 钩子：用校正后的 RGB 替换最新 latent 并重建缓存。
+
+        只适合低频、高置信的历史视角重访。每次都会执行一次 VAE encode 和整窗
+        prefill；若逐帧调用，会重现已知的 VAE 往返损失与性能问题。
+        """
+        if self.latents is None or self.latents.shape[1] == 0:
+            raise RuntimeError("engine must be reset before replacing the latest frame")
+        import numpy as np
+        if not isinstance(frame_rgb, np.ndarray) or frame_rgb.shape != (360, 640, 3):
+            raise ValueError(f"expected RGB uint8 [360,640,3], got {getattr(frame_rgb, 'shape', None)}")
+        x = torch.from_numpy(np.ascontiguousarray(frame_rgb)).to(
+            self.device, dtype=torch.float32).permute(2, 0, 1)[None] / 255.0
+        lat = self.vae.encode(x * 2 - 1).mean * SCALING
+        lat = rearrange(lat, "b (h w) c -> b 1 c h w", h=18, w=32)
+        self.latents[:, -1:] = lat
+        if self.memory and self._mem_lat is not None and len(self._mem_lat):
+            self._mem_lat[-1:] = lat[0]
+        # 最新 latent 变了，所有深层 K/V 都必须重算；固定 context noise 保证确定性。
+        self._prefill()
+        return self._decode(lat)
+
+    @torch.no_grad()
+    def replace_latest_latent(self, latent):
+        """实验性轨迹记忆钩子：用已存 clean latent 替换最新状态并 recache。"""
+        if self.latents is None:
+            raise RuntimeError("engine must be reset before replacing the latest latent")
+        expected = (1, 1, *self.latents.shape[-3:])
+        if tuple(latent.shape) != expected:
+            raise ValueError(f"expected latent {expected}, got {tuple(latent.shape)}")
+        latent = latent.to(self.device, dtype=self.latents.dtype).clone()
+        self.latents[:, -1:] = latent
+        if self.memory and self._mem_lat is not None and len(self._mem_lat):
+            self._mem_lat[-1:] = latent[0]
+        self._prefill()
+        return self._decode(latent)
+
+    @torch.no_grad()
+    def step_replay_latent(self, latent, action_vec):
+        """把历史 clean latent 作为一个新时间步回放，不执行扩散去噪。
+
+        用于“沿刚走过的相机轨迹原路返回”的短期 episodic memory。仍会按当前
+        动作和新 RoPE 位置计算一次 K/V、维护 context noise/RNG/滑窗，因此回放
+        结束后可继续正常生成。当前实验实现不与 anchor/raw-KV memory 叠加。
+        """
+        if self.memory or self.anchor:
+            raise RuntimeError("latent replay currently requires memory=False and anchor=False")
+        expected = (1, 1, *self.latents.shape[-3:])
+        if tuple(latent.shape) != expected:
+            raise ValueError(f"expected latent {expected}, got {tuple(latent.shape)}")
+        t0 = time.time()
+        latent = latent.to(self.device, dtype=self.latents.dtype).clone()
+        act = action_vec.to(self.device).view(1, 1, -1)
+        self.actions = torch.cat([self.actions, act], dim=1)
+        state_cond = self._consume_next_state_condition()
+        if state_cond is not None:
+            self.state_conditions = torch.cat([self.state_conditions, state_cond], dim=1)
+        spatial_state, spatial_mask = self._consume_next_spatial_state_condition()
+        if spatial_state is not None:
+            self.spatial_state_conditions = torch.cat(
+                [self.spatial_state_conditions, spatial_state], dim=1)
+            self.spatial_masks = torch.cat([self.spatial_masks, spatial_mask], dim=1)
+        pos_new = self.pos_base + self.latents.shape[1]
+        # 与正常 step 对齐 sample RNG，保证回放结束后的自由生成仍可做配对实验。
+        torch.randn(1, 1, *self.latents.shape[-3:], generator=self._g_sample,
+                    device=self.device)
+        self.latents = torch.cat([self.latents, latent], dim=1)
+        ctx_n = (torch.randn(latent.shape, generator=self._g_context, device=self.device)
+                 if self.context_noise else None)
+        if self.context_noise:
+            self._ctx_noise = torch.cat([self._ctx_noise, ctx_n], dim=1)
+        self._extend_cache(
+            latent, act, pos_new, noise=ctx_n, state_cond=state_cond,
+            spatial_state=spatial_state, spatial_mask=spatial_mask)
+        if self.latents.shape[1] > self.context_frames:
+            self.latents = self.latents[:, 1:]
+            self.actions = self.actions[:, 1:]
+            if self.state_conditions is not None:
+                self.state_conditions = self.state_conditions[:, 1:]
+            if self.spatial_state_conditions is not None:
+                self.spatial_state_conditions = self.spatial_state_conditions[:, 1:]
+                self.spatial_masks = self.spatial_masks[:, 1:]
+            if self.context_noise:
+                self._ctx_noise = self._ctx_noise[:, 1:]
+            self.pos_base += 1
+            if self.window_mode == "exact":
+                self._prefill()
+            else:
+                for cache in self.caches:
+                    cache.drop_oldest()
+        if (self.recache_every > 0 and self.window_mode == "stream"
+                and self.frames_generated > 0
+                and (self.frames_generated + 1) % self.recache_every == 0):
+            self._prefill()
+            self._recache_events += 1
+        self.frames_generated += 1
+        if self.device.type == "mps":
+            torch.mps.synchronize()
+        frame = self._decode(latent)
+        seconds = time.time() - t0
+        return {"frame": frame, "seconds": round(seconds, 2),
+                "seconds_raw": seconds, "context_len": self.latents.shape[1],
+                "n": self.frames_generated, "replay": True}
 
 
 def _mod(x, shift, scale):
@@ -664,6 +1408,9 @@ def selftest():
     print(f"[selftest] max abs diff = {diff:.3e}  (rel {rel:.3e})")
     assert diff < 1e-3, "缓存路径与官方前向不一致!"
     print("[selftest] PASS — KV 缓存路径与官方整序列前向数值等价")
+    print("[selftest] 覆盖范围:仅 exact 基础 cached single-frame 路径(context_noise=False,"
+          "无 memory/reproject/color_anchor)。stream 丢弃、上下文加噪、记忆注入、VAE 回投、"
+          "多次滑窗累计误差均不在本测试范围内(审计 E22)。")
 
     # 速度对比(粗测):整序列 vs 单帧
     import time as _t

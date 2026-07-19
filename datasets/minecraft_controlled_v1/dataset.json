@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "dataset_id": "minecraft_controlled_v1",
+  "status": "ADAPTER_ENGINEERING_PILOT_READY_NOT_RESEARCH_GRADE",
+  "episodes": 12,
+  "counterfactual_groups": 4,
+  "scenarios": [
+    "break_revisit",
+    "no_attack_revisit",
+    "attack_miss"
+  ],
+  "action_keys": [
+    "inventory",
+    "ESC",
+    "hotbar.1",
+    "hotbar.2",
+    "hotbar.3",
+    "hotbar.4",
+    "hotbar.5",
+    "hotbar.6",
+    "hotbar.7",
+    "hotbar.8",
+    "hotbar.9",
+    "forward",
+    "back",
+    "left",
+    "right",
+    "cameraX",
+    "cameraY",
+    "jump",
+    "sneak",
+    "sprint",
+    "swapHands",
+    "attack",
+    "use",
+    "pickItem",
+    "drop"
+  ],
+  "split_policy": {
+    "unit": "complete camera-trajectory variant",
+    "train_variants": [
+      0,
+      1
+    ],
+    "validation_variants": [
+      2
+    ],
+    "test_variants": [
+      3
+    ],
+    "warning": "all variants share one world and geometry; this is trajectory-held-out engineering evaluation, not environment generalization"
+  },
+  "transient_policy": {
+    "event_window_ticks_inclusive": [
+      0,
+      12
+    ],
+    "handling": "retain raw frames, exclude from stable state-obedience loss",
+    "reason": "Minecraft render/particle state lags authoritative voxel mutation for several frames"
+  },
+  "visibility_policy": {
+    "in_view_angle_max_deg": 50.0,
+    "fully_out_of_view_angle_min_deg": 70.0,
+    "ambiguous_band_deg": [
+      50.0,
+      70.0
+    ],
+    "handling": "exclude ambiguous boundary frames from in-view/out-of-view causal checks"
+  },
+  "provenance": {
+    "source": "real Minecraft 26.2 integrated-server rendering via isolated Fabric Loom client",
+    "authentication": "offline development session; official Launcher parity separately validated",
+    "world_reset": "fresh recursive copy of the same read-only baseline before each episode",
+    "target_block_pos": [
+      5,
+      -60,
+      32
+    ],
+    "redistribution": "not granted; local research artifact",
+    "privacy": "no account/token/name/UUID/chat/server fields"
+  },
+  "known_limitations": [
+    "single flat world and one target coordinate",
+    "scripted camera trajectories rather than natural human control",
+    "derived camera action, not raw mouse delta",
+    "no depth, semantic mask, or instance mask",
+    "client-observed integrated-server voxel state rather than a server event hook",
+    "only four counterfactual groups; insufficient for publication-level claims"
+  ]
+}

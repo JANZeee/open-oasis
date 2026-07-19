@@ -1,0 +1,20 @@
+{
+  "train": [
+    "v00_break_revisit",
+    "v00_no_attack_revisit",
+    "v00_attack_miss",
+    "v01_break_revisit",
+    "v01_no_attack_revisit",
+    "v01_attack_miss"
+  ],
+  "validation": [
+    "v02_break_revisit",
+    "v02_no_attack_revisit",
+    "v02_attack_miss"
+  ],
+  "test": [
+    "v03_break_revisit",
+    "v03_no_attack_revisit",
+    "v03_attack_miss"
+  ]
+}

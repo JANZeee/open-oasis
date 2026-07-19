@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "group_id": "f16",
+  "arena_variant": 2,
+  "replicate": 0,
+  "split_role": "train_pool",
+  "target_block_id": "minecraft:grass_block",
+  "target_block_pos": [
+    6,
+    -59,
+    32
+  ],
+  "camera_variant": 2,
+  "revisit_yaw_offset_deg": 6.0,
+  "revisit_pitch_offset_deg": -7.0,
+  "status": "PASS",
+  "validated_at_utc": "2026-07-14T07:05:19.164597+00:00",
+  "mask_path": "counterfactual_target_mask.png",
+  "mask_sha256": "1f849cbc635ef735e2e1d314311a06a2e05d6845576608df1140768cabfd0166",
+  "mask_semantics": "majority high-amplitude RGB difference between paired destroyed and intact stable-revisit frames; not a native semantic or instance mask",
+  "difference_threshold_max_channel": 16,
+  "majority_votes_required": 8,
+  "source_stable_ticks": [
+    192,
+    195,
+    198,
+    201,
+    204,
+    207,
+    210,
+    213,
+    216,
+    219,
+    222,
+    225,
+    228,
+    231,
+    234,
+    237
+  ],
+  "mask_bbox_xyxy": [
+    241,
+    172,
+    336,
+    256
+  ],
+  "mask_pixels": 7359,
+  "mask_fraction": 0.031940104166666664,
+  "source_group_report": "outputs/minecraft_collection_v3/group_reports/f16.json"
+}

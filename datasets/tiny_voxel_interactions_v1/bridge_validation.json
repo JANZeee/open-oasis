@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "episodes": 36,
+  "transitions": 1116,
+  "mismatches": 0,
+  "destroyed_events": 12,
+  "max_camera_error": 0.0,
+  "max_progress_error": 0.0001953125000000444,
+  "step_ms_mean": 0.023491,
+  "step_ms_p95": 0.150042,
+  "first_mismatches": []
+}
