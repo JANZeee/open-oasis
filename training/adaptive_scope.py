@@ -23,7 +23,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from bridge_runtime import ProxyBridgeRuntime
-from eval_state_spine_visual_coupler_closed_loop import (
+from evaluation.closed_loop import (
     KEY_STAGES,
     ROOT,
     create_engine,
@@ -33,7 +33,7 @@ from eval_state_spine_visual_coupler_closed_loop import (
     run_episode,
     trajectory,
 )
-from eval_visual_coupler_latent_reference_projection import (
+from evaluation.latent_reference import (
     MAXIMUM_OUTSIDE_EFFECT_MAE,
     MINIMUM_DESTROYED_MAE_REDUCTION,
     REFERENCE_STRENGTH,
@@ -42,7 +42,7 @@ from eval_visual_coupler_latent_reference_projection import (
     run_active,
 )
 from oasis_engine import SCALING, _load_state_dict_reporting
-from train_visual_coupler_reference_corrector import (
+from training.reference_corrector import (
     MaskedLatentReferenceCorrector,
 )
 from vae import VAE_models

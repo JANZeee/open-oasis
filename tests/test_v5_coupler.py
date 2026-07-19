@@ -1,4 +1,4 @@
-"""Contracts for invariant one- and two-token-halo spatial Adapters."""
+"""Contracts for the retained V5 coupler and compatible predecessors."""
 from __future__ import annotations
 
 import json

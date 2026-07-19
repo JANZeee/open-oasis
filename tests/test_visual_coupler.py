@@ -1,4 +1,4 @@
-"""Neutrality, localization, gradients and checkpoint test for spatial Adapter."""
+"""Neutrality, localization, gradients, and Visual Coupler checkpoints."""
 from __future__ import annotations
 
 import json

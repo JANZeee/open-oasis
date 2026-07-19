@@ -26,7 +26,7 @@ def main() -> None:
             + ("present" if weights_present else "not downloaded"))
         return
     run(
-        "eval_visual_coupler_large_angle_closed_loop.py",
+        "evaluation.large_angle",
         runtime_environment(
             args.config,
             OBJECT_MEMORY_TRANSPORT="1",

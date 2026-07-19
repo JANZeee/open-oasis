@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw
 from torch.nn import functional as F
 
 from bridge_runtime import ProxyBridgeRuntime
-from eval_state_spine_visual_coupler_closed_loop import (
+from evaluation.closed_loop import (
     ROOT,
     _ui_state,
     action,
@@ -32,14 +32,14 @@ from eval_state_spine_visual_coupler_closed_loop import (
     load_fixed_scene,
     projected_patch_mask,
 )
-from eval_visual_coupler_latent_reference_projection import (
+from evaluation.latent_reference import (
     REFERENCE_STRENGTH,
     destroyed_prompt_path,
     latent_mask_from_patch,
 )
 from hybrid_renderer import HybridRenderer
-from train_visual_coupler_adaptive_scope import BoundedAdaptiveReferenceScope
-from train_visual_coupler_reference_corrector import MaskedLatentReferenceCorrector
+from training.adaptive_scope import BoundedAdaptiveReferenceScope
+from training.reference_corrector import MaskedLatentReferenceCorrector
 from video_io import write_video
 from voxel_schema import KEY_IDX
 

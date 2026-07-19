@@ -1,16 +1,96 @@
 # Open OASIS: State Spine–Visual Coupler
 
-This repository extends the frozen OASIS generative game-world model with a
-deterministic State Spine, a lightweight Visual Coupler, and version-matched
-local latent transport. The current research prototype studies a deliberately
-narrow Minecraft interaction loop: a target remains persistent across an
-off-screen revisit, can be destroyed by a valid tool-conditioned action,
-updates inventory exactly once, and remains absent on a later revisit.
+A compact, reproducible research prototype that connects deterministic
+interaction state to a **frozen OASIS** visual world.
 
-The project includes Apple Silicon inference support, controlled Minecraft data
-collection, state-authoritative interaction logic, training and evaluation
-workflows, and reproducibility-oriented diagnostics. Current evidence is
-limited to fixed-scene, reference-conditioned experiments and should not be
-interpreted as general 3D memory or cross-scene visual generalization.
+The release demonstrates one deliberately narrow loop: in a fixed Minecraft
+scene, one target block remains present after an off-screen revisit, is
+destroyed only by a valid centered attack, increments inventory exactly once,
+and remains absent after a second revisit.
 
-I want to write it myself; updates will follow.
+![Fixed-f02 closed-loop stages](reproduction/fixed_f02/evidence/large_angle_closed_loop_contact.png)
+
+[Watch the canonical demo](reproduction/fixed_f02/evidence/demo_large_angle_closed_loop.mp4)
+· [Inspect the system diagram](reproduction/fixed_f02/evidence/system_overview.png)
+· [Read the complete result boundary](docs/RESULTS_AND_LIMITATIONS.md)
+
+## What this release contains
+
+| Component | Responsibility | Parameters |
+|---|---|---:|
+| State Spine | Ray hit, object state, tool validity, inventory, version | 0 |
+| Visual Coupler V5 | Local state-conditioned OASIS token update | 160,593 |
+| Reference corrector + adaptive scope | Fixed-scene latent-reference cleanup | 658 |
+| OASIS + VAE | Frozen visual generation stack | 837,189,952 |
+
+The final result also uses version-matched local latent transport. Traditional
+rendering is limited to the hand, tool, crosshair, and inventory UI; it never
+draws the target block or feeds pixels back into OASIS.
+
+## Reported fixed-scene result
+
+- Three seeds: `2026071502`, `2026071503`, `2026071504`
+- Intact-object detection: **100%**
+- Destroyed-state detected resurrection: **0%**
+- State/inventory correctness: **3/3 rollouts**
+- Added learned parameters: **161,251 (0.0193%)**
+
+These are reference-conditioned diagnostics for the same fixed `f02` scene.
+They do **not** establish cross-scene generalization, general 3D memory, or that
+the Visual Coupler alone learned persistence.
+
+## Quick start
+
+Python 3.12 was used for the reported Apple Silicon/MPS run.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[test]"
+python scripts/run_demo.py --check-only
+python scripts/run_tests.py
+```
+
+The integrity check and contract tests do not require the multi-gigabyte base
+weights. To regenerate OASIS frames:
+
+```bash
+python scripts/download_weights.py
+python scripts/run_demo.py --config configs/fixed_f02.yaml
+```
+
+Full multiseed and ablation runs are available through:
+
+```bash
+python scripts/evaluate_multiseed.py
+python scripts/evaluate_ablation.py
+```
+
+## Repository map
+
+```text
+configs/          Canonical fixed-f02 configuration
+docs/             Method, reproducibility, data, results, and limitations
+evaluation/       Closed-loop, multiseed, and attribution evaluation
+reproduction/     Small checkpoints, fixed-f02 inputs, reports, and demo
+scripts/          User-facing commands
+tests/            Lightweight contracts and tiny fixtures
+training/         Two retained auxiliary training components
+*.py              OASIS, State Spine, Visual Coupler, and rendering core
+```
+
+The complete experiment history is preserved separately on the
+[`archive/full-experiment-history`](https://github.com/JANZeee/open-oasis/tree/archive/full-experiment-history)
+branch. The default branch intentionally exposes only the reproducible
+fixed-f02 release.
+
+## Documentation
+
+- [Method](docs/METHOD.md)
+- [Reproducibility](docs/REPRODUCIBILITY.md)
+- [Results and limitations](docs/RESULTS_AND_LIMITATIONS.md)
+- [Data, weights, and licensing](docs/DATA_AND_LICENSE.md)
+
+This repository retains historical Python class and checkpoint names where
+renaming would break compatibility. In current terminology, WorldBridge is the
+**State Spine**, and the spatial/state adapter is the **Visual Coupler**.

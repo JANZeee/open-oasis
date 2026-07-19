@@ -30,7 +30,7 @@ from video_io import write_video
 from voxel_schema import KEY_IDX
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 REPRODUCTION_ROOT = ROOT / "reproduction/fixed_f02"
 SOURCE = REPRODUCTION_ROOT / "data"
 CHECKPOINT = ROOT / os.environ.get(

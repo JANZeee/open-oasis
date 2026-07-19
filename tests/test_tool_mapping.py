@@ -10,7 +10,7 @@ from voxel_schema import (HOTBAR_ITEMS, KEY_IDX, hotbar_for_tool,
 from world_bridge import WorldBridge
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
@@ -24,7 +24,7 @@ def main():
         assert tool_for_hotbar(dataset_v1[name], "dataset_v1") == tool
     assert tuple(HybridRenderer.ITEMS) == tuple(HOTBAR_ITEMS)
 
-    with np.load(ROOT / "datasets/tiny_voxel_interactions_v1/episodes/scene00_break.npz") as d:
+    with np.load(ROOT / "tests/fixtures/scene00_break.npz") as d:
         initial = {k: d[k].copy() for k in d.files}
     # Existing data remains dataset_v1: hotbar.1 means shovel.
     old = WorldBridge.from_episode(initial)

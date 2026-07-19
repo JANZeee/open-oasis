@@ -67,9 +67,9 @@ def check_base_weights(
     return present
 
 
-def run(script: str, environment: dict[str, str]) -> None:
+def run(module: str, environment: dict[str, str]) -> None:
     subprocess.run(
-        [sys.executable, str(ROOT / script)],
+        [sys.executable, "-m", module],
         cwd=ROOT,
         env=environment,
         check=True,

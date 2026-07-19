@@ -8,12 +8,12 @@ from _common import run
 
 
 TESTS = (
-    "test_bridge_state_v1.py",
-    "test_tool_mapping.py",
-    "test_latent_reference_visual_coupler.py",
-    "test_spatial_state_adapter.py",
-    "test_state_adapter_trainability.py",
-    "test_token_mixing_spatial_state_adapter.py",
+    "tests.test_state_spine",
+    "tests.test_tool_mapping",
+    "tests.test_latent_reference",
+    "tests.test_visual_coupler",
+    "tests.test_trainability",
+    "tests.test_v5_coupler",
 )
 
 

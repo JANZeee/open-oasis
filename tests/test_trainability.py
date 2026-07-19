@@ -1,4 +1,4 @@
-"""Gradient staging and versioned checkpoint round-trip for the tiny adapter."""
+"""Gradient staging and versioned checkpoint round-trip."""
 import json
 from pathlib import Path
 

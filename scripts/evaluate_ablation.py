@@ -26,7 +26,7 @@ def main() -> None:
         return
     check_base_weights(required=True, config_path=args.config)
     run(
-        "eval_visual_coupler_large_angle_closed_loop.py",
+        "evaluation.large_angle",
         runtime_environment(
             args.config,
             OBJECT_MEMORY_TRANSPORT="0",
@@ -37,7 +37,7 @@ def main() -> None:
     )
     for variant in load_config(args.config)["ablation_variants"]:
         run(
-            "eval_visual_coupler_large_angle_closed_loop.py",
+            "evaluation.large_angle",
             runtime_environment(
                 args.config,
                 OBJECT_MEMORY_TRANSPORT="1",
@@ -47,7 +47,7 @@ def main() -> None:
             ),
         )
     run(
-        "eval_visual_coupler_attribution_ablation.py",
+        "evaluation.attribution",
         runtime_environment(args.config),
     )
 

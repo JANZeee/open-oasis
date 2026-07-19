@@ -1,4 +1,4 @@
-"""Minimal neutrality checks for latent-reference Visual Coupler sampling."""
+"""Neutrality checks for latent-reference Visual Coupler sampling."""
 from __future__ import annotations
 
 import torch

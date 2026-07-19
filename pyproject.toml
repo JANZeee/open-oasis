@@ -27,6 +27,7 @@ dependencies = [
 test = ["pytest>=8"]
 
 [tool.setuptools]
+packages = ["evaluation", "training"]
 py-modules = [
   "attention",
   "bridge_runtime",
@@ -46,5 +47,5 @@ py-modules = [
 
 [tool.pytest.ini_options]
 addopts = "-ra"
-testpaths = ["."]
+testpaths = ["tests"]
 python_files = ["test_*.py"]

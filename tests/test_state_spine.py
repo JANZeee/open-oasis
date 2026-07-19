@@ -12,7 +12,7 @@ from voxel_schema import KEY_IDX
 from world_bridge import BridgeEvent, BridgeResult, WorldBridge
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def expect_error(fn):
@@ -24,7 +24,7 @@ def expect_error(fn):
 
 
 def main():
-    with np.load(ROOT / "datasets/tiny_voxel_interactions_v1/episodes/scene00_break.npz") as d:
+    with np.load(ROOT / "tests/fixtures/scene00_break.npz") as d:
         bridge = WorldBridge.from_episode(d)
     empty = BridgeResult(state_version=0)
     initial = BridgeStateV1.from_transition(bridge.snapshot(), empty).pack()
@@ -46,7 +46,7 @@ def main():
 
     # Projection visibility is geometric and state-derived.
     bridge = WorldBridge.from_episode(np.load(
-        ROOT / "datasets/tiny_voxel_interactions_v1/episodes/scene00_no_attack.npz"))
+        ROOT / "tests/fixtures/scene00_no_attack.npz"))
     for _ in range(8):
         yaw = np.zeros(25, np.float32); yaw[KEY_IDX["cameraY"]] = .30
         result = bridge.step(yaw)

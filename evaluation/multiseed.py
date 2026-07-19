@@ -10,8 +10,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from bridge_runtime import ProxyBridgeRuntime
-from eval_state_spine_visual_coupler_closed_loop import load_fixed_scene
-from eval_visual_coupler_large_angle_closed_loop import (
+from evaluation.closed_loop import load_fixed_scene
+from evaluation.large_angle import (
     CAMERA_ACTION,
     CAMERA_DEGREES_PER_FRAME,
     VIDEO_FPS,
@@ -24,7 +24,7 @@ from eval_visual_coupler_large_angle_closed_loop import (
 from video_io import write_video
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "outputs/visual_coupler_f02_multiseed_ablation_20260716"
 SEEDS = (2026071502, 2026071503, 2026071504)
 

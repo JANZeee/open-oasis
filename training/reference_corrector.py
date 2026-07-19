@@ -20,7 +20,7 @@ from PIL import Image
 from torch import nn
 from torch.nn import functional as F
 
-from eval_state_spine_visual_coupler_closed_loop import (
+from evaluation.closed_loop import (
     CHECKPOINT,
     KEY_STAGES,
     ROOT,
@@ -29,7 +29,7 @@ from eval_state_spine_visual_coupler_closed_loop import (
     load_fixed_scene,
     region_mae,
 )
-from eval_visual_coupler_latent_reference_projection import (
+from evaluation.latent_reference import (
     BASELINE_OUTPUT,
     MAXIMUM_OUTSIDE_EFFECT_MAE,
     MINIMUM_DESTROYED_MAE_REDUCTION,

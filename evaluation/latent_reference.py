@@ -19,7 +19,7 @@ from PIL import Image
 from torch.nn import functional as F
 
 from bridge_runtime import ProxyBridgeRuntime
-from eval_state_spine_visual_coupler_closed_loop import (
+from evaluation.closed_loop import (
     CHECKPOINT,
     KEY_STAGES,
     ROOT,
@@ -278,7 +278,7 @@ def main() -> None:
         "checks": checks,
         "neutrality": (
             "default, zero-strength and zero-mask paths skip the projection; "
-            "covered by test_latent_reference_visual_coupler.py"),
+            "covered by tests/test_latent_reference.py"),
         "formal_holdout_accessed": False,
         "training_performed": False,
         "limitation": (

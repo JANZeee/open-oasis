@@ -41,7 +41,7 @@ def main() -> None:
     for seed in load_config(args.config)["multiseed"]:
         shared = {"LARGE_ANGLE_SEED": str(seed), "LARGE_ANGLE_ABLATION": "full"}
         run(
-            "eval_visual_coupler_large_angle_closed_loop.py",
+            "evaluation.large_angle",
             runtime_environment(
                 args.config,
                 **shared,
@@ -50,7 +50,7 @@ def main() -> None:
             ),
         )
         run(
-            "eval_visual_coupler_large_angle_closed_loop.py",
+            "evaluation.large_angle",
             runtime_environment(
                 args.config,
                 **shared,
@@ -59,7 +59,7 @@ def main() -> None:
             ),
         )
     run(
-        "eval_visual_coupler_multiseed_ablation.py",
+        "evaluation.multiseed",
         runtime_environment(args.config),
     )
 
