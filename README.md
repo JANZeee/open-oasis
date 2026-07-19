@@ -1,7 +1,7 @@
 # Open OASIS: State Spine–Visual Coupler
 
-[![English](https://img.shields.io/badge/Language-English-2563EB)](README.md)
-[![简体中文](https://img.shields.io/badge/语言-简体中文-D1D5DB)](README.zh-CN.md)
+<a href="./README.md"><kbd><strong>English</strong></kbd></a>
+<a href="./README.zh-CN.md"><kbd>简体中文</kbd></a>
 
 > In an unreal generated world, I try to hold on to a trace of certainty.
 
@@ -22,66 +22,80 @@ Generative world models are attracting growing attention from the game
 industry. Yet in interactive settings involving long rollouts and
 action-conditioned generation, current methods can still suffer from visual
 drift, inconsistent state, and mismatches between interaction logic and visual
-feedback. These failures hurt the play experience. More fundamentally, if a
-model only generates visual content without closing the
-action–state–feedback loop, it simply is not much fun to play.
+feedback. These problems affect the experience of playing. On the other hand,
+if a model only generates visual content and lacks an
+action–state–feedback loop, then it is simply not fun.
 
-I have not studied world models for very long. Although the concept was
-proposed much earlier, playable generative worlds have only begun to receive
-broad interest in recent years. When I first saw a generative-world demo that
-did not yet support interaction, I wondered whether traditional game logic
-could be combined with a generative model. Players might then keep the
-dynamism and novelty of a generated world while retaining the stable,
-controllable rules, state management, and interaction feedback of a
-traditional game system.
+I actually have not known much about world models, nor have I known them for
+very long. Although the concept was proposed early, it has only truly landed
+and attracted people's interest in the past two years. Quite a while ago, when
+I first saw a generative-world-model demo, that demo did not yet have
+interactive ability. I was already thinking about combining a traditional game
+engine and its logic with a generative model. It could let players experience
+the dynamism and freshness of a generated world, while also using the
+certainty of a traditional game engine in rules, state management, and
+interaction feedback to preserve a stable and controllable game experience.
 
-My idea was to introduce a conventional state system that gives a generative
-world explicit state constraints and rule validation. It would keep object
-existence, interaction preconditions, event order, and causal outcomes
-consistent. A bridging layer could then connect this structured state to the
-generation process and give an otherwise visually driven world a more reliable
-form of interaction.
+I thought: could I introduce a traditional state machine to provide explicit
+state constraints and rule validation for a generative world model, keeping
+object existence, interaction conditions, event order, and causal relations
+consistent? Then could a “bridging layer” connect those structured states to
+the model's generation process, giving a world model that originally lacked
+interaction a new way to interact? This bridge would not replace the
+generative model. It would be more like a cybernetic augmentation: preserving
+the openness and freshness of the generated world, while adding verifiable
+rules, memory, and feedback. Like “Sandevistan” and “Kerenzikov” in
+*Cyberpunk 2077*, they do not reshape all of a person's abilities; they extend
+the boundaries of action and reaction on top of the existing body.
 
-This bridge is not intended to replace the generative model. I think of it more
-like a cybernetic augmentation: it preserves the openness and novelty of the
-generated world while adding verifiable rules, memory, and feedback. Like
-Sandevistan and Kerenzikov in *Cyberpunk 2077*, it does not rebuild the entire
-body; it extends the limits of action and response on top of what is already
-there.
-
-The idea felt like a small flash of inspiration. Similar directions already
-exist elsewhere, but I still wanted to try it myself and answer three
-questions:
-
-1. Can this idea actually work?
-2. Can today's AI understand the idea and help me build it?
-3. Since most generative-model research demands large datasets and substantial
-   compute, can a hybrid approach reduce that dependence?
-
-I therefore limited the entire project—data collection, training, and
-inference—to my **16 GB MacBook Pro M2 Pro**, which I bought with the first
-month's salary from my first internship. It sounds like an attempt to move a
-great weight with very little force, perhaps even an absurd one. But that is
-also the experimental setting of this project.
+Interestingly, this idea was my own “flash of inspiration.” Although similar
+work already exists in other respects, I still wanted to try it. First, I
+wanted to give myself an answer: can this idea really be realized? Second:
+today's AI is so powerful—can it understand and help my idea? Third: a lot of
+generative-model research requires huge amounts of data and compute. Could my
+idea reduce that dependence? So I limited all the research content and the
+entire process, including data collection, training, and inference, to the
+**16 GB MacBook Pro M2 Pro** I bought with the first month's salary from my
+internship. It sounds like “trying to move a thousand pounds with four
+ounces.” Absurd, isn't it?
 
 ## The idea
 
-The **State Spine** is the sole authoritative source of truth. It maintains
-camera state, center-ray hits, object identity and presence, damage progress,
-tools, events, inventory, and state versions. The generative world model
-continues to synthesize frames from player actions and visual context.
+In this project, the traditional state machine maintains verifiable
+information such as object states, interaction prerequisites, event outcomes,
+and inventory. The generative world model generates subsequent frames from
+player actions and the current visual context. The bridging layer maps
+structured state from the state machine into conditions on the generation
+process, so that object appearance, disappearance, interaction outcomes, and
+later revisits can remain consistent with the logical state.
 
-The **Visual Coupler** maps structured State Spine information to local
-conditions on OASIS tokens. The complete system also uses version-matched local
-latent transport to project a visual memory of the intact object or destroyed
-background into the current view. OASIS and the VAE remain frozen; the
-837M-parameter visual backbone is never retrained.
+To test this idea, I use a fixed-scene
+“observe–leave the view–return–destroy–return again” task, asking whether the
+system can maintain visual continuity, interaction-logic consistency, and
+traceable state at the same time.
 
-The hand, tool, crosshair, and bottom inventory bar are drawn by a stable
-traditional presentation layer. They are composited only at the end: they
-never feed back into OASIS, never modify the world latent, and never draw or
-cover the target block. The target's persistence, destruction, disappearance,
-and revisit state still come from the OASIS visual path.
+I built a **State Spine** to maintain object presence, interaction events, and
+inventory changes in the world. I also designed a **Visual Coupler** to inject
+this state information into the inference process of the generative world
+model. In this way, the model can not only generate continuous game frames,
+but can also show the corresponding visual result after player interaction:
+an object being retained, destroyed, or revisited.
+
+Object consistency is another key problem for interactive generative world
+models. When a player leaves an object's view and later returns, the model must
+not only generate quickly; it should also keep the object's position,
+appearance, and interaction outcome consistent with its prior state. I record
+the object state through State Spine and use the bridge to feed that
+information back into generation, so the object can be shown more consistently
+from later views. After the object has been destroyed, the system should also
+prevent it from appearing again by mistake.
+
+In the current implementation, State Spine is the sole authoritative source of
+truth for the camera, center-ray hit, object identity and presence, damage,
+tool, events, inventory, and state version. The complete visual path combines
+Visual Coupler with version-matched local latent transport. OASIS and the VAE
+remain frozen. The hand, tool, crosshair, and inventory are composited only at
+presentation time and never draw or cover the target block.
 
 ![State Spine–Visual Coupler architecture](reproduction/fixed_f02/evidence/system_overview.png)
 
@@ -161,20 +175,25 @@ Three diffusion seeds in the fixed `f02` scene—
 | Mean State Spine step time | **0.032 ms** (canonical seed) |
 
 Within this controlled experiment, the system maintained the logical object
-state through two leave-and-return sequences. After destruction, inventory was
-updated correctly and no target resurrection was detected on the second
-revisit. The result suggests that combining an authoritative game-state system
-with a generative world is a viable direction: the generator provides an open,
-dynamic visual world, while the state system supplies a stable and verifiable
-basis for interaction.
+state through two leave-and-return sequences. The results look pretty good. In
+this fixed scene, the method maintained fairly stable agreement between the
+object's visual state and logical state. After the destruction interaction,
+the system correctly updated inventory and kept the object absent on the later
+revisit. This result may at least show that combining a traditional state
+machine with a generative world model is a feasible direction to explore and
+optimize: the generative model creates an open and dynamic visual world, while
+the state system provides a stable and verifiable logical foundation for
+interaction.
 
 ## Limitations
 
-This result covers **one fixed scene, object, material, tool, inventory slot,
-and bounded camera trajectory**. The three seeds test diffusion sampling
-randomness only; they do not test new scenes or geometry. The system does not
-demonstrate general 3D memory, and the Visual Coupler alone did not learn
-general object persistence.
+Of course, this method still has clear limitations. The current experiment is
+only validated on a fixed scene, a fixed object, and a limited interaction
+trajectory. It cannot show that the system has cross-scene, cross-object, or
+general 3D memory. The bridge relies on predefined states and local reference
+information. When scene structure, camera motion, or the interaction type goes
+far beyond the defined range, the generated frames can still drift, deform
+locally, or leave unexpected visual residue.
 
 The evaluation is reference-conditioned. The injected latent references and
 RGB scoring targets are different tensors, but they derive from the same
@@ -182,28 +201,29 @@ paired `f02` intact/destroyed images. The current ROI MAE and A/B metrics
 therefore describe fidelity within this controlled task, not independent
 visual generalization.
 
-State Spine can guarantee the logical result, but it cannot eliminate all
-visual instability in the generator. During large camera changes and
-destroyed-state revisits, intermediate frames can still contain texture drift,
-deformation, translucent edges, background-completion artifacts, or temporary
-block-like structures. This is an **engineered, object-centric local
-visual-memory prototype**, not a learned universal world-consistency solution.
+Put more simply, within some predefined range, the state machine can guarantee
+that the logical result is correct, but it cannot completely remove the visual
+instability of the generative model itself. For example, during large camera
+changes or a revisit after the object is destroyed, there can still be brief
+texture residue, edge artifacts, or even local structures resembling the
+destroyed object. Improving visual stability under complex camera changes, and
+extending the system to more scenes, objects, and interaction types, are the
+main directions I need to think about next.
 
-The next meaningful challenges are independent visual evaluation, smoother
-learned de-occlusion and reprojection, and extension to new scenes, objects,
-and interactions.
+The three seeds test diffusion randomness only, not cross-scene
+generalization. This remains an **engineered, object-centric local
+visual-memory prototype**, not a learned universal world-consistency solution.
 
 ## A final note
 
-Thank you to everyone who listened to the idea, discussed it with me, and
-offered help. And thank you to AI for making it possible for an ordinary kid's
-wild idea to become a running, testable prototype.
-
-I happened to become interested in this path and built only a very small
-system. Still, I believe that if generative world models and traditional game
-systems truly mature together, they may create a fascinating kind of game
-experience. If a virtual world like the OASIS in *Ready Player One* ever becomes
-real, I know I will be one of its devoted players.
+Finally, thank you to everyone who was willing to listen to my idea, talk with
+me, and help me. Thank you to AI for making an ordinary kid's whimsical idea
+possible. I only happened to become interested in this path, and I tried to
+build a very simple prototype. But I believe that one day, if the fusion of
+generative world models and traditional game systems can truly mature, it may
+bring a very interesting game experience. If an OASIS-like virtual world from
+*Ready Player One* can one day become real, I think I will be one of its loyal
+players.
 
 ## Reproduction
 
