@@ -67,7 +67,26 @@
 
 ### 演示与对照
 
-- [最终闭环 Demo](reproduction/fixed_f02/evidence/demo_large_angle_closed_loop.mp4)
+**带完整 HUD 的交互闭环**
+
+![带完整 HUD 的固定场景交互闭环](reproduction/fixed_f02/evidence/closed_loop_hud.gif)
+
+目标方块先被观察，随后离开视野，第一次回望时仍然存在；State Spine
+确认攻击有效后，方块被破坏，并在第二次回望时保持消失。手部、工具、十字准星和
+物品栏属于传统渲染的展示层；目标方块与破坏后的背景由冻结 OASIS 配合 Visual
+Coupler 和局部视觉记忆生成。
+
+**五路组件归因**
+
+![五路组件归因实验](reproduction/fixed_f02/evidence/attribution_5way.gif)
+
+`A` = 仅 Coupler，`B` = 完整系统但关闭 reference corrector，
+`C` = 完整系统，`D` = 完整系统但关闭 adaptive scope，
+`E` = 仅 transport。五路实验使用相同的固定 `f02` 场景、seed 和轨迹，
+只用于区分当前原型内部各组件的贡献，不代表跨场景泛化。
+
+- [闭环原始 MP4](reproduction/fixed_f02/evidence/demo_large_angle_closed_loop.mp4)
+- [五路消融原始 MP4](reproduction/fixed_f02/evidence/attribution_5way_blinded.mp4)
 - [未引入本项目模块的 OASIS 对照](reproduction/fixed_f02/evidence/official_oasis_full_window.mp4)
 - [完整阶段图](reproduction/fixed_f02/evidence/large_angle_closed_loop_contact.png)
 - [机器可读的三 seed 结果](reproduction/fixed_f02/evidence/multiseed_report.json)

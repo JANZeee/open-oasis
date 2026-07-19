@@ -123,7 +123,28 @@ fact.
 
 ### Demo and controls
 
-- [Final closed-loop demo](reproduction/fixed_f02/evidence/demo_large_angle_closed_loop.mp4)
+**Complete HUD closed loop**
+
+![Fixed-scene closed-loop demo with the complete HUD](reproduction/fixed_f02/evidence/closed_loop_hud.gif)
+
+The target is observed, leaves the field of view, returns intact, is destroyed
+after the State Spine accepts the attack, and remains absent on the second
+return. The hand, tool, crosshair, and inventory HUD are traditional
+presentation overlays; the target block and destroyed background are generated
+by frozen OASIS with the Visual Coupler and local visual memory.
+
+**Five-way component attribution**
+
+![Five-way component attribution](reproduction/fixed_f02/evidence/attribution_5way.gif)
+
+`A` = Coupler only, `B` = full system without the reference corrector,
+`C` = full system, `D` = full system without adaptive scope, and
+`E` = transport only. This comparison uses the same fixed `f02` scene, seed,
+and trajectory; it separates component contributions inside the prototype and
+does not demonstrate cross-scene generalization.
+
+- [Original closed-loop MP4](reproduction/fixed_f02/evidence/demo_large_angle_closed_loop.mp4)
+- [Original five-way attribution MP4](reproduction/fixed_f02/evidence/attribution_5way_blinded.mp4)
 - [OASIS without this project's modules](reproduction/fixed_f02/evidence/official_oasis_full_window.mp4)
 - [Complete stage sheet](reproduction/fixed_f02/evidence/large_angle_closed_loop_contact.png)
 - [Machine-readable three-seed results](reproduction/fixed_f02/evidence/multiseed_report.json)
