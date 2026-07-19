@@ -13,13 +13,19 @@ CONFIG = ROOT / "configs/fixed_f02.yaml"
 ASSET_MANIFEST = ROOT / "reproduction/fixed_f02/MANIFEST.sha256"
 
 
-def load_config() -> dict:
+def config_path(path: str | Path) -> Path:
+    value = Path(path)
+    return value if value.is_absolute() else ROOT / value
+
+
+def load_config(path: str | Path = CONFIG) -> dict:
     # JSON is a strict subset of YAML, so the config needs no YAML dependency.
-    return json.loads(CONFIG.read_text(encoding="utf-8"))
+    return json.loads(config_path(path).read_text(encoding="utf-8"))
 
 
-def runtime_environment(**updates: str) -> dict[str, str]:
-    config = load_config()
+def runtime_environment(
+        config_path: str | Path = CONFIG, **updates: str) -> dict[str, str]:
+    config = load_config(config_path)
     environment = os.environ.copy()
     environment.update({
         "OASIS_CHECKPOINT": str(ROOT / config["base_weights"]["oasis"]),
@@ -46,8 +52,9 @@ def verify_bundled_assets() -> None:
         raise RuntimeError("\n".join(failures))
 
 
-def check_base_weights(required: bool) -> bool:
-    config = load_config()
+def check_base_weights(
+        required: bool, config_path: str | Path = CONFIG) -> bool:
+    config = load_config(config_path)
     paths = [
         ROOT / config["base_weights"]["oasis"],
         ROOT / config["base_weights"]["vae"],

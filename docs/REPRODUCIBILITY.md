@@ -53,19 +53,19 @@ It does not require the upstream base weights.
 Canonical seed:
 
 ```bash
-python scripts/run_demo.py
+python scripts/run_demo.py --config configs/fixed_f02.yaml
 ```
 
 Three-seed aggregation:
 
 ```bash
-python scripts/evaluate_multiseed.py
+python scripts/evaluate_multiseed.py --config configs/fixed_f02.yaml
 ```
 
 Five component conditions and attribution report:
 
 ```bash
-python scripts/evaluate_ablation.py
+python scripts/evaluate_ablation.py --config configs/fixed_f02.yaml
 ```
 
 Generated files are written below `outputs/` and are ignored by Git. Full model
