@@ -1,4 +1,6 @@
-# Open OASIS: State Spine–Visual Coupler
+# StateSpine-OASIS
+
+**State-authoritative interaction for a frozen generative world model.**
 
 <a href="./README.md"><kbd><strong>English</strong></kbd></a>
 <a href="./README.zh-CN.md"><kbd>简体中文</kbd></a>
@@ -290,7 +292,7 @@ src/open_oasis/   Installable source package
 ```
 
 The complete experiment history is preserved on the
-[`archive/full-experiment-history`](https://github.com/JANZeee/open-oasis/tree/archive/full-experiment-history)
+[`archive/full-experiment-history`](https://github.com/JANZeee/statespine-oasis/tree/archive/full-experiment-history)
 branch. The default branch intentionally retains only the reproducible
 fixed-f02 release.
 

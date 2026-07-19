@@ -1,4 +1,6 @@
-# Open OASIS：State Spine–Visual Coupler
+# StateSpine-OASIS
+
+**面向冻结生成式世界模型的权威状态交互系统。**
 
 <a href="./README.md"><kbd>English</kbd></a>
 <a href="./README.zh-CN.md"><kbd><strong>简体中文</strong></kbd></a>
@@ -175,7 +177,7 @@ src/open_oasis/   可安装源码包
 ```
 
 完整实验历史保存在
-[`archive/full-experiment-history`](https://github.com/JANZeee/open-oasis/tree/archive/full-experiment-history)
+[`archive/full-experiment-history`](https://github.com/JANZeee/statespine-oasis/tree/archive/full-experiment-history)
 分支；默认分支只保留可复现的 fixed-f02 release。
 
 ## 技术文档
