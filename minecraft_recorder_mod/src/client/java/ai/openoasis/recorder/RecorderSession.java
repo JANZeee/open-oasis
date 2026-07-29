@@ -526,6 +526,12 @@ public final class RecorderSession implements AutoCloseable {
                 System.getProperty("oasis.recorder.session_namespace", ""));
         manifest.addProperty("controlled_scenario", ScenarioRunner.SCENARIO);
         manifest.addProperty("controlled_scenario_variant", ScenarioRunner.VARIANT);
+        manifest.addProperty("controlled_protocol", ScenarioRunner.PROTOCOL);
+        manifest.addProperty("controlled_trajectory_direction",
+                ScenarioRunner.TRAJECTORY_DIRECTION);
+        manifest.addProperty("controlled_layout_class", ScenarioRunner.LAYOUT_CLASS);
+        manifest.addProperty("controlled_target_lateral_offset_m",
+                ScenarioRunner.TARGET_LATERAL_OFFSET_M);
         if (ScenarioRunner.enabled()) {
             manifest.addProperty("controlled_group_id", ScenarioRunner.GROUP_ID);
             manifest.addProperty("controlled_arena_variant", ScenarioRunner.ARENA_VARIANT);

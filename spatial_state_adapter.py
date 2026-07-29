@@ -363,6 +363,179 @@ class RowwiseSceneCompletionVisualCoupler(
         return base + direct
 
 
+class GeometryBoundedSceneConditionedVisualCoupler(nn.Module):
+    """v7 scene/reference fusion with a deterministic one-token write bound.
+
+    The module jointly reads current noisy OASIS patch tokens, a
+    State-Spine-selected aligned reference, visible scene context,
+    authoritative object fields and explicit pose features.  The learned
+    residual is multiplied by ``support_mask`` last, so learned weights cannot
+    write outside the projected object plus its declared one-token ring.
+    """
+
+    def __init__(
+            self, state_dim: int, hidden_size: int, *,
+            state_bottleneck: int = 128, token_bottleneck: int = 64,
+            pose_dim: int = 6,
+            state_feature_indices: tuple[int, ...] = (
+                OBJECT_VISUAL_STATE_INDICES),
+            context_kernel_size: int = 5):
+        super().__init__()
+        if min(
+                state_dim, hidden_size, state_bottleneck, token_bottleneck,
+                pose_dim) < 1:
+            raise ValueError("v7 Visual Coupler dimensions must be positive")
+        if context_kernel_size != 5:
+            raise ValueError("v7 scene context kernel is fixed at 5")
+        state_feature_indices = tuple(
+            int(index) for index in state_feature_indices)
+        if (not state_feature_indices
+                or len(state_feature_indices) != len(
+                    set(state_feature_indices))
+                or any(index < 0 or index >= state_dim
+                       for index in state_feature_indices)):
+            raise ValueError(
+                "state_feature_indices must be unique in-range indices")
+        self.state_dim = int(state_dim)
+        self.hidden_size = int(hidden_size)
+        self.state_bottleneck = int(state_bottleneck)
+        self.token_bottleneck = int(token_bottleneck)
+        self.pose_dim = int(pose_dim)
+        self.state_feature_indices = state_feature_indices
+        self.context_kernel_size = int(context_kernel_size)
+        self.register_buffer(
+            "_state_feature_index",
+            torch.tensor(state_feature_indices, dtype=torch.long),
+            persistent=False)
+
+        self.scene_norm = nn.LayerNorm(
+            self.hidden_size, elementwise_affine=False)
+        self.reference_norm = nn.LayerNorm(
+            self.hidden_size, elementwise_affine=False)
+        self.scene_down = nn.Linear(
+            self.hidden_size, self.token_bottleneck, bias=False)
+        self.reference_down = nn.Linear(
+            self.hidden_size, self.token_bottleneck, bias=False)
+        self.context_depthwise = nn.Conv2d(
+            self.token_bottleneck, self.token_bottleneck,
+            kernel_size=self.context_kernel_size,
+            padding=self.context_kernel_size // 2,
+            groups=self.token_bottleneck,
+            bias=False)
+        self.context_pointwise = nn.Conv2d(
+            self.token_bottleneck, self.token_bottleneck,
+            kernel_size=1, bias=False)
+        self.fusion = nn.Sequential(
+            nn.Linear(3 * self.token_bottleneck, self.token_bottleneck),
+            nn.SiLU(),
+            nn.Linear(self.token_bottleneck, self.token_bottleneck),
+        )
+        active_condition_dim = len(state_feature_indices) + self.pose_dim
+        self.condition = nn.Sequential(
+            nn.Linear(active_condition_dim, self.state_bottleneck),
+            nn.SiLU(),
+            nn.Linear(
+                self.state_bottleneck,
+                2 * self.token_bottleneck + 1),
+        )
+        self.token_up = nn.Linear(
+            self.token_bottleneck, self.hidden_size, bias=False)
+        self.gate = nn.Parameter(torch.zeros(()))
+
+    def forward(
+            self, tokens: torch.Tensor, state: torch.Tensor,
+            spatial_mask: torch.Tensor, reference_tokens: torch.Tensor,
+            pose_features: torch.Tensor,
+            support_mask: torch.Tensor) -> torch.Tensor:
+        if tokens.ndim != 5 or tokens.shape[-1] != self.hidden_size:
+            raise ValueError(
+                "expected tokens [B,T,H,W,hidden_size], got "
+                f"{tuple(tokens.shape)}")
+        if reference_tokens.shape != tokens.shape:
+            raise ValueError(
+                "reference_tokens must match current tokens, got "
+                f"{tuple(reference_tokens.shape)} vs {tuple(tokens.shape)}")
+        if state.ndim == 2:
+            state = state[:, None]
+        if pose_features.ndim == 2:
+            pose_features = pose_features[:, None]
+        if spatial_mask.ndim == 3:
+            spatial_mask = spatial_mask[:, None]
+        if support_mask.ndim == 3:
+            support_mask = support_mask[:, None]
+        if state.shape != (*tokens.shape[:2], self.state_dim):
+            raise ValueError(
+                f"expected state [B,T,{self.state_dim}], got "
+                f"{tuple(state.shape)}")
+        if pose_features.shape != (*tokens.shape[:2], self.pose_dim):
+            raise ValueError(
+                f"expected pose [B,T,{self.pose_dim}], got "
+                f"{tuple(pose_features.shape)}")
+        if spatial_mask.shape != tokens.shape[:4]:
+            raise ValueError("spatial_mask must match token grid")
+        if support_mask.shape != tokens.shape[:4]:
+            raise ValueError("support_mask must match token grid")
+        tensors = (
+            tokens, reference_tokens, state, pose_features,
+            spatial_mask, support_mask)
+        if any(not torch.isfinite(value).all() for value in tensors):
+            raise ValueError("v7 Visual Coupler inputs must be finite")
+        if (torch.any(spatial_mask < 0) or torch.any(spatial_mask > 1)
+                or torch.any(support_mask < 0)
+                or torch.any(support_mask > 1)):
+            raise ValueError("v7 masks must be in [0,1]")
+        if torch.any(spatial_mask > support_mask + 1.0e-6):
+            raise ValueError("support_mask must contain spatial_mask")
+
+        scene = self.scene_down(self.scene_norm(tokens))
+        reference = self.reference_down(
+            self.reference_norm(reference_tokens))
+        batch, time, height, width, rank = scene.shape
+        scene_channels = scene.permute(0, 1, 4, 2, 3).reshape(
+            batch * time, rank, height, width)
+        visibility = (1.0 - spatial_mask).reshape(
+            batch * time, 1, height, width).to(
+                device=scene.device, dtype=scene.dtype)
+        radius = self.context_kernel_size // 2
+        numerator = F.avg_pool2d(
+            scene_channels * visibility,
+            kernel_size=self.context_kernel_size,
+            stride=1, padding=radius)
+        denominator = F.avg_pool2d(
+            visibility, kernel_size=self.context_kernel_size,
+            stride=1, padding=radius)
+        context_channels = numerator / denominator.clamp_min(1.0e-6)
+        context_channels = torch.where(
+            denominator > 0.0, context_channels,
+            torch.zeros_like(context_channels))
+        context_channels = context_channels + self.context_pointwise(
+            F.silu(self.context_depthwise(
+                context_channels - scene_channels)))
+        context = context_channels.reshape(
+            batch, time, rank, height, width).permute(0, 1, 3, 4, 2)
+
+        fused = self.fusion(torch.cat([scene, reference, context], dim=-1))
+        active_state = torch.index_select(
+            state, dim=-1, index=self._state_feature_index)
+        conditioning = self.condition(
+            torch.cat([active_state, pose_features], dim=-1))
+        scale, shift, coefficient = torch.split(
+            conditioning,
+            [self.token_bottleneck, self.token_bottleneck, 1],
+            dim=-1)
+        scale = torch.tanh(scale)[:, :, None, None]
+        shift = torch.tanh(shift)[:, :, None, None]
+        coefficient = torch.sigmoid(coefficient)[:, :, None, None]
+        conditioned = (
+            F.silu(fused * (1.0 + scale) + shift) - F.silu(fused))
+        residual = self.token_up(conditioned)
+        support = support_mask.to(
+            device=residual.device, dtype=residual.dtype)
+        return (
+            torch.tanh(self.gate) * coefficient
+            * support[..., None] * residual)
+
+
 def save_spatial_adapter_checkpoint(
     path: str | Path,
     adapter: GatedSpatialStateAdapter,
@@ -788,5 +961,62 @@ def load_rowwise_scene_completion_visual_coupler_checkpoint(
         if actual != value:
             raise ValueError(
                 f"row-wise Visual Coupler {key} mismatch: {actual} != {value}")
+    adapter.load_state_dict(payload["state_dict"], strict=True)
+    return payload
+
+
+def save_geometry_bounded_scene_conditioned_visual_coupler_checkpoint(
+        path: str | Path,
+        adapter: GeometryBoundedSceneConditionedVisualCoupler, *,
+        schema_version: int = BRIDGE_STATE_SCHEMA_VERSION,
+        extra: dict | None = None) -> None:
+    torch.save({
+        "format": (
+            "oasis_geometry_bounded_scene_conditioned_visual_coupler_v7"),
+        "schema_version": int(schema_version),
+        "state_dim": adapter.state_dim,
+        "hidden_size": adapter.hidden_size,
+        "state_bottleneck": adapter.state_bottleneck,
+        "token_bottleneck": adapter.token_bottleneck,
+        "pose_dim": adapter.pose_dim,
+        "state_feature_indices": adapter.state_feature_indices,
+        "context_kernel_size": adapter.context_kernel_size,
+        "state_dict": adapter.state_dict(),
+        "extra": dict(extra or {}),
+    }, path)
+
+
+def load_geometry_bounded_scene_conditioned_visual_coupler_checkpoint(
+        path: str | Path,
+        adapter: GeometryBoundedSceneConditionedVisualCoupler, *,
+        expected_schema_version: int = BRIDGE_STATE_SCHEMA_VERSION) -> dict:
+    payload = torch.load(path, map_location="cpu", weights_only=True)
+    required = {
+        "format", "schema_version", "state_dim", "hidden_size",
+        "state_bottleneck", "token_bottleneck", "pose_dim",
+        "state_feature_indices", "context_kernel_size", "state_dict", "extra",
+    }
+    if not isinstance(payload, dict) or set(payload) != required:
+        raise ValueError("invalid v7 Visual Coupler checkpoint structure")
+    expected = {
+        "format": (
+            "oasis_geometry_bounded_scene_conditioned_visual_coupler_v7"),
+        "schema_version": int(expected_schema_version),
+        "state_dim": adapter.state_dim,
+        "hidden_size": adapter.hidden_size,
+        "state_bottleneck": adapter.state_bottleneck,
+        "token_bottleneck": adapter.token_bottleneck,
+        "pose_dim": adapter.pose_dim,
+        "state_feature_indices": adapter.state_feature_indices,
+        "context_kernel_size": adapter.context_kernel_size,
+    }
+    for key, expected_value in expected.items():
+        actual = (
+            tuple(payload[key])
+            if key == "state_feature_indices" else payload[key])
+        if actual != expected_value:
+            raise ValueError(
+                f"v7 Visual Coupler {key} mismatch: "
+                f"{actual} != {expected_value}")
     adapter.load_state_dict(payload["state_dict"], strict=True)
     return payload

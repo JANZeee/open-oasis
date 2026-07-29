@@ -1,12 +1,13 @@
-"""Fixed-f02 large-angle State Spine–Visual Coupler closed-loop pilot.
+"""Fixed-scene large-angle State Spine–Visual Coupler closed-loop pilot.
 
 This is deliberately one scene, one target, one tool and one inventory slot.
 The target must leave the generated OASIS frame on both yaw arcs.  In the
 object-transport condition, State Spine projects version-matched intact or
 destroyed local latent memory throughout the visible path.  The component
 ablation modes can independently disable the Coupler, reference transport,
-corrector or adaptive scope.  All references act inside DDIM sampling, never
-as RGB overlays.  OASIS, VAE and all learned modules are frozen at evaluation.
+corrector, adaptive scope, or version guard.  All references act inside DDIM
+sampling, never as RGB overlays.  OASIS, VAE and all learned modules are frozen
+at evaluation.
 """
 from __future__ import annotations
 
@@ -34,7 +35,6 @@ from eval_state_spine_visual_coupler_closed_loop import (
 )
 from eval_visual_coupler_latent_reference_projection import (
     REFERENCE_STRENGTH,
-    destroyed_prompt_path,
     latent_mask_from_patch,
 )
 from hybrid_renderer import HybridRenderer
@@ -46,48 +46,119 @@ from voxel_schema import KEY_IDX
 
 DESTROYED_KEYFRAME_RECALL = os.environ.get(
     "DESTROYED_KEYFRAME_RECALL", "0") == "1"
+SCENE_GROUP = os.environ.get("LARGE_ANGLE_SCENE_GROUP", "f02")
+if not SCENE_GROUP or not all(
+        character.isalnum() or character in "_-"
+        for character in SCENE_GROUP):
+    raise ValueError("LARGE_ANGLE_SCENE_GROUP contains unsafe characters")
 OBJECT_MEMORY_TRANSPORT = os.environ.get(
     "OBJECT_MEMORY_TRANSPORT", "0") == "1"
+REFERENCE_MEMORY_MODE = os.environ.get(
+    "REFERENCE_MEMORY_MODE", "legacy_time_aligned")
+VALID_REFERENCE_MEMORY_MODES = {
+    "legacy_time_aligned", "online_identity", "sparse_calibration"}
+if REFERENCE_MEMORY_MODE not in VALID_REFERENCE_MEMORY_MODES:
+    raise ValueError(
+        f"unknown REFERENCE_MEMORY_MODE={REFERENCE_MEMORY_MODE!r}; expected "
+        f"one of {sorted(VALID_REFERENCE_MEMORY_MODES)}")
 VIEWPORT_COVERAGE_GATE = os.environ.get(
     "VIEWPORT_COVERAGE_GATE", "0") == "1"
 ABLATION_VARIANT = os.environ.get("LARGE_ANGLE_ABLATION", "full")
 VALID_ABLATIONS = {
     "full", "coupler_only", "transport_only", "no_corrector", "no_scope",
+    "no_lifecycle_invalidation", "state_only", "sparse_memory_only",
 }
 if ABLATION_VARIANT not in VALID_ABLATIONS:
     raise ValueError(
         f"unknown LARGE_ANGLE_ABLATION={ABLATION_VARIANT!r}; "
         f"expected one of {sorted(VALID_ABLATIONS)}")
-COUPLER_ENABLED = ABLATION_VARIANT != "transport_only"
-REFERENCE_PATH_ENABLED = ABLATION_VARIANT != "coupler_only"
+COUPLER_ENABLED = ABLATION_VARIANT not in {
+    "transport_only", "state_only", "sparse_memory_only"}
+REFERENCE_PATH_ENABLED = ABLATION_VARIANT not in {
+    "coupler_only", "state_only"}
 CORRECTOR_ENABLED = (
-    REFERENCE_PATH_ENABLED and ABLATION_VARIANT != "no_corrector")
-SCOPE_ENABLED = REFERENCE_PATH_ENABLED and ABLATION_VARIANT != "no_scope"
+    REFERENCE_PATH_ENABLED
+    and ABLATION_VARIANT not in {"no_corrector", "sparse_memory_only"})
+SCOPE_ENABLED = (
+    REFERENCE_PATH_ENABLED
+    and ABLATION_VARIANT not in {"no_scope", "sparse_memory_only"})
+LIFECYCLE_INVALIDATION_ENABLED = (
+    ABLATION_VARIANT != "no_lifecycle_invalidation")
 TRANSPORT_ENABLED = OBJECT_MEMORY_TRANSPORT and REFERENCE_PATH_ENABLED
+if (REFERENCE_MEMORY_MODE != "legacy_time_aligned"
+        and not OBJECT_MEMORY_TRANSPORT):
+    raise ValueError(
+        "non-legacy reference memory modes require OBJECT_MEMORY_TRANSPORT=1")
 SEED = int(os.environ.get("LARGE_ANGLE_SEED", "2026071502"))
 TURN_FRAMES = int(os.environ.get("LARGE_ANGLE_TURN_FRAMES", "19"))
 BASE_CAMERA_ACTION = 0.30
 CAMERA_ACTION = float(os.environ.get(
     "LARGE_ANGLE_CAMERA_ACTION", str(BASE_CAMERA_ACTION)))
 CAMERA_DEGREES_PER_UNIT = 4.4 / BASE_CAMERA_ACTION
-CAMERA_DEGREES_PER_FRAME = CAMERA_DEGREES_PER_UNIT * CAMERA_ACTION
+TURN_YAW_TOTAL_DEG = float(os.environ.get(
+    "LARGE_ANGLE_TURN_YAW_TOTAL_DEG",
+    str(TURN_FRAMES * CAMERA_DEGREES_PER_UNIT * CAMERA_ACTION)))
+LEGACY_REVISIT_YAW_DEG = float(os.environ.get(
+    "LARGE_ANGLE_REVISIT_YAW_DEG", "0.0"))
+INTACT_REVISIT_YAW_DEG = float(os.environ.get(
+    "LARGE_ANGLE_INTACT_REVISIT_YAW_DEG",
+    str(LEGACY_REVISIT_YAW_DEG)))
+DESTROYED_REVISIT_YAW_DEG = float(os.environ.get(
+    "LARGE_ANGLE_DESTROYED_REVISIT_YAW_DEG",
+    str(LEGACY_REVISIT_YAW_DEG)))
+TURN_PITCH_TOTAL_DEG = float(os.environ.get(
+    "LARGE_ANGLE_TURN_PITCH_TOTAL_DEG", "0.0"))
+LEGACY_REVISIT_PITCH_DEG = float(os.environ.get(
+    "LARGE_ANGLE_REVISIT_PITCH_DEG", "0.0"))
+INTACT_REVISIT_PITCH_DEG = float(os.environ.get(
+    "LARGE_ANGLE_INTACT_REVISIT_PITCH_DEG",
+    str(LEGACY_REVISIT_PITCH_DEG)))
+DESTROYED_REVISIT_PITCH_DEG = float(os.environ.get(
+    "LARGE_ANGLE_DESTROYED_REVISIT_PITCH_DEG",
+    str(LEGACY_REVISIT_PITCH_DEG)))
+TURN_CAMERA_ACTION = (
+    TURN_YAW_TOTAL_DEG / (TURN_FRAMES * CAMERA_DEGREES_PER_UNIT))
+INTACT_RETURN_CAMERA_ACTION = (
+    (INTACT_REVISIT_YAW_DEG - TURN_YAW_TOTAL_DEG)
+    / (TURN_FRAMES * CAMERA_DEGREES_PER_UNIT))
+DESTROYED_RETURN_CAMERA_ACTION = (
+    (DESTROYED_REVISIT_YAW_DEG - TURN_YAW_TOTAL_DEG)
+    / (TURN_FRAMES * CAMERA_DEGREES_PER_UNIT))
+TURN_PITCH_ACTION = (
+    TURN_PITCH_TOTAL_DEG / (TURN_FRAMES * CAMERA_DEGREES_PER_UNIT))
+INTACT_RETURN_PITCH_ACTION = (
+    (INTACT_REVISIT_PITCH_DEG - TURN_PITCH_TOTAL_DEG)
+    / (TURN_FRAMES * CAMERA_DEGREES_PER_UNIT))
+DESTROYED_RETURN_PITCH_ACTION = (
+    (DESTROYED_REVISIT_PITCH_DEG - TURN_PITCH_TOTAL_DEG)
+    / (TURN_FRAMES * CAMERA_DEGREES_PER_UNIT))
+CAMERA_DEGREES_PER_FRAME = CAMERA_DEGREES_PER_UNIT * TURN_CAMERA_ACTION
 SEED_SUFFIX = "" if SEED == 2026071502 else f"_seed_{SEED}"
 TRAJECTORY_SUFFIX = (
     "" if TURN_FRAMES == 19 and CAMERA_ACTION == BASE_CAMERA_ACTION
     else f"_turn{TURN_FRAMES}_cam{CAMERA_ACTION:.2f}".replace(".", "p"))
-RUN_SUFFIX = SEED_SUFFIX + TRAJECTORY_SUFFIX
+RUN_TAG = os.environ.get("LARGE_ANGLE_RUN_TAG", "").strip()
+if RUN_TAG and not all(character.isalnum() or character in "_-"
+                       for character in RUN_TAG):
+    raise ValueError("LARGE_ANGLE_RUN_TAG contains unsafe characters")
+REFERENCE_MODE_SUFFIX = (
+    "" if REFERENCE_MEMORY_MODE == "legacy_time_aligned"
+    else f"_{REFERENCE_MEMORY_MODE}")
+BASE_RUN_SUFFIX = SEED_SUFFIX + TRAJECTORY_SUFFIX + (
+    f"_{RUN_TAG}" if RUN_TAG else "")
+RUN_SUFFIX = BASE_RUN_SUFFIX + REFERENCE_MODE_SUFFIX
 OUTPUT_SUFFIX = RUN_SUFFIX + (
     "_coverage_gate" if VIEWPORT_COVERAGE_GATE else "") + (
     "" if ABLATION_VARIANT == "full"
     else f"_ablation_{ABLATION_VARIANT}")
 OUTPUT = ROOT / (
-    "outputs/visual_coupler_f02_large_angle_object_transport_pilot"
+    f"outputs/visual_coupler_{SCENE_GROUP}_large_angle_object_transport_pilot"
     + OUTPUT_SUFFIX
     if OBJECT_MEMORY_TRANSPORT else
-    ("outputs/visual_coupler_f02_large_angle_tombstone_recall_pilot"
+    (f"outputs/visual_coupler_{SCENE_GROUP}_large_angle_tombstone_recall_pilot"
      + OUTPUT_SUFFIX
      if DESTROYED_KEYFRAME_RECALL else
-     "outputs/visual_coupler_f02_large_angle_closed_loop_pilot"
+     f"outputs/visual_coupler_{SCENE_GROUP}_large_angle_closed_loop_pilot"
      + OUTPUT_SUFFIX))
 CORRECTOR_CHECKPOINT = (
     ROOT / "outputs/visual_coupler_f02_reference_corrector_pilot/"
@@ -102,33 +173,43 @@ MINIMUM_INTACT_PATH_REDUCTION = 0.10
 MINIMUM_DESTROYED_PATH_REDUCTION = 0.10
 MAXIMUM_OUTSIDE_PATH_EFFECT = 5.0
 KEYFRAME_BASELINE = (
-    ROOT / ("outputs/visual_coupler_f02_large_angle_tombstone_recall_pilot"
-            + RUN_SUFFIX) /
+    ROOT / (
+        f"outputs/visual_coupler_{SCENE_GROUP}_large_angle_object_transport_pilot"
+        + BASE_RUN_SUFFIX + "_online_identity"
+        if REFERENCE_MEMORY_MODE == "sparse_calibration" else
+        f"outputs/visual_coupler_{SCENE_GROUP}_large_angle_tombstone_recall_pilot"
+        + RUN_SUFFIX) /
     "large_angle_closed_loop_world.mp4")
 
 
 def large_angle_trajectory() -> list[tuple[str, np.ndarray]]:
     steps = [("initial", action())]
-    steps += [(f"turn_intact_{i + 1}", action(cameraY=CAMERA_ACTION))
+    steps += [(f"turn_intact_{i + 1}", action(
+        cameraY=TURN_CAMERA_ACTION, cameraX=TURN_PITCH_ACTION))
               for i in range(TURN_FRAMES)]
-    steps += [(f"return_intact_{i + 1}", action(cameraY=-CAMERA_ACTION))
+    steps += [(f"return_intact_{i + 1}", action(
+        cameraY=INTACT_RETURN_CAMERA_ACTION,
+        cameraX=INTACT_RETURN_PITCH_ACTION))
               for i in range(TURN_FRAMES)]
     steps += [("intact_revisit", action())]
     steps += [(f"attack_{i + 1}", action(attack=1.0)) for i in range(3)]
     steps += [("destroyed_now", action())]
-    steps += [(f"turn_destroyed_{i + 1}", action(cameraY=CAMERA_ACTION))
+    steps += [(f"turn_destroyed_{i + 1}", action(
+        cameraY=TURN_CAMERA_ACTION, cameraX=TURN_PITCH_ACTION))
               for i in range(TURN_FRAMES)]
-    steps += [(f"return_destroyed_{i + 1}", action(cameraY=-CAMERA_ACTION))
+    steps += [(f"return_destroyed_{i + 1}", action(
+        cameraY=DESTROYED_RETURN_CAMERA_ACTION,
+        cameraX=DESTROYED_RETURN_PITCH_ACTION))
               for i in range(TURN_FRAMES)]
     steps += [("destroyed_revisit", action())]
     return steps
 
 
 @torch.no_grad()
-def build_large_reference_bank(steps):
+def build_large_reference_bank(steps, destroyed_path: Path):
     engine, _, _ = create_engine("original_oasis")
     engine.base_seed = SEED
-    engine.reset(str(destroyed_prompt_path()))
+    engine.reset(str(destroyed_path))
     latents, frames = [], []
     for _, act in steps:
         result = engine.step(torch.from_numpy(act))
@@ -139,6 +220,25 @@ def build_large_reference_bank(steps):
     if torch.backends.mps.is_available():
         torch.mps.empty_cache()
     return latents, frames
+
+
+@torch.no_grad()
+def build_sparse_destroyed_calibration_anchor(destroyed_path: Path):
+    """Encode one frontal destroyed-state calibration anchor.
+
+    No test action or test-trajectory frame is generated here.  The returned
+    latent is indexed as the fixed target object's destroyed lifecycle state
+    at the calibration camera pose; State Spine supplies runtime projection.
+    """
+    engine, _, _ = create_engine("original_oasis")
+    engine.base_seed = SEED
+    frame = engine.reset(str(destroyed_path))
+    latent = engine.latents[:, -1:].detach().cpu().clone()
+    del engine
+    gc.collect()
+    if torch.backends.mps.is_available():
+        torch.mps.empty_cache()
+    return latent, frame.copy()
 
 
 def dirt_component(frame: np.ndarray):
@@ -302,7 +402,8 @@ def read_video_rgb(path: Path) -> list[np.ndarray]:
 
 def path_metrics(frames, steps, scene):
     spine = ProxyBridgeRuntime(
-        target_block=2, selected_hotbar_slot=4,
+        target_block=scene.target_block_id,
+        selected_hotbar_slot=scene.selected_hotbar_slot,
         camera_degrees_per_unit=CAMERA_DEGREES_PER_UNIT)
     rows = {"intact": [], "destroyed": []}
     masks = []
@@ -349,8 +450,17 @@ def write_contact_sheet(path: Path, frames, steps):
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
     steps = large_angle_trajectory()
+    turn_intact_key = f"turn_intact_{TURN_FRAMES}"
+    turn_destroyed_key = f"turn_destroyed_{TURN_FRAMES}"
+    scene = load_fixed_scene(SCENE_GROUP)
+    formal_holdout_accessed = scene.split == "formal_holdout"
     preregistration = {
-        "scope": "fixed f02, one target/tool/slot, one seed pilot",
+        "scope": (
+            f"fixed {SCENE_GROUP}, one target/tool/slot, one seed pilot"),
+        "scene_group": SCENE_GROUP,
+        "scene_split": scene.split,
+        "target_block_id": scene.target_block_id,
+        "selected_hotbar_slot": scene.selected_hotbar_slot,
         "seed": SEED,
         "frames": len(steps),
         "video_fps": VIDEO_FPS,
@@ -358,17 +468,42 @@ def main() -> None:
         "turn_frames_each_arc": TURN_FRAMES,
         "camera_action": CAMERA_ACTION,
         "state_spine_degrees_per_frame": CAMERA_DEGREES_PER_FRAME,
+        "turn_yaw_total_deg": TURN_YAW_TOTAL_DEG,
+        "intact_revisit_yaw_deg": INTACT_REVISIT_YAW_DEG,
+        "destroyed_revisit_yaw_deg": DESTROYED_REVISIT_YAW_DEG,
+        "turn_pitch_total_deg": TURN_PITCH_TOTAL_DEG,
+        "intact_revisit_pitch_deg": INTACT_REVISIT_PITCH_DEG,
+        "destroyed_revisit_pitch_deg": DESTROYED_REVISIT_PITCH_DEG,
+        "turn_camera_action": TURN_CAMERA_ACTION,
+        "intact_return_camera_action": INTACT_RETURN_CAMERA_ACTION,
+        "destroyed_return_camera_action": DESTROYED_RETURN_CAMERA_ACTION,
+        "turn_pitch_action": TURN_PITCH_ACTION,
+        "intact_return_pitch_action": INTACT_RETURN_PITCH_ACTION,
+        "destroyed_return_pitch_action": DESTROYED_RETURN_PITCH_ACTION,
+        "reference_memory_mode": REFERENCE_MEMORY_MODE,
+        "time_aligned_test_trajectory_reference": (
+            REFERENCE_MEMORY_MODE == "legacy_time_aligned"),
         "worldmem_max_gain": 1.0,
         "ablation_variant": ABLATION_VARIANT,
         "coupler_enabled": COUPLER_ENABLED,
         "reference_path_enabled": REFERENCE_PATH_ENABLED,
         "reference_corrector_enabled": CORRECTOR_ENABLED,
         "adaptive_scope_enabled": SCOPE_ENABLED,
+        "lifecycle_invalidation_enabled": LIFECYCLE_INVALIDATION_ENABLED,
         "intact_identity_reference": "initial OASIS latent at aligned revisit only",
         "destroyed_reference": (
             "time-aligned frozen-OASIS background + frozen corrector + "
-            "frozen bounded adaptive scope"),
+            "frozen bounded adaptive scope"
+            if REFERENCE_MEMORY_MODE == "legacy_time_aligned" else
+            "model-generated destroyed_now latent only; no calibration or "
+            "test-trajectory reference"
+            if REFERENCE_MEMORY_MODE == "online_identity" else
+            "one frontal destroyed-state calibration latent indexed by fixed "
+            "object identity/lifecycle state and projected by State Spine"),
         "single_algorithm_variable": (
+            "disable object-version invalidation and deliberately keep "
+            "transporting stale intact memory after authoritative destruction"
+            if not LIFECYCLE_INVALIDATION_ENABLED else
             "multiply object-transport strength by the full projected "
             "viewport coverage and use the clipped overlap mask"
             if VIEWPORT_COVERAGE_GATE else
@@ -382,6 +517,10 @@ def main() -> None:
         "object_memory_transport": TRANSPORT_ENABLED,
         "viewport_coverage_gate": VIEWPORT_COVERAGE_GATE,
         "object_memory_transport_definition": (
+            "State Spine centroid/scale warp of stale intact local latent "
+            "memory after destruction; this deliberately removes object-version "
+            "invalidation while leaving all other modules unchanged"
+            if not LIFECYCLE_INVALIDATION_ENABLED else
             "State Spine centroid/scale warp of the version-matched local "
             "latent memory; projection remains limited by the current mask; "
             "optional strength taper uses projected viewport coverage"),
@@ -392,7 +531,7 @@ def main() -> None:
         "latent_reference_strength": REFERENCE_STRENGTH,
         "maximum_intact_revisit_mae": MAXIMUM_INTACT_REVISIT_MAE,
         "maximum_destroyed_revisit_mae": MAXIMUM_DESTROYED_REVISIT_MAE,
-        "formal_holdout_accessed": False,
+        "formal_holdout_accessed": formal_holdout_accessed,
     }
     (OUTPUT / "preregistration.json").write_text(
         json.dumps(preregistration, indent=2) + "\n", encoding="utf-8")
@@ -412,12 +551,20 @@ def main() -> None:
         scope = BoundedAdaptiveReferenceScope().to(device).eval()
         scope.load_state_dict(scope_payload["state_dict"], strict=True)
         scope.requires_grad_(False)
-    if REFERENCE_PATH_ENABLED:
-        reference_bank, reference_frames = build_large_reference_bank(steps)
+    sparse_destroyed_anchor = None
+    if (REFERENCE_PATH_ENABLED
+            and REFERENCE_MEMORY_MODE == "legacy_time_aligned"):
+        reference_bank, reference_frames = build_large_reference_bank(
+            steps, scene.destroyed_prompt_path)
+    elif (REFERENCE_PATH_ENABLED
+          and REFERENCE_MEMORY_MODE == "sparse_calibration"):
+        sparse_destroyed_anchor, calibration_frame = (
+            build_sparse_destroyed_calibration_anchor(
+                scene.destroyed_prompt_path))
+        reference_bank, reference_frames = [], [calibration_frame]
     else:
         reference_bank, reference_frames = [], []
 
-    scene = load_fixed_scene()
     engine_mode = "active" if COUPLER_ENABLED else "coupler_off"
     engine, trained_gate, v5_parameters = create_engine(engine_mode)
     applied_coupler_gate = trained_gate if COUPLER_ENABLED else 0.0
@@ -430,7 +577,8 @@ def main() -> None:
     engine.reset(str(scene.prompt_path))
     initial_identity_latent = engine.latents[:, -1:].detach().clone()
     spine = ProxyBridgeRuntime(
-        target_block=2, selected_hotbar_slot=4,
+        target_block=scene.target_block_id,
+        selected_hotbar_slot=scene.selected_hotbar_slot,
         camera_degrees_per_unit=CAMERA_DEGREES_PER_UNIT)
     renderer = HybridRenderer()
     world_frames, presentation_frames = [], []
@@ -448,6 +596,7 @@ def main() -> None:
     destroyed_identity_mask = None
     transported_intact_frames = 0
     transported_destroyed_frames = 0
+    stale_intact_reference_frames = 0
 
     for frame_index, (stage, act) in enumerate(steps):
         pre_hit = spine.last_transition.snapshot["center_hit"]
@@ -478,6 +627,7 @@ def main() -> None:
             stage.startswith("turn_destroyed_")
             or stage.startswith("return_destroyed_")
             or stage == "destroyed_revisit")
+        visual_memory_version = "none"
         if (TRANSPORT_ENABLED and intact_motion
                 and transition.snapshot["target_present"]
                 and bool(torch.count_nonzero(patch).item())):
@@ -488,21 +638,60 @@ def main() -> None:
                 transported, latent_mask, strength=transport_strength)
             transported_intact_frames += 1
             identity_reference_frames += int(stage == "intact_revisit")
-        elif (TRANSPORT_ENABLED and destroyed_motion
-              and destroyed_identity_latent is not None
+            visual_memory_version = "intact"
+        elif (TRANSPORT_ENABLED
+              and REFERENCE_MEMORY_MODE == "sparse_calibration"
+              and not transition.snapshot["target_present"]
+              and sparse_destroyed_anchor is not None
               and bool(torch.count_nonzero(patch).item())):
+            memory_latent = sparse_destroyed_anchor.to(device)
+            memory_mask = latent_mask_from_patch(scene.patch_mask)
+            if CORRECTOR_ENABLED:
+                memory_latent = corrector(
+                    memory_latent, memory_mask.to(device)).detach()
             transported = warp_latent_reference(
-                destroyed_identity_latent, destroyed_identity_mask, latent_mask)
+                memory_latent, memory_mask, latent_mask)
             engine.set_next_latent_reference(
                 transported, latent_mask, strength=transport_strength,
                 adaptive_scope=scope if SCOPE_ENABLED else None)
             transported_destroyed_frames += 1
             tombstone_reference_frames += int(stage == "destroyed_revisit")
+            visual_memory_version = "destroyed_calibration_anchor"
+        elif (TRANSPORT_ENABLED and destroyed_motion
+              and REFERENCE_MEMORY_MODE in {
+                  "legacy_time_aligned", "online_identity"}
+              and (destroyed_identity_latent is not None
+                   or not LIFECYCLE_INVALIDATION_ENABLED)
+              and bool(torch.count_nonzero(patch).item())):
+            memory_latent = (
+                destroyed_identity_latent if LIFECYCLE_INVALIDATION_ENABLED
+                else initial_identity_latent)
+            memory_mask = (
+                destroyed_identity_mask if LIFECYCLE_INVALIDATION_ENABLED
+                else latent_mask_from_patch(scene.patch_mask))
+            if (REFERENCE_MEMORY_MODE == "online_identity"
+                    and CORRECTOR_ENABLED):
+                memory_latent = corrector(
+                    memory_latent, memory_mask.to(device)).detach()
+            transported = warp_latent_reference(
+                memory_latent, memory_mask, latent_mask)
+            engine.set_next_latent_reference(
+                transported, latent_mask, strength=transport_strength,
+                adaptive_scope=scope if SCOPE_ENABLED else None)
+            transported_destroyed_frames += 1
+            if LIFECYCLE_INVALIDATION_ENABLED:
+                tombstone_reference_frames += int(
+                    stage == "destroyed_revisit")
+                visual_memory_version = "destroyed"
+            else:
+                visual_memory_version = "stale_intact"
+                stale_intact_reference_frames += 1
         elif REFERENCE_PATH_ENABLED and stage == "intact_revisit":
             engine.set_next_latent_reference(
                 initial_identity_latent, latent_mask,
                 strength=REFERENCE_STRENGTH)
             identity_reference_frames += 1
+            visual_memory_version = "intact"
         elif (REFERENCE_PATH_ENABLED and stage == "destroyed_revisit"
               and DESTROYED_KEYFRAME_RECALL
               and destroyed_identity_latent is not None):
@@ -510,7 +699,9 @@ def main() -> None:
                 destroyed_identity_latent, latent_mask,
                 strength=REFERENCE_STRENGTH)
             tombstone_reference_frames += 1
+            visual_memory_version = "destroyed"
         elif (REFERENCE_PATH_ENABLED
+              and REFERENCE_MEMORY_MODE == "legacy_time_aligned"
               and not transition.snapshot["target_present"]
               and bool(torch.count_nonzero(patch).item())):
             reference = reference_bank[frame_index].to(device)
@@ -521,6 +712,7 @@ def main() -> None:
                 reference, latent_mask, strength=REFERENCE_STRENGTH,
                 adaptive_scope=scope if SCOPE_ENABLED else None)
             background_reference_frames += 1
+            visual_memory_version = "destroyed_background"
 
         result = engine.step(torch.from_numpy(act))
         oasis_seconds.append(float(result["seconds_raw"]))
@@ -539,8 +731,8 @@ def main() -> None:
             engine.latents[:, -1:].detach().cpu(), latent_before))
         world_frames.append(world)
         presentation_frames.append(presented)
-        if stage in {"initial", "turn_intact_19", "intact_revisit",
-                     "attack_3", "destroyed_now", "turn_destroyed_19",
+        if stage in {"initial", turn_intact_key, "intact_revisit",
+                     "attack_3", "destroyed_now", turn_destroyed_key,
                      "destroyed_revisit"}:
             keyframes[stage] = world.copy()
         trace.append({
@@ -564,12 +756,15 @@ def main() -> None:
                 and transition.snapshot["target_present"]
                 and torch.count_nonzero(patch).item()),
             "transported_destroyed_reference": bool(
+                visual_memory_version in {
+                    "destroyed", "destroyed_calibration_anchor"}),
+            "transported_stale_intact_reference": bool(
                 TRANSPORT_ENABLED and destroyed_motion
-                and destroyed_identity_latent is not None
+                and not LIFECYCLE_INVALIDATION_ENABLED
                 and torch.count_nonzero(patch).item()),
-            "background_reference": bool(
-                not transition.snapshot["target_present"]
-                and torch.count_nonzero(patch).item()),
+            "visual_memory_version_applied": visual_memory_version,
+            "background_reference": (
+                visual_memory_version == "destroyed_background"),
             "memory_events_cumulative": int(engine.mem_events),
         })
 
@@ -579,17 +774,20 @@ def main() -> None:
                       "destroyed_revisit")
     }
     final = spine.last_transition.snapshot
+    component_stages = (
+        "initial", turn_intact_key, "intact_revisit",
+        "destroyed_now", turn_destroyed_key, "destroyed_revisit")
     components = {
-        stage: dirt_component(keyframes[stage])
-        for stage in ("initial", "turn_intact_19", "intact_revisit",
-                      "destroyed_now", "turn_destroyed_19",
-                      "destroyed_revisit")
+        stage: (dirt_component(keyframes[stage])
+                if SCENE_GROUP == "f02" else None)
+        for stage in component_stages
     }
     target_like_components = {
         stage: target_like_component(component)
         for stage, component in components.items()
     }
-    if OBJECT_MEMORY_TRANSPORT:
+    if (OBJECT_MEMORY_TRANSPORT
+            and REFERENCE_MEMORY_MODE != "online_identity"):
         if not KEYFRAME_BASELINE.exists():
             raise FileNotFoundError(
                 f"paired keyframe-only baseline missing: {KEYFRAME_BASELINE}")
@@ -667,7 +865,7 @@ def main() -> None:
         "intact_away_state_spine_out_of_frustum": (
             not trace[TURN_FRAMES]["target_in_frustum"]),
         "intact_away_generated_target_absent": (
-            target_like_components["turn_intact_19"] is None),
+            target_like_components[turn_intact_key] is None),
         "intact_revisit_center_hit": (
             trace[2 * TURN_FRAMES + 1]["center_hit_instance"] == 100),
         "intact_revisit_classified_intact": (
@@ -676,13 +874,15 @@ def main() -> None:
             metrics["intact_revisit"]["intact_roi_mae"]
             <= MAXIMUM_INTACT_REVISIT_MAE),
         "destruction_event_exactly_once": destruction_events == 1,
-        "inventory_exactly_plus_one": final["inventory"].get(2, 0) == 1,
+        "inventory_exactly_plus_one": (
+            final["inventory"].get(scene.target_block_id, 0) == 1),
         "state_version_correct": bool(version_ok),
         "destroyed_away_state_spine_out_of_frustum": (
             not next(row for row in trace
-                     if row["stage"] == "turn_destroyed_19")["target_in_frustum"]),
+                     if row["stage"] == turn_destroyed_key)[
+                         "target_in_frustum"]),
         "destroyed_away_generated_target_absent": (
-            target_like_components["turn_destroyed_19"] is None),
+            target_like_components[turn_destroyed_key] is None),
         "destroyed_revisit_classified_destroyed": (
             metrics["destroyed_revisit"]["classified_state"] == "destroyed"),
         "destroyed_revisit_mae_at_most_preregistered": (
@@ -692,15 +892,28 @@ def main() -> None:
             target_like_components["destroyed_revisit"] is None),
         "presentation_isolation": bool(isolation_ok),
     }
-    if OBJECT_MEMORY_TRANSPORT:
-        checks.update({
-            "intact_path_mae_reduction_at_least_preregistered": (
-                path_reduction["intact"] >= MINIMUM_INTACT_PATH_REDUCTION),
-            "destroyed_path_mae_reduction_at_least_preregistered": (
-                path_reduction["destroyed"] >= MINIMUM_DESTROYED_PATH_REDUCTION),
-            "outside_path_effect_at_most_preregistered": (
-                mean(outside_path_effect) <= MAXIMUM_OUTSIDE_PATH_EFFECT),
-        })
+    if (OBJECT_MEMORY_TRANSPORT
+            and REFERENCE_MEMORY_MODE != "online_identity"):
+        if REFERENCE_MEMORY_MODE == "sparse_calibration":
+            checks.update({
+                "intact_path_relative_change_at_most_0p02": (
+                    abs(path_reduction["intact"]) <= 0.02),
+                "destroyed_path_mae_reduction_at_least_preregistered": (
+                    path_reduction["destroyed"]
+                    >= MINIMUM_DESTROYED_PATH_REDUCTION),
+                "outside_path_effect_at_most_preregistered": (
+                    mean(outside_path_effect) <= MAXIMUM_OUTSIDE_PATH_EFFECT),
+            })
+        else:
+            checks.update({
+                "intact_path_mae_reduction_at_least_preregistered": (
+                    path_reduction["intact"] >= MINIMUM_INTACT_PATH_REDUCTION),
+                "destroyed_path_mae_reduction_at_least_preregistered": (
+                    path_reduction["destroyed"]
+                    >= MINIMUM_DESTROYED_PATH_REDUCTION),
+                "outside_path_effect_at_most_preregistered": (
+                    mean(outside_path_effect) <= MAXIMUM_OUTSIDE_PATH_EFFECT),
+            })
     installed_parameters = (
         v5_parameters + int(corrector_payload["parameters"])
         + int(scope_payload["parameters"]))
@@ -713,14 +926,21 @@ def main() -> None:
             "PASS_LARGE_ANGLE_PILOT" if all(checks.values())
             else "NO_GO_LARGE_ANGLE_PILOT"),
         "scope": preregistration["scope"],
-        "formal_holdout_accessed": False,
+        "scene_group": SCENE_GROUP,
+        "scene_split": scene.split,
+        "formal_holdout_accessed": formal_holdout_accessed,
         "ablation": {
             "variant": ABLATION_VARIANT,
             "coupler_enabled": COUPLER_ENABLED,
             "reference_path_enabled": REFERENCE_PATH_ENABLED,
             "reference_corrector_enabled": CORRECTOR_ENABLED,
             "adaptive_scope_enabled": SCOPE_ENABLED,
+            "lifecycle_invalidation_enabled": (
+                LIFECYCLE_INVALIDATION_ENABLED),
             "worldmem_enabled": bool(engine.memory),
+            "reference_memory_mode": REFERENCE_MEMORY_MODE,
+            "time_aligned_test_trajectory_reference": (
+                REFERENCE_MEMORY_MODE == "legacy_time_aligned"),
         },
         "metric_independence": {
             "classification": "reference-conditioned diagnostic",
@@ -728,7 +948,7 @@ def main() -> None:
             "reason": (
                 "the injected latent references and the RGB scoring targets "
                 "are different tensors but originate from the same paired "
-                "f02 intact/destroyed Minecraft images"),
+                f"{SCENE_GROUP} intact/destroyed Minecraft images"),
         },
         "frozen_boundary": {
             "oasis_frozen": True,
@@ -761,6 +981,7 @@ def main() -> None:
             "background_reference_frames": background_reference_frames,
             "transported_intact_frames": transported_intact_frames,
             "transported_destroyed_frames": transported_destroyed_frames,
+            "stale_intact_reference_frames": stale_intact_reference_frames,
         },
         "checks": checks,
         "visual_review_required": True,

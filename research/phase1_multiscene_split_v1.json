@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "status": "LOCKED_BEFORE_COLLECTION",
+  "protocol_id": "state_spine_visual_coupler_multiscene_v7_20260725",
+  "lock_date": "2026-07-25",
+  "experimental_unit": "complete micro-scene, never an individual frame",
+  "assignment": {
+    "policy": "stratified assignment fixed before collection",
+    "train_scenes": 6,
+    "dev_scenes": 3,
+    "test_scenes": 3,
+    "materials": [
+      "minecraft:dirt",
+      "minecraft:stone",
+      "minecraft:oak_log"
+    ],
+    "rule": "Train has two scenes per material; Dev and Test each have one scene per material. Layout classes are represented in Train, while material-layout-distance combinations are new in Dev/Test."
+  },
+  "global_capture_contract": {
+    "minecraft_version": "26.2",
+    "resolution": [
+      640,
+      360
+    ],
+    "vertical_fov_deg": 70.0,
+    "weather": "clear",
+    "time": "noon_locked",
+    "mob_spawning": false,
+    "world_mode": "creative_flat_isolated_recorder_save",
+    "oasis_and_vae_frozen": true,
+    "scenarios_per_trajectory": [
+      "correct_tool_attack",
+      "wrong_tool_attack",
+      "no_attack"
+    ],
+    "trajectory_variants": {
+      "right": {
+        "maximum_yaw_offset_deg": 105.0,
+        "maximum_pitch_offset_deg": 4.0,
+        "intact_revisit_offset_deg": [
+          0.0,
+          0.0
+        ],
+        "destroyed_revisit_offset_deg": [
+          12.0,
+          4.0
+        ]
+      },
+      "left": {
+        "maximum_yaw_offset_deg": -105.0,
+        "maximum_pitch_offset_deg": 4.0,
+        "intact_revisit_offset_deg": [
+          0.0,
+          0.0
+        ],
+        "destroyed_revisit_offset_deg": [
+          -12.0,
+          4.0
+        ]
+      }
+    },
+    "episode_sequence": [
+      "intact_initial",
+      "turn_fully_out_of_view",
+      "return_to_center",
+      "center_ray_gated_event",
+      "turn_fully_out_of_view_again",
+      "return_to_offset_revisit"
+    ],
+    "calibration_memory": {
+      "allowed_per_scene": 1,
+      "content": "one frontal clean destroyed-state RGB encoded once as a local latent anchor",
+      "capture": "separate from evaluation trajectories",
+      "forbidden": [
+        "time-aligned evaluation-trajectory reference bank",
+        "stable-revisit evaluation frame as an inference reference",
+        "evaluation RGB used for checkpoint selection outside the Dev split"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "scene_id": "v7_t00",
+      "split": "train",
+      "material": "minecraft:dirt",
+      "layout": "open",
+      "distance_m": 2.8,
+      "target_lateral_offset_m": 0.0
+    },
+    {
+      "scene_id": "v7_t01",
+      "split": "train",
+      "material": "minecraft:dirt",
+      "layout": "side_pillars",
+      "distance_m": 4.2,
+      "target_lateral_offset_m": -0.5
+    },
+    {
+      "scene_id": "v7_t02",
+      "split": "train",
+      "material": "minecraft:stone",
+      "layout": "low_wall",
+      "distance_m": 2.8,
+      "target_lateral_offset_m": 0.5
+    },
+    {
+      "scene_id": "v7_t03",
+      "split": "train",
+      "material": "minecraft:stone",
+      "layout": "stripe",
+      "distance_m": 4.2,
+      "target_lateral_offset_m": 0.0
+    },
+    {
+      "scene_id": "v7_t04",
+      "split": "train",
+      "material": "minecraft:oak_log",
+      "layout": "open",
+      "distance_m": 3.5,
+      "target_lateral_offset_m": -0.5
+    },
+    {
+      "scene_id": "v7_t05",
+      "split": "train",
+      "material": "minecraft:oak_log",
+      "layout": "side_pillars",
+      "distance_m": 3.5,
+      "target_lateral_offset_m": 0.5
+    },
+    {
+      "scene_id": "v7_d00",
+      "split": "dev",
+      "material": "minecraft:dirt",
+      "layout": "low_wall",
+      "distance_m": 3.5,
+      "target_lateral_offset_m": 0.5
+    },
+    {
+      "scene_id": "v7_d01",
+      "split": "dev",
+      "material": "minecraft:stone",
+      "layout": "side_pillars",
+      "distance_m": 3.5,
+      "target_lateral_offset_m": -0.5
+    },
+    {
+      "scene_id": "v7_d02",
+      "split": "dev",
+      "material": "minecraft:oak_log",
+      "layout": "stripe",
+      "distance_m": 2.8,
+      "target_lateral_offset_m": 0.0
+    },
+    {
+      "scene_id": "v7_x00",
+      "split": "test",
+      "material": "minecraft:dirt",
+      "layout": "stripe",
+      "distance_m": 4.2,
+      "target_lateral_offset_m": -0.5
+    },
+    {
+      "scene_id": "v7_x01",
+      "split": "test",
+      "material": "minecraft:stone",
+      "layout": "open",
+      "distance_m": 2.8,
+      "target_lateral_offset_m": 0.5
+    },
+    {
+      "scene_id": "v7_x02",
+      "split": "test",
+      "material": "minecraft:oak_log",
+      "layout": "low_wall",
+      "distance_m": 4.2,
+      "target_lateral_offset_m": 0.0
+    }
+  ],
+  "access_policy": {
+    "train": "RGB, latents, masks and reports may be used for optimization",
+    "dev": "RGB and metrics may be used for checkpoint and threshold selection; no optimizer update on Dev examples",
+    "test_before_checkpoint_lock": [
+      "collection process may write files",
+      "automated structural checks may count files and validate camera/state/action schedules",
+      "checksums and basic decode success may be recorded",
+      "no RGB visualization",
+      "no VAE encoding, including the separately identified calibration anchor",
+      "no semantic metric, contact sheet or video generation",
+      "no checkpoint or threshold selection"
+    ],
+    "test_after_checkpoint_lock": "encode exactly the separately identified single calibration anchor per scene, then run one preregistered evaluation pass; a failed Test result remains failed and the same scenes may not be reused for tuning"
+  },
+  "secondary_legacy_stress_groups": [
+    "f01",
+    "f11",
+    "f15",
+    "f17",
+    "f21",
+    "f27",
+    "f31"
+  ],
+  "test_unseal_requirements": [
+    "Stage-2 capture pilot PASS",
+    "all 12 scene triplets pass structural validation",
+    "v7 checkpoint hash recorded",
+    "Dev gate passed",
+    "evaluation code and thresholds frozen",
+    "zero-gate and zero-mask neutrality PASS"
+  ]
+}

@@ -29,6 +29,14 @@ record InputSnapshot(
         String selectedItemId,
         int selectedItemCount) {
 
+    InputSnapshot withAttack(boolean value) {
+        return new InputSnapshot(
+                monotonicTimeNs, startYawDeg, startPitchDeg, inventory, hotbar,
+                forward, back, left, right, jump, sneak, sprint, swapHands,
+                value, use, pickItem, drop, mouseGrabbed, selectedHotbarSlot,
+                selectedItemId, selectedItemCount);
+    }
+
     static InputSnapshot capture(Minecraft client) {
         boolean[] hotbar = new boolean[9];
         for (int index = 0; index < hotbar.length; index++) {

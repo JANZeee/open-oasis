@@ -39,12 +39,14 @@ from vae import VAE_models
 from state_condition_adapter import GatedStateConditionAdapter
 from spatial_state_adapter import (
     GatedSpatialStateAdapter,
+    GeometryBoundedSceneConditionedVisualCoupler,
     MaskAwareTokenMixingInvariantSpatialStateAdapter,
     OBJECT_VISUAL_STATE_INDICES,
     RowwiseSceneCompletionVisualCoupler,
     TokenMixingInvariantSpatialStateAdapter,
     TokenAwareSpatialStateAdapter,
     load_mask_aware_token_mixing_invariant_spatial_adapter_checkpoint,
+    load_geometry_bounded_scene_conditioned_visual_coupler_checkpoint,
     load_rowwise_scene_completion_visual_coupler_checkpoint,
     load_spatial_adapter_checkpoint,
     load_token_mixing_invariant_spatial_adapter_checkpoint,
@@ -413,7 +415,8 @@ class OasisEngine:
     def install_spatial_state_adapter(self, checkpoint_path=None, state_dim=64,
                                       bottleneck=128, *, architecture="v1",
                                       token_bottleneck=64,
-                                      mixer_kernel_size=3):
+                                      mixer_kernel_size=3,
+                                      pose_dim=6):
         """Install the patch-local Visual Coupler, optionally from a checkpoint.
 
         Existing history receives an all-zero spatial mask, so installation is
@@ -460,6 +463,13 @@ class OasisEngine:
                 state_dim = int(payload["state_dim"])
                 bottleneck = int(payload["state_bottleneck"])
                 token_bottleneck = int(payload["token_bottleneck"])
+            elif payload["format"] == (
+                    "oasis_geometry_bounded_scene_conditioned_visual_coupler_v7"):
+                architecture = "geometry_bounded_scene_conditioned_v7"
+                state_dim = int(payload["state_dim"])
+                bottleneck = int(payload["state_bottleneck"])
+                token_bottleneck = int(payload["token_bottleneck"])
+                pose_dim = int(payload["pose_dim"])
             elif payload["format"] == "oasis_spatial_state_adapter_v1":
                 architecture = "v1"
                 state_dim = int(payload["state_dim"])
@@ -545,6 +555,22 @@ class OasisEngine:
                 row_context_width=row_context_width)
             if checkpoint_path is not None:
                 load_rowwise_scene_completion_visual_coupler_checkpoint(
+                    path, adapter)
+        elif architecture == "geometry_bounded_scene_conditioned_v7":
+            feature_indices = (
+                tuple(payload["state_feature_indices"])
+                if payload is not None else OBJECT_VISUAL_STATE_INDICES)
+            context_kernel_size = (
+                int(payload["context_kernel_size"])
+                if payload is not None else 5)
+            adapter = GeometryBoundedSceneConditionedVisualCoupler(
+                state_dim, hidden, state_bottleneck=bottleneck,
+                token_bottleneck=token_bottleneck,
+                pose_dim=pose_dim,
+                state_feature_indices=feature_indices,
+                context_kernel_size=context_kernel_size)
+            if checkpoint_path is not None:
+                load_geometry_bounded_scene_conditioned_visual_coupler_checkpoint(
                     path, adapter)
         else:
             raise ValueError(f"unknown spatial Adapter architecture: {architecture}")
@@ -1036,7 +1062,10 @@ class OasisEngine:
             c = c + self.state_adapter(state_cond)
         return c
 
-    def _embed(self, x, spatial_state=None, spatial_mask=None):
+    def _embed(
+            self, x, spatial_state=None, spatial_mask=None,
+            spatial_reference_latent=None, spatial_pose_features=None,
+            spatial_support_mask=None):
         """latent [1,T,16,18,32] -> patch 嵌入 [1,T,9,16,D]"""
         m = self.model
         T = x.shape[1]
@@ -1051,8 +1080,29 @@ class OasisEngine:
                 spatial_mask = torch.zeros(
                     h.shape[0], T, h.shape[2], h.shape[3],
                     device=h.device, dtype=h.dtype)
-            if isinstance(self.spatial_state_adapter,
-                          TokenAwareSpatialStateAdapter):
+            if isinstance(
+                    self.spatial_state_adapter,
+                    GeometryBoundedSceneConditionedVisualCoupler):
+                if spatial_reference_latent is None:
+                    reference_h = torch.zeros_like(h)
+                else:
+                    reference_h = m.x_embedder(rearrange(
+                        spatial_reference_latent,
+                        "b t c h w -> (b t) c h w"))
+                    reference_h = rearrange(
+                        reference_h, "(b t) h w d -> b t h w d", t=T)
+                if spatial_pose_features is None:
+                    spatial_pose_features = torch.zeros(
+                        h.shape[0], T,
+                        self.spatial_state_adapter.pose_dim,
+                        device=h.device, dtype=h.dtype)
+                if spatial_support_mask is None:
+                    spatial_support_mask = spatial_mask
+                residual = self.spatial_state_adapter(
+                    h, spatial_state, spatial_mask, reference_h,
+                    spatial_pose_features, spatial_support_mask)
+            elif isinstance(self.spatial_state_adapter,
+                            TokenAwareSpatialStateAdapter):
                 residual = self.spatial_state_adapter(
                     h, spatial_state, spatial_mask)
             else:
@@ -1119,11 +1169,17 @@ class OasisEngine:
 
     def _run_stack(self, x_lat, t_scalar, act, pos_offset, update_cache,
                    mem_kv=None, records=None, mem_gain=1.0, state_cond=None,
-                   spatial_state=None, spatial_mask=None):
+                   spatial_state=None, spatial_mask=None,
+                   spatial_reference_latent=None,
+                   spatial_pose_features=None,
+                   spatial_support_mask=None):
         m = self.model
         T = x_lat.shape[1]
         x = self._embed(
-            x_lat, spatial_state=spatial_state, spatial_mask=spatial_mask)
+            x_lat, spatial_state=spatial_state, spatial_mask=spatial_mask,
+            spatial_reference_latent=spatial_reference_latent,
+            spatial_pose_features=spatial_pose_features,
+            spatial_support_mask=spatial_support_mask)
         c = self._cond(t_scalar, act, T, state_cond=state_cond)
         for i, (blk, cache) in enumerate(zip(m.blocks, self.caches)):
             x = self._block_forward(blk, x, c, cache, pos_offset, update_cache,
@@ -1243,12 +1299,19 @@ class OasisEngine:
                         spatial_mask=self.spatial_masks)
 
     def _forward_one(self, x_last, t_scalar, act, pos, mem_kv=None, mem_gain=1.0,
-                     state_cond=None, spatial_state=None, spatial_mask=None):
+                     state_cond=None, spatial_state=None, spatial_mask=None,
+                     spatial_reference_latent=None,
+                     spatial_pose_features=None,
+                     spatial_support_mask=None):
         return self._run_stack(x_last, t_scalar, act, pos, update_cache=False,
                                mem_kv=mem_kv, mem_gain=mem_gain,
                                state_cond=state_cond,
                                spatial_state=spatial_state,
-                               spatial_mask=spatial_mask)
+                               spatial_mask=spatial_mask,
+                               spatial_reference_latent=(
+                                   spatial_reference_latent),
+                               spatial_pose_features=spatial_pose_features,
+                               spatial_support_mask=spatial_support_mask)
 
     def _extend_cache(self, x_new, act, pos, noise=None, state_cond=None,
                       spatial_state=None, spatial_mask=None):

@@ -1089,3 +1089,544 @@ Artifacts:
 - `outputs/paper_support_revision_20260717/README.md`;
 - `outputs/paper_support_revision_20260717/reference_lineage.json`;
 - `outputs/paper_support_revision_20260717/reproducibility.json`.
+
+## Independent-GT Phase 2 factorial attribution (2026-07-24)
+
+The preregistered memory × Visual Coupler experiment passed on +105° and −117°
+camera trajectories. Sparse local latent memory is the dominant mechanism:
+with all learned visual modules disabled, destroyed ROI MAE improves by 53.88%
+and 54.18%. Complete then improves over Sparse-memory-only by another 11.43%
+and 13.66% in ROI and 13.78% and 19.02% at the boundary. Both Complete runs
+reach 100% destroyed correct-state rate and zero measured resurrection.
+
+The learned increment is attributed to the complete visual stack, not solely
+to the core Coupler, because Complete also enables the 433-parameter corrector
+and 225-parameter adaptive scope. Coupler-only remains inconsistent and does
+not close the loop. OASIS/VAE and all existing learned modules stayed frozen;
+there is one frontal per-scene calibration anchor and no time-aligned test
+trajectory bank.
+
+Status: `PASS_GATE2_FACTORIAL_ATTRIBUTION`.
+
+Primary artifacts:
+
+- `outputs/visual_coupler_phase2_factorial_v1/report.json`;
+- `outputs/visual_coupler_phase2_factorial_v1/summary.md`;
+- `docs/2026-07-24-phase2-factorial-attribution-worklog.md`.
+
+## Phase 3 second-micro-scene boundary result (2026-07-24)
+
+The preregistered f05 formal-holdout stone pilot is complete with no new
+training and no time-aligned trajectory reference. State Spine remained exact
+in both Sparse-memory-only and Complete: the stone was destroyed once,
+inventory ended at `{"3": 1}`, versions were correct, and measured
+destroyed-state resurrection was zero.
+
+Status: `NO_GO_PHASE3_SECOND_MICROSCENE_PILOT`.
+
+The current f02-selected learned visual stack did not improve the second
+micro-scene. Relative to zero-learned-parameter Sparse-memory-only, Complete
+worsened held-out-pair destroyed ROI MAE by 4.65% and boundary MAE by 6.54%;
+outside MAE increased by 2.53. Manual review shows the Complete condition
+spreading the destroyed repair into a wider horizontal blur. Maximum
+nearest-pose mismatch was 6.74°, above the locked 5° gate.
+
+Do not tune on f05. Retain this as evidence that the current learned
+cleanup/scope is scene-specific. Read:
+
+- `outputs/visual_coupler_phase3_second_microscene_f05_v1/summary.md`;
+- `outputs/visual_coupler_phase3_second_microscene_f05_v1/report.json`;
+- `docs/2026-07-24-phase3-second-microscene-worklog.md`.
+
+## Multi-scene v7 Stage 1 protocol lock (2026-07-25)
+
+Stage 1 completed without collection, training, or proposed Test-image access.
+Status: `PASS_STAGE1_PROTOCOL_LOCK`.
+
+The lineage audit establishes that the 160,593-parameter v5 Coupler used 12
+legacy Train groups and 12 legacy validation groups. The 433-parameter
+corrector and 225-parameter scope are fixed-f02 components; the scope's
+original report is `NO_GO_EVALUATION`. f02 is development-only, f05 is a
+retained negative-transfer diagnostic, and the remaining legacy formal
+holdouts are secondary stress data rather than new primary Test evidence.
+
+The new primary study is locked to 12 newly collected micro-scenes:
+
+- 6 Train, 3 Dev and 3 sealed Test;
+- dirt, stone and oak-log targets balanced by split;
+- four background layouts and three distances;
+- left/right fully-out-of-view trajectories;
+- correct-tool, wrong-tool and no-attack branches;
+- one separate frontal destroyed calibration anchor per scene.
+
+The single algorithm hypothesis is Geometry-Bounded Scene-Conditioned Visual
+Coupler v7. Its residual is hard-bounded to the State Spine projection plus a
+one-token ring. The old f02 corrector and adaptive scope are disabled in the
+new primary method. Test RGB and even Test calibration anchors may not be
+viewed or VAE-encoded before checkpoint lock.
+
+Read:
+
+- `research/PHASE1_GEOMETRY_SCENE_COUPLER_PROTOCOL_2026-07-25.md`;
+- `research/phase1_data_lineage_audit_v1.json`;
+- `research/phase1_multiscene_split_v1.json`;
+- `research/phase1_protocol_validation_v1.json`;
+- `docs/2026-07-25-stage1-protocol-and-lineage-worklog.md`.
+
+Stage 2 has now passed on the single Train-role scene `v7_t00`; see the next
+section. Batch collection is permitted only under the already locked v7 split,
+while v7 training must still wait for the required collection set to pass
+structural validation.
+
+## Multi-scene v7 Stage 2 capture pilot (2026-07-28)
+
+Status: `PASS_STAGE2_V7_T00_CAPTURE_PILOT`.
+
+The isolated real-Minecraft pilot captured six evaluation episodes (right/left
+× correct-tool/wrong-tool/no-attack) plus one separate frontal destroyed
+calibration episode. All seven episodes had zero RGB drops. Within each
+direction, the three branches have exactly equal camera and player sequences.
+Both turns reached a 104.65° target angle; intact center revisit was 0.37° and
+the final offset revisit was 12.74°.
+
+Correct-tool episodes produced exactly one dirt-to-air event at tick 160.
+Wrong-tool episodes recorded a diamond-pickaxe attack at ticks 160–162 without
+destroying the target; no-attack episodes remained unchanged. The paired
+destroyed masks span 16 stable frames per direction, cover 3.98% of the image
+and have temporal IoU 1.0.
+
+The first full capture attempt is retained as FAIL because its server-side tool
+assignment did not reach the client snapshot. After adding client-side tool
+synchronization, the whole pilot was recollected rather than rewriting
+metadata.
+
+Read:
+
+- `outputs/minecraft_collection_v7_stage2_v7_t00/report.json`;
+- `outputs/minecraft_collection_v7_stage2_v7_t00/v7_t00_real_minecraft_paired_pilot.mp4`;
+- `docs/2026-07-28-stage2-v7-t00-capture-pilot-worklog.md`.
+
+## Multi-scene v7 Stage 3A Train collection (2026-07-28)
+
+Status: `PASS_STAGE3A_V7_TRAIN_COLLECTION`.
+
+The five remaining locked Train scenes (`v7_t01`–`v7_t05`) were collected
+under the unchanged Stage-2 causal contract. They cover dirt, stone and oak
+log; open, side-pillar, low-wall and stripe layouts; 2.8–4.2 m distances; and
+centered or ±0.5 m lateral target offsets.
+
+All 35 episodes passed. The collection contains 9,900 ticks and 4,915 RGB
+frames with zero drops. Every correct-tool trajectory produces exactly one
+destruction event; every wrong-tool and no-attack trajectory produces zero.
+The ten stable paired masks cover 1.249%–3.371% of the image and all have
+temporal IoU 1.0.
+
+Two failures remain visible: the first `v7_t01` launch exposed missing
+target-facing yaw for lateral offsets, and the first `v7_t02` validation
+exposed an invalid voxel-center angle proxy. The latter was replaced by direct
+recorded center-ray hits; no acceptance threshold or captured data changed.
+
+Primary artifacts:
+
+- `outputs/minecraft_collection_v7_stage3_train/report.json`;
+- `outputs/minecraft_collection_v7_stage3_train/stage3a_train_keyframes.png`;
+- `outputs/minecraft_collection_v7_stage3_train/stage3a_train_correct_vs_no_attack.mp4`;
+- `docs/2026-07-28-stage3a-v7-train-collection-worklog.md`.
+
+This is source-data and collection-contract evidence only. No Dev/Test image
+was accessed, and no OASIS/VAE encoding or Visual Coupler training occurred.
+All six locked Train scenes are now eligible for Train-only preprocessing.
+
+## Multi-scene v7 Stage 3B cache and smoke (2026-07-28)
+
+Status: `PASS_V7_TRAIN_CACHE` and `PASS_V7_SMOKE`.
+
+The locked v7 method now has a concrete 237,378-parameter implementation with
+current-token, aligned-reference, visible-context, State Spine and six-pose
+conditioning. Its learned write is hard-bounded to the projected object plus
+one patch-token ring. OASIS/VAE remain frozen, and zero gate or zero
+mask/support preserves both latent and RGB bitwise.
+
+The Train-only cache contains 6 scenes, 192 paired timepoints, 384 records and
+48 nominal four-frame stable sequences. No Dev/Test path was opened or encoded.
+The single allowed eight-update smoke completed with finite positive gradients,
+strict checkpoint round-trip and unchanged freezing boundaries.
+
+Train-only mean ROI RGB MAE was 15.3502 before and 15.3535 after the smoke
+(+0.0213%). Manual A/B review is likewise indistinguishable. This passes the
+pipeline gate but is not visual-improvement or transfer evidence. The temporal
+term remained exactly zero because the cached four-frame endpoint sequences
+are static duplicates; it cannot support a temporal-loss claim.
+
+Read:
+
+- `research/VISUAL_COUPLER_V7_METHOD_CONTRACT_2026-07-28.md`;
+- `outputs/visual_coupler_v7_train_cache/report.json`;
+- `outputs/visual_coupler_v7_smoke/report.json`;
+- `docs/2026-07-28-stage3b-v7-cache-and-smoke-worklog.md`.
+
+The next locked experiment is the 384-update Train-only main run with
+checkpoints at updates 96/192/288/384, followed by three-scene Dev selection.
+Sealed Test remains inaccessible.
+
+## Multi-scene v7 Stage 3C dynamic temporal cache and main training (2026-07-28)
+
+Status: `PASS_V7_TEMPORAL_CACHE` and `PASS_V7_MAIN_TRAIN`.
+
+A Train-data audit found a clean moving second-return window at ticks
+268/270/272/274 in all six Train scenes, so no recollection or collector
+change was required. The new temporal cache contains 96 records and 24
+state-specific four-frame groups. Adjacent RGB and latent deltas are nonzero,
+masks remain at least 79 px from the viewport boundary, and no Dev/Test path
+was opened.
+
+The temporal objective was corrected before the formal run: adjacent views use
+their own prompts and DDIM10 contexts, the teacher is stop-gradient at t=99,
+and the 0.25 temporal weight is applied once per update. Because scripted
+camera motion is represented by pose while `derived_action_25d` remains zero,
+this is teacher-forced pose-conditioned consistency, not action-conditioned
+rollout training.
+
+The fresh 237,378-parameter v7 module completed 384 MPS updates in 56.21 min
+with frozen OASIS/VAE. All losses and gradients were finite; driver memory
+remained 5.013 GB; zero-gate and zero-mask latent/RGB neutrality remained
+bitwise. Four strict unselected candidates were saved at updates
+96/192/288/384.
+
+Across the four 96-update blocks, mean weighted loss changed
+0.4765 → 0.4723 → 0.4442 → 0.4199 and mean temporal loss changed
+0.4558 → 0.4334 → 0.4277 → 0.3719. A four-sample static Train diagnostic
+improved mean ROI RGB MAE from 15.3502 to 14.5035 (5.52%), but destroyed-only
+improvement was only 2.18%. This is candidate-generation evidence, not Dev
+transfer or closed-loop visual-quality evidence.
+
+Read:
+
+- `research/VISUAL_COUPLER_V7_TEMPORAL_AMENDMENT_2026-07-28.md`;
+- `outputs/visual_coupler_v7_temporal_cache/report.json`;
+- `outputs/visual_coupler_v7_main_train/report.json`;
+- `docs/2026-07-28-stage3c-v7-dynamic-temporal-and-main-train-worklog.md`.
+
+The three locked Dev scenes are not yet captured. The next valid action is to
+collect and structurally validate `v7_d00`–`v7_d02`, then evaluate all four
+fixed candidates with no optimizer updates. Sealed Test remains inaccessible.
+
+## Multi-scene v7 Stage 4 Dev collection and selection (2026-07-28)
+
+Status: `PASS_STAGE4A_V7_DEV_COLLECTION`, `PASS_V7_DEV_CACHE` and
+`NO_GO_V7_DEV`.
+
+The three locked Dev scenes (`v7_d00`–`v7_d02`) were collected with the
+unchanged causal capture contract. All 21 episodes passed: 5,940 ticks, 2,949
+RGB frames and zero RGB drops.
+
+The independent Dev cache contains 240 records and 120 paired views. Its model
+input uses State Spine projections of calibration-anchor masks; scoring uses
+held-out paired Minecraft RGB silhouettes. The scoring mask is never a model
+input, destroyed scoring RGB is not VAE-encoded into the cache and no
+time-aligned evaluation reference bank is constructed. Input/scoring mask IoU
+is 0.7333–0.9369, mean 0.8759.
+
+All four fixed candidates were evaluated against the same sparse-memory-only
+baseline with DDIM10 and no optimizer update. None passed the preregistered
+10% destroyed ROI and boundary improvements:
+
+| candidate | destroyed ROI change | boundary change | dynamic change |
+|---|---:|---:|---:|
+| u096 | -0.13% | -0.83% | +0.14% |
+| u192 | -0.59% | -2.47% | +0.99% |
+| u288 | -0.98% | +1.50% | +2.86% |
+| u384 | -0.77% | +1.93% | +4.02% |
+
+Positive means improvement; negative means regression. u384 improves intact
+ROI by about 7.15% and modestly improves destroyed boundary/temporal error, but
+it still worsens destroyed ROI. Visual review shows the same translucent
+residue as sparse-memory-only, especially in `v7_d01`.
+
+Every candidate preserves zero-gate/zero-mask latent and RGB bitwise
+neutrality, remains at 237,378 parameters and satisfies the outside-support
+and state A/B safety gates. The failure is therefore specific: the learned
+path does not improve unseen destroyed-background content.
+
+No checkpoint is selected and sealed Test remains unopened. Do not continue
+the same training or tune on Dev. A future study must preregister one genuinely
+different mechanism, such as direct local de-occlusion residual prediction
+conditioned on neighbouring frozen scene tokens, and must not reuse the
+current Dev results as training targets.
+
+Read:
+
+- `outputs/minecraft_collection_v7_stage4_dev/report.json`;
+- `outputs/visual_coupler_v7_dev_cache/report.json`;
+- `outputs/visual_coupler_v7_dev_selection/report.json`;
+- `outputs/visual_coupler_v7_dev_selection/dev_destroyed_dynamic_overview.png`;
+- `docs/2026-07-28-stage4-v7-dev-collection-and-selection-worklog.md`.
+
+## Visual Coupler v8 Stage 5A feasibility (2026-07-29)
+
+Status: `NO_GO_V8_STAGE5A_FEASIBILITY`.
+
+A read-only decomposition of the 120 destroyed Dev rows did not meet the
+locked geometry-dominant rule. Projection IoU versus sparse ROI error has
+Pearson correlation -0.3544, and dynamic sparse ROI is only 1.0891 times the
+stable error. Persistent content failure therefore cannot be explained by
+projection quality alone.
+
+A non-deployable Train-only target-latent oracle then evaluated 24 balanced
+destroyed views with frozen OASIS/VAE and a zero v7 gate. Replacing the sparse
+final latent inside the State Spine support improves macro ROI MAE by 30.15%
+and changes outside-support MAE by only +0.0613, but boundary MAE worsens by
+4.90%. Only 2/6 scenes improve both ROI and boundary. The full target-latent
+VAE round-trip also has worse boundary MAE than the sparse baseline.
+
+The result localizes the next problem to the corrected/uncorrected latent
+transition and VAE decoding boundary. Per the preregistered gate, no residual
+head was implemented, no optimizer update occurred and sealed Test remains
+unopened.
+
+Next: separately lock a Train-only feathered-support oracle that changes only
+the support transition. Do not train v8 until an oracle improves both ROI and
+boundary under the existing metrics.
+
+Read:
+
+- `research/VISUAL_COUPLER_V8_STAGE5A_DEOCCLUSION_FEASIBILITY_2026-07-29.md`;
+- `outputs/visual_coupler_v8_stage5a_feasibility/report.json`;
+- `outputs/visual_coupler_v8_stage5a_feasibility/train_oracle_contact.png`;
+- `docs/2026-07-29-stage5a-v8-deocclusion-feasibility-worklog.md`.
+
+## Visual Coupler v8 Stage 5B feathered-support oracle (2026-07-29)
+
+Status: `NO_GO_V8_STAGE5B_FEATHERED_ORACLE`.
+
+The same 24 Train-only destroyed views were rerun with one locked change: the
+hard target-latent support became a deterministic two-cell alpha feather with
+weights 1, 2/3 and 1/3. The hard-support rerun reproduced Stage 5A exactly.
+
+Feathering retains 97.79% of Hard's ROI gain and improves ROI by 29.49% versus
+Sparse. It reduces Hard's boundary error by 3.86%, but remains 0.85% worse than
+Sparse. Outside-support change is only +0.0276. The locked boundary and
+per-scene gates therefore fail.
+
+No learned model, optimizer update, Dev access or Test access was involved.
+Do not tune more feather radii on this result and do not train the v8 residual
+head yet.
+
+Next: separately lock a Train-only decoder-aware local-latent optimization
+oracle through the frozen VAE. It must establish that a bounded latent can
+improve both ROI and boundary before learned prediction is attempted.
+
+Read:
+
+- `research/VISUAL_COUPLER_V8_STAGE5B_FEATHERED_SUPPORT_ORACLE_2026-07-29.md`;
+- `outputs/visual_coupler_v8_stage5b_feathered_oracle/report.json`;
+- `outputs/visual_coupler_v8_stage5b_feathered_oracle/feathered_oracle_contact.png`;
+- `docs/2026-07-29-stage5b-v8-feathered-support-oracle-worklog.md`.
+
+## Visual Coupler v8 Stage 5C decoder-aware latent oracle (2026-07-29)
+
+Status: `PASS_V8_STAGE5C_DECODER_ORACLE`.
+
+A bounded local delta was optimized per sample through the frozen VAE decoder
+on the same 24 Train-only destroyed views. Macro ROI MAE falls from 14.6458 to
+2.8899 (`80.27%` improvement), boundary MAE falls from 9.5814 to 3.2151
+(`66.44%` improvement), and outside-support MAE changes by only `+0.0870`.
+All six scenes improve both ROI and boundary, and every optimization objective
+decreases. OASIS/VAE remain frozen, v7 stays disabled and Test remains sealed.
+
+This is a target-RGB-conditioned per-sample oracle, not a learned or deployable
+Visual Coupler. It proves that a decoder-aware local solution exists and
+authorized one minimal Train-only overfit smoke.
+
+Read:
+
+- `research/VISUAL_COUPLER_V8_STAGE5C_DECODER_AWARE_LATENT_ORACLE_2026-07-29.md`;
+- `outputs/visual_coupler_v8_stage5c_decoder_oracle/report.json`;
+- `docs/2026-07-29-stage5c-v8-decoder-aware-oracle-worklog.md`.
+
+## Visual Coupler v8 Stage 5D residual-head smoke (2026-07-29)
+
+Status: `NO_GO_V8_STAGE5D_RESIDUAL_HEAD_SMOKE`.
+
+A 5,777-parameter zero-gated head overfit one Train pair. It improves ROI by
+59.76% and boundary by 51.76%, retaining 69.48% and 73.99% of the corresponding
+Stage-5C oracle gains. However, outside-support MAE worsens by `+1.3378`, above
+the locked `+1.0` limit. The smoke therefore fails despite passing every other
+optimization, locality, neutrality, freezing and parameter-budget check.
+
+Do not scale this direct RGB-loss training or relax the gate. The next valid
+mechanism is a separately locked Train-only oracle-delta distillation
+diagnostic, testing whether a shared head can imitate the decoder-optimal
+correction without reproducing the observed VAE spillover.
+
+Read:
+
+- `research/VISUAL_COUPLER_V8_STAGE5D_RESIDUAL_HEAD_SMOKE_2026-07-29.md`;
+- `outputs/visual_coupler_v8_stage5d_residual_head_smoke/report.json`;
+- `docs/2026-07-29-stage5d-v8-residual-head-smoke-worklog.md`.
+
+## Visual Coupler v8 Stage 5E oracle-delta distillation (2026-07-29)
+
+Status: `PASS_V8_STAGE5E_ORACLE_DELTA_DISTILLATION` under the locked gate.
+
+The unchanged 5,777-parameter Stage-5D head was trained on the same single
+Train pair, replacing direct RGB loss with latent MSE to the reproduced
+Stage-5C decoder-optimal delta. It improves ROI by 81.61%, boundary by 63.33%
+and changes outside-support MAE by only +0.1791. It retains 94.89%/90.53% of
+the oracle ROI/boundary gains and reaches 0.9034 delta cosine similarity.
+All safety, neutrality, freezing and parameter checks pass; Test remains
+sealed.
+
+Mandatory visual review found that 16,558 pixels, or 34.50% of the declared
+support, lie in neither the ROI nor the 40-pixel boundary and were absent from
+the primary evaluation. This support gap contains the visible rectangular
+tone/texture patch. Its MAE is 9.3280 for Sparse, 12.4600 for the oracle and
+10.3258 for Stage 5E.
+
+Therefore the preregistered PASS is valid only as one-pair oracle-delta
+learnability evidence. Do not scale the current targets yet. First lock a
+full-support decoder-aware oracle which scores and constrains ROI, boundary,
+the remaining support gap and outside support exhaustively.
+
+Read:
+
+- `research/VISUAL_COUPLER_V8_STAGE5E_ORACLE_DELTA_DISTILLATION_2026-07-29.md`;
+- `outputs/visual_coupler_v8_stage5e_oracle_delta_distillation/report.json`;
+- `docs/2026-07-29-stage5e-v8-oracle-delta-distillation-worklog.md`.
+
+## Visual Coupler v8 Stage 5F/5G visual naturalness (2026-07-29)
+
+Status: both numerical smoke gates pass; both mandatory visual reviews are
+`NO_GO`. No formal 24-sample run was started.
+
+Stage 5F added exhaustive ROI/boundary/support-gap/outside coverage. It reaches
+85.94% ROI, 65.91% boundary and 49.50% full-support improvement on the fixed
+Train pair, but the result remains a large rectangular patch.
+
+Stage 5G then calibrated raw Minecraft target color to current Sparse OASIS on
+a 40-pixel context band. Band MAE falls 53.94%; harmonized-target ROI,
+boundary and full-support improve 71.78%, 42.01% and 37.26%. The brightness
+step is weaker, but a smooth rectangle and faint vertical residue remain.
+
+Texture total variation inside support is 3.5342 for Sparse, 2.0562 for Stage
+5F and 2.1910 for Stage 5G. The remaining bottleneck is high-frequency
+context texture continuation under the frozen decoder, not metric coverage or
+mean color. Do not scale or distill Stage-5F/5G targets. Next, lock one
+single-pair patch/frozen-feature texture oracle. Test remains sealed.
+
+Read:
+
+- `docs/2026-07-29-stage5f-5g-visual-naturalness-worklog.md`;
+- `outputs/visual_coupler_v8_stage5f_exhaustive_support_smoke/visual_review.json`;
+- `outputs/visual_coupler_v8_stage5g_context_harmonized_oracle/visual_review.json`.
+
+## Visual Coupler v8 Stage 5H context texture (2026-07-29)
+
+Status: numerical `NO_GO`, material visual improvement.
+
+A clean same-height Sparse OASIS patch at fixed offset +280 was used as an
+offline ROI texture target with a 40-pixel feather. The target is never pasted
+into output; the frozen VAE decodes a bounded local latent correction.
+
+ROI and full-support improve 86.86% and 33.00% against the texture target.
+Texture variation rises from Stage-5G 1.7139 to 2.1989 and retains 77.48% of
+the target. The large smooth rectangle is materially reduced with no copied
+block or hard support edge. A faint vertical seam and sky haze remain.
+
+The only failed gate is boundary improvement: 2.228 to 2.099 MAE, or 5.78%,
+below the locked 30%. Do not relax it or scale Stage 5H. Next, lock a two-stage
+ring-local boundary-compensation oracle which preserves the successful texture
+fill. Test remains sealed.
+
+Read:
+
+- `docs/2026-07-29-stage5h-context-texture-oracle-worklog.md`;
+- `outputs/visual_coupler_v8_stage5h_context_texture_oracle/report.json`;
+- `outputs/visual_coupler_v8_stage5h_context_texture_oracle/visual_review.json`.
+
+## Visual Coupler v8 Stage 5I--5L continuation (2026-07-29)
+
+Status: stop 2D texture retrieval; geometry side channel required.
+
+Stage 5I preserved Stage-5H texture and reduced boundary MAE 9.49%, but missed
+the locked 15% gate. Whole-window retrieval then worked on only 2/6 Train
+scenes; overlapping local patches and structure-guided retrieval both reached
+4/6.
+
+The structure-guided target materially improves isolated scenes: destroyed ROI
+MAE falls 38.74% (t00), 46.25% (t01), 53.53% (t04) and 31.51% (t05). It fails
+the two scenes with a real wall behind the target: t02 improves only 0.64% and
+t03 worsens 55.62%, visibly constructing a false opening.
+
+The cause is now localized. `BridgeStateV1` contains only a voxel histogram,
+the v7 Coupler does not consume spatial voxel fields, and the recorded
+player-centred 5 x 7 x 7 crop does not reach the target/background wall. Do not
+continue 2D offset, patch-size, inpaint-radius or loss-weight tuning. The next
+valid experiment is a zero-gated target-centred geometry projection side
+channel, using a minimally expanded Train voxel crop. OASIS/VAE/v7 remained
+frozen and sealed Test was not accessed.
+
+Read:
+
+- `docs/2026-07-29-stage5i-5l-boundary-texture-and-geometry-worklog.md`;
+- `outputs/visual_coupler_v8_stage5i_5l_summary.json`.
+
+## Visual Coupler v8 Stage 5M--5O continuation (2026-07-29)
+
+Status: no accepted new checkpoint; frequency-split target is the strongest
+visual direction but remains numeric `NO_GO`.
+
+Stage 5M reproduced 12 Stage-5C oracles and trained matched local heads on six
+tick-288 samples, evaluating six tick-318 samples. The 8,081-parameter geometry
+head improves ROI 47.50% and boundary 42.29%, but beats the 5,777-parameter
+no-geometry head on wall ROI by only 0.85% (gate 5%). Both retain the known
+translucent Stage-5C rectangle. Geometry attribution is rejected; multi-sample
+oracle-delta learnability is retained.
+
+Stage 5N uses Train destroyed GT to select OASIS texture patches and passes 5/6
+scenes, but shifts the striped-wall phase in t03. Stage 5O separates
+low-frequency GT structure from high-frequency OASIS texture. All six scenes
+then improve ROI, t03 becomes +18.24%, stripe order is visually correct and the
+large smooth target rectangle disappears. Only 2/6 meet the locked 30% raw-GT
+ROI threshold, so no frozen-VAE oracle or training was started.
+
+Next define an independent structure-plus-style target metric or obtain a small
+independent OASIS-style destroyed supervision set before training. Do not lower
+the observed threshold post hoc. OASIS/VAE/v7 remained frozen; Dev/Test were
+not accessed.
+
+Read:
+
+- `docs/2026-07-29-stage5m-5o-geometry-and-supervision-worklog.md`;
+- `outputs/visual_coupler_v8_stage5m_5o_summary.json`.
+
+## Visual Coupler v8 Stage 5P--5X aligned-teacher continuation (2026-07-29)
+
+Status: OASIS-style supervision/oracle `PASS`; learned 5,777-parameter head
+remains `NO_GO`; no new checkpoint accepted.
+
+The independent Stage-5P structure/style audit passed 5/6 tick318 Train
+scenes, including both wall scenes. Frozen-VAE RGB and edge objectives still
+failed the striped wall. Existing paired Train RGB then enabled a better
+mechanism: same-noise destroyed-prompt original-OASIS teachers.
+
+Teacher alignment passed 12/12, bounded local transport passed 12/12, and the
+expanded set passed 72/72. Across 72 pairs, local transport improves teacher
+ROI 98.21% and boundary 90.39% on average with only 0.155 outside change. This
+removes the Stage-5O Minecraft/OASIS style conflict and preserves the t03 wall
+phase. Teachers/deltas are Train-only supervision, never inference inputs.
+
+The unchanged small head does not reproduce the oracle boundary. With 60
+training pairs, Train delta MSE falls 89.28% and tick318 ROI improves 57.47% on
+average, but mean boundary improvement is only 0.12%; t03 boundary worsens
+23.63%/36.82% for left/right. More same-scene data alone is insufficient.
+
+Next hold data/targets/loss/budget fixed and test one submillion multi-scale or
+dilated local head with larger receptive field. Do not accept Stage-5U/5X
+weights, collect more identical timepoints, or add more hand-tuned losses.
+Dev/Test remained sealed and OASIS/VAE/v7 stayed frozen.
+
+Read:
+
+- `docs/2026-07-29-stage5p-5x-aligned-teacher-worklog.md`;
+- `outputs/visual_coupler_v8_stage5p_5x_summary.json`.

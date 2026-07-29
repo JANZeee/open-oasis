@@ -31,7 +31,12 @@ from voxel_schema import KEY_IDX
 
 
 ROOT = Path(__file__).resolve().parent
-SOURCE = ROOT / "outputs/spatial_state_adapter_multiview_v3_train_pool"
+SCENE_SOURCES = (
+    ROOT / "outputs/spatial_state_adapter_multiview_v3_train_pool",
+    ROOT / "outputs/spatial_state_adapter_multiview_v3_formal_holdout",
+)
+# Historical import compatibility for fixed-f02 utilities.
+SOURCE = SCENE_SOURCES[0]
 CHECKPOINT = ROOT / os.environ.get(
     "STATE_SPINE_VISUAL_COUPLER_CHECKPOINT",
     "outputs/mask_aware_visible_context_v5_fold_b_to_a/"
@@ -44,7 +49,12 @@ KEY_STAGES = ("initial", "intact_revisit", "destroyed_now", "destroyed_revisit")
 
 @dataclass
 class FixedScene:
+    group_id: str
+    split: str
+    target_block_id: int
+    selected_hotbar_slot: int
     prompt_path: Path
+    destroyed_prompt_path: Path
     gt_intact: np.ndarray
     gt_destroyed: np.ndarray
     pixel_mask: np.ndarray
@@ -79,28 +89,54 @@ def _load_rgb(path: Path) -> np.ndarray:
         return np.array(image.convert("RGB"), dtype=np.uint8, copy=True)
 
 
-def load_fixed_scene() -> FixedScene:
-    records = [
-        json.loads(line)
-        for line in (SOURCE / "multiview_manifest.jsonl").read_text(
-            encoding="utf-8").splitlines() if line
-    ]
+def load_fixed_scene(group_id: str = "f02") -> FixedScene:
+    source = None
+    records = None
+    for candidate in SCENE_SOURCES:
+        candidate_records = [
+            json.loads(line)
+            for line in (candidate / "multiview_manifest.jsonl").read_text(
+                encoding="utf-8").splitlines() if line
+        ]
+        if any(record["group_id"] == group_id
+               for record in candidate_records):
+            source, records = candidate, candidate_records
+            break
+    if source is None or records is None:
+        raise RuntimeError(f"scene group {group_id!r} is unavailable")
     cache = torch.load(
-        SOURCE / "multiview_latents.pt", map_location="cpu", weights_only=True)
+        source / "multiview_latents.pt", map_location="cpu", weights_only=True)
     wanted = {}
     for index, record in enumerate(records):
-        if record["pair_id"] == "f02_initial_clean":
+        if record["pair_id"] == f"{group_id}_initial_clean":
             wanted[record["target_state_class"]] = (index, record)
     if set(wanted) != {"intact", "destroyed"}:
-        raise RuntimeError("fixed f02 intact/destroyed pair is incomplete")
+        raise RuntimeError(
+            f"fixed {group_id} intact/destroyed pair is incomplete")
     intact_index, intact = wanted["intact"]
     _, destroyed = wanted["destroyed"]
     with Image.open(ROOT / intact["mask_path"]) as image:
         pixel_mask = np.asarray(image.convert("L"), dtype=np.uint8) > 0
     ys, xs = np.where(pixel_mask)
-    runtime = ProxyBridgeRuntime(target_block=2, selected_hotbar_slot=4)
+    block_name = intact["target_block_id"]
+    block_and_slot = {
+        "minecraft:dirt": (2, 4),
+        "minecraft:stone": (3, 6),
+        "minecraft:oak_log": (4, 9),
+    }
+    if block_name not in block_and_slot:
+        raise RuntimeError(f"unsupported fixed-scene target {block_name!r}")
+    target_block_id, selected_hotbar_slot = block_and_slot[block_name]
+    runtime = ProxyBridgeRuntime(
+        target_block=target_block_id,
+        selected_hotbar_slot=selected_hotbar_slot)
     return FixedScene(
+        group_id=group_id,
+        split=intact["split"],
+        target_block_id=target_block_id,
+        selected_hotbar_slot=selected_hotbar_slot,
         prompt_path=ROOT / intact["rgb_path"],
+        destroyed_prompt_path=ROOT / destroyed["rgb_path"],
         gt_intact=_load_rgb(ROOT / intact["rgb_path"]),
         gt_destroyed=_load_rgb(ROOT / destroyed["rgb_path"]),
         pixel_mask=pixel_mask,

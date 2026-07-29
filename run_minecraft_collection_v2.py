@@ -190,6 +190,7 @@ def execute_episode(plan: dict, episode: dict) -> None:
         f"-PrecorderWarmupTicks={int(episode.get('warmup_ticks', 40))}",
     ]
     optional_properties = (
+        ("rgb_interval_ticks", "recorderRgbIntervalTicks"),
         ("layout_variant", "recorderLayoutVariant"),
         ("scene_id", "recorderSceneId"),
         ("scene_seed", "recorderSceneSeed"),

@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "status": "PASS_STAGE1_LINEAGE_AUDIT",
+  "audit_date": "2026-07-25",
+  "scope": "Data and learned-component lineage before the multi-micro-scene Visual Coupler study",
+  "evidence": {
+    "v3_collection_plan": "outputs/minecraft_collection_v3/plan.json",
+    "v5_training_report": "outputs/mask_aware_visible_context_v5_fold_b_to_a/report.json",
+    "v5_checkpoint": {
+      "path": "outputs/mask_aware_visible_context_v5_fold_b_to_a/onpolicy_multiview_adapter.pt",
+      "sha256": "ba2665a1f785a5eca09cad5e095eb0f7ca801ef5588b583dcfac127fd8f4ce7d"
+    },
+    "reference_corrector_report": "outputs/visual_coupler_f02_reference_corrector_pilot/report.json",
+    "reference_corrector_checkpoint": {
+      "path": "outputs/visual_coupler_f02_reference_corrector_pilot/reference_corrector.pt",
+      "sha256": "a64e6064bec9c5e21815a3da600454d95cc566a4c72bb626d32b39c84ed121d6"
+    },
+    "adaptive_scope_report": "outputs/visual_coupler_f02_adaptive_scope_seed_2026071502/report.json",
+    "adaptive_scope_checkpoint": {
+      "path": "outputs/visual_coupler_f02_adaptive_scope_seed_2026071502/adaptive_reference_scope.pt",
+      "sha256": "603b8cefa582999d128136bd5e9ec0b3403bad55144eb820f5280cccbc675d6e"
+    },
+    "train_pool_manifest_sha256": "6a9636a237d5737c6cfe97a3ae660d640925e8f42d7970848d10860f66efee77",
+    "formal_holdout_manifest_sha256": "ef021687e59352f13722e859cacf01292635e6a7b9773fa387586d551de1fc08"
+  },
+  "legacy_v5_data_roles": {
+    "train_groups": [
+      "f18",
+      "f19",
+      "f26",
+      "f08",
+      "f09",
+      "f16",
+      "f06",
+      "f07",
+      "f14",
+      "f04",
+      "f28",
+      "f29"
+    ],
+    "validation_or_selection_groups": [
+      "f02",
+      "f03",
+      "f10",
+      "f00",
+      "f24",
+      "f25",
+      "f22",
+      "f23",
+      "f30",
+      "f12",
+      "f13",
+      "f20"
+    ],
+    "formal_holdout_groups": [
+      "f01",
+      "f05",
+      "f11",
+      "f15",
+      "f17",
+      "f21",
+      "f27",
+      "f31"
+    ]
+  },
+  "learned_component_lineage": {
+    "core_v5_visual_coupler": {
+      "parameters": 160593,
+      "training_scope": "12 legacy train groups",
+      "selection_scope": "12 legacy validation groups",
+      "formal_holdout_used": false,
+      "future_role": "warm-start or historical baseline; not a transferable final model"
+    },
+    "reference_corrector": {
+      "parameters": 433,
+      "training_scope": "fixed f02 destroyed_now only",
+      "development_scope": "fixed f02 destroyed_revisit",
+      "reported_status": "PASS_PILOT",
+      "formal_holdout_used": false,
+      "future_role": "historical f02 baseline only; disabled in the new primary method"
+    },
+    "adaptive_scope": {
+      "parameters": 225,
+      "training_scope": "fixed f02, seeds 2026071500 and 2026071501",
+      "reported_status": "NO_GO_EVALUATION",
+      "formal_holdout_used": false,
+      "future_role": "historical f02 baseline only; disabled in the new primary method"
+    },
+    "rowwise_scene_completion_v6": {
+      "parameters": 160594,
+      "training_scope": "fixed f02 destroyed_now autoregressive context",
+      "reported_status": "NO_GO",
+      "failure": "horizontal fixed-scene completion did not reduce RGB mask loss",
+      "future_role": "negative prior; must not be relabeled as the proposed v7 method"
+    }
+  },
+  "access_qualification": {
+    "f02": {
+      "qualification": "development_only",
+      "reason": "heavily used for visual selection, corrector/scope fitting and main positive results"
+    },
+    "f05": {
+      "qualification": "diagnostic_boundary_only",
+      "reason": "explicitly accessed in the Phase-3 stone pilot and manually reviewed"
+    },
+    "remaining_legacy_formal_holdouts": {
+      "groups": [
+        "f01",
+        "f11",
+        "f15",
+        "f17",
+        "f21",
+        "f27",
+        "f31"
+      ],
+      "qualification": "secondary_stress_only",
+      "reason": "not used by reported learned weights, but already collected and encoded into a formal-holdout latent cache; not pristine new primary Test data"
+    },
+    "legacy_train_and_validation": {
+      "qualification": "development_only",
+      "reason": "used for training, checkpoint selection, algorithm iteration or repeated diagnostics"
+    }
+  },
+  "formal_holdout_access_scan": {
+    "method": "scan report.json and preregistration.json for formal_holdout_accessed=true",
+    "explicit_true_artifacts": [
+      "outputs/visual_coupler_f05_large_angle_object_transport_pilot_phase3f05_online_identity/preregistration.json",
+      "outputs/visual_coupler_f05_large_angle_object_transport_pilot_phase3f05_online_identity/report.json",
+      "outputs/visual_coupler_f05_large_angle_object_transport_pilot_phase3f05_sparse_calibration/preregistration.json",
+      "outputs/visual_coupler_f05_large_angle_object_transport_pilot_phase3f05_sparse_calibration/report.json",
+      "outputs/visual_coupler_f05_large_angle_object_transport_pilot_phase3f05_sparse_calibration_ablation_sparse_memory_only/preregistration.json",
+      "outputs/visual_coupler_f05_large_angle_object_transport_pilot_phase3f05_sparse_calibration_ablation_sparse_memory_only/report.json"
+    ],
+    "limitation": "absence of an explicit flag is not proof of global pristine status; this audit also uses training manifests and known manual review history"
+  },
+  "capture_capability_audit": {
+    "available": [
+      "RGB",
+      "camera pose and FOV",
+      "tracked voxel and center ray hit",
+      "actions and events",
+      "counterfactual paired trajectories",
+      "counterfactual RGB-difference masks"
+    ],
+    "not_currently_available": [
+      "native depth buffer",
+      "native semantic mask",
+      "native instance mask"
+    ],
+    "decision": "Native depth and instance masks are optional enhancements, not prerequisites for the primary v7 study. The primary protocol uses State Spine geometry plus scoring-only counterfactual RGB-difference masks."
+  },
+  "conclusions": [
+    "No existing scene qualifies as the sole primary Test evidence for the new study.",
+    "A newly captured scene-level Train/Dev/Test dataset must be assigned before collection.",
+    "The old f02 corrector and adaptive scope must be disabled in the new primary Complete condition.",
+    "f05 must remain a retained negative transfer result and must not be used for v7 tuning."
+  ]
+}

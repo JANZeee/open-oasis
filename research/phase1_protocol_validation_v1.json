@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "PASS_STAGE1_MACHINE_VALIDATION",
+  "validation_date": "2026-07-25",
+  "protocol_id": "state_spine_visual_coupler_multiscene_v7_20260725",
+  "checks": {
+    "scene_count_is_12": true,
+    "scene_ids_unique": true,
+    "split_counts_train_dev_test_are_6_3_3": true,
+    "train_material_balance_is_2_2_2": true,
+    "dev_material_balance_is_1_1_1": true,
+    "test_material_balance_is_1_1_1": true,
+    "train_covers_all_four_layout_classes": true,
+    "legacy_f02_and_f05_not_assigned": true,
+    "v5_checkpoint_hash_matches": true,
+    "reference_corrector_hash_matches": true,
+    "adaptive_scope_hash_matches": true,
+    "test_scene_data_exists": false,
+    "test_rgb_viewed": false,
+    "test_latents_encoded": false,
+    "git_diff_check_pass": true
+  },
+  "next_permitted_action": "Stage 2: collect and validate one Train-role pilot scene v7_t00 only",
+  "forbidden_until_stage2_pass": [
+    "batch collection",
+    "Visual Coupler v7 training",
+    "Dev collection",
+    "Test RGB viewing or VAE encoding"
+  ]
+}

@@ -78,6 +78,11 @@ public final class OasisRecorderClient implements ClientModInitializer {
             }
         }
         pendingInput = InputSnapshot.capture(client);
+        if (ScenarioRunner.scriptedAttack()) {
+            // V7 negative controls record an attack intent without letting the
+            // vanilla creative-mode key path destroy the authoritative target.
+            pendingInput = pendingInput.withAttack(true);
+        }
     }
 
     private static void onEndTick(Minecraft client) {
