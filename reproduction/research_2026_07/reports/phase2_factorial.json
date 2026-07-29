@@ -1,0 +1,172 @@
+{
+  "status": "PASS_GATE2_FACTORIAL_ATTRIBUTION",
+  "date": "2026-07-24",
+  "question": "Does the learned visual stack add value beyond sparse State Spine-guided memory, or is the Phase-1 gain primarily memory transport?",
+  "scope": "fixed f02 scene, one dirt target, one seed, two opposite camera trajectories",
+  "frozen_boundary": {
+    "oasis_frozen": true,
+    "vae_frozen": true,
+    "existing_visual_modules_frozen": true,
+    "new_training": false,
+    "sampler": "DDIM10",
+    "dtype": "fp32",
+    "context_frames": 8,
+    "device": "Apple M2 Pro MPS",
+    "seed": 2026071502
+  },
+  "conditions": {
+    "state_only": {
+      "sparse_memory": false,
+      "core_visual_coupler": false,
+      "corrector": false,
+      "adaptive_scope": false,
+      "enabled_learned_parameters": 0
+    },
+    "coupler_only": {
+      "sparse_memory": false,
+      "core_visual_coupler": true,
+      "corrector": false,
+      "adaptive_scope": false,
+      "enabled_learned_parameters": 160593
+    },
+    "sparse_memory_only": {
+      "sparse_memory": true,
+      "core_visual_coupler": false,
+      "corrector": false,
+      "adaptive_scope": false,
+      "enabled_learned_parameters": 0
+    },
+    "complete": {
+      "sparse_memory": true,
+      "core_visual_coupler": true,
+      "corrector": true,
+      "adaptive_scope": true,
+      "enabled_learned_parameters": 161251
+    }
+  },
+  "trajectories": {
+    "right_105_center_revisit": {
+      "status": "PASS_PHASE2_FACTORIAL_TRAJECTORY",
+      "independent_test_gt": "outputs/minecraft_independent_test_gt_dense_confirm_v1/plan.json",
+      "destroyed_roi_mae": {
+        "state_only": 29.20197083399846,
+        "coupler_only": 35.02851346822885,
+        "sparse_memory_only": 13.469116834493784,
+        "complete": 11.92904516366812
+      },
+      "destroyed_boundary_mae": {
+        "state_only": 28.24036143376277,
+        "coupler_only": 32.941082807687614,
+        "sparse_memory_only": 12.351040363311768,
+        "complete": 10.64895721582266
+      },
+      "effects": {
+        "memory_with_learned_stack_off_roi_improvement": 0.5387600066084466,
+        "memory_with_learned_stack_on_roi_improvement": 0.6594475762013748,
+        "core_coupler_without_memory_roi_improvement": -0.19952566446120915,
+        "complete_learned_stack_with_memory_roi_improvement": 0.11434095418057495,
+        "complete_learned_stack_with_memory_boundary_improvement": 0.13780888875928798,
+        "complete_vs_memory_only_outside_mae_change": 2.5050721168518066
+      },
+      "complete_destroyed_correct_state_rate": 1.0,
+      "complete_destroyed_resurrection_rate": 0.0,
+      "maximum_pose_error_deg": 1.65183883005049,
+      "report": "outputs/visual_coupler_phase2_factorial_v1/right_105_center_revisit/report.json"
+    },
+    "left_117_center_revisit": {
+      "status": "PASS_PHASE2_FACTORIAL_TRAJECTORY",
+      "independent_test_gt": "outputs/minecraft_independent_test_gt_dense_left_confirm_v1/plan.json",
+      "destroyed_roi_mae": {
+        "state_only": 45.26005792617798,
+        "coupler_only": 40.86478233337402,
+        "sparse_memory_only": 20.73945693174998,
+        "complete": 17.905431071917217
+      },
+      "destroyed_boundary_mae": {
+        "state_only": 46.84606170654297,
+        "coupler_only": 38.70591648419698,
+        "sparse_memory_only": 15.894104957580566,
+        "complete": 12.870384315649668
+      },
+      "effects": {
+        "memory_with_learned_stack_off_roi_improvement": 0.5417713126753538,
+        "memory_with_learned_stack_on_roi_improvement": 0.5618371113335416,
+        "core_coupler_without_memory_roi_improvement": 0.09711157683388139,
+        "complete_learned_stack_with_memory_roi_improvement": 0.13664899081779527,
+        "complete_learned_stack_with_memory_boundary_improvement": 0.19024164304947283,
+        "complete_vs_memory_only_outside_mae_change": 1.0638337930043527
+      },
+      "complete_destroyed_correct_state_rate": 1.0,
+      "complete_destroyed_resurrection_rate": 0.0,
+      "maximum_pose_error_deg": 1.8422969824441555,
+      "report": "outputs/visual_coupler_phase2_factorial_v1/left_117_center_revisit/report.json"
+    }
+  },
+  "arithmetic_mean_across_two_trajectories": {
+    "destroyed_roi_mae": {
+      "state_only": 37.23101438008822,
+      "coupler_only": 37.94664790080144,
+      "sparse_memory_only": 17.104286883121883,
+      "complete": 14.917238117792667
+    },
+    "destroyed_boundary_mae": {
+      "state_only": 37.54321157015287,
+      "coupler_only": 35.8234996459423,
+      "sparse_memory_only": 14.122572660446167,
+      "complete": 11.759670765736164
+    },
+    "memory_with_learned_stack_off_roi_improvement": 0.5402656596419002,
+    "memory_with_learned_stack_on_roi_improvement": 0.6106423437674582,
+    "core_coupler_without_memory_roi_improvement": -0.05120704381366388,
+    "complete_learned_stack_with_memory_roi_improvement": 0.12549497249918512,
+    "complete_learned_stack_with_memory_boundary_improvement": 0.1640252659043804,
+    "complete_vs_memory_only_outside_mae_change": 1.7844529549280796,
+    "complete_intact_correct_state_rate": 0.9244444444444444,
+    "complete_destroyed_correct_state_rate": 1.0,
+    "complete_destroyed_resurrection_rate": 0.0
+  },
+  "state_spine": {
+    "all_eight_runs_exact": true,
+    "destruction_events_per_run": 1,
+    "final_inventory_per_run": {
+      "2": 1
+    },
+    "final_state_version_per_run": 83
+  },
+  "independence": {
+    "test_gt_used_for_training": false,
+    "test_gt_used_for_generation_or_memory": false,
+    "time_aligned_test_trajectory_references": 0,
+    "background_reference_frames": 0,
+    "memory_enabled_reference": "one frontal per-scene destroyed calibration anchor",
+    "warning": "The left dense GT is a retained post-hoc pose-sampling confirmation and cannot replace the original sparse-GT NO-GO."
+  },
+  "manual_review": {
+    "state_and_coupler_only": "Severe horizontal banding and global rollout drift remain on both trajectories.",
+    "sparse_memory_only": "Grass/sky structure is largely restored; a thin central vertical remnant remains visible on the left revisit.",
+    "complete": "The vertical remnant and ROI boundary are visibly cleaner, while some global frozen-OASIS blur remains."
+  },
+  "interpretation": {
+    "primary_mechanism": "State Spine-guided sparse local latent memory/transport",
+    "bounded_learned_role": "The complete learned visual stack provides a repeatable conditional cleanup/fusion gain after memory is available.",
+    "unsupported_claim": "The 160,593-parameter core Visual Coupler independently learns persistent object memory.",
+    "attribution_precision": "Complete versus sparse-memory-only changes the core Coupler plus the 433-parameter corrector and 225-parameter adaptive scope. The observed 11.43%-13.66% conditional gain must therefore be attributed to the complete learned visual stack, not exclusively to the core Coupler."
+  },
+  "checks": {
+    "both_trajectory_reports_pass": true,
+    "all_preregistered_checks_pass": true,
+    "neutrality_and_locality_regressions_pass": true,
+    "videos_decode_as_h264_yuv420p_87_frames": true,
+    "git_diff_check_pass": true
+  },
+  "artifacts": {
+    "preregistration": "outputs/visual_coupler_phase2_factorial_v1/preregistration.json",
+    "summary": "outputs/visual_coupler_phase2_factorial_v1/summary.md",
+    "right_video": "outputs/visual_coupler_phase2_factorial_v1/right_105_center_revisit/factorial_4way_world.mp4",
+    "left_video": "outputs/visual_coupler_phase2_factorial_v1/left_117_center_revisit/factorial_4way_world.mp4",
+    "right_contact": "outputs/visual_coupler_phase2_factorial_v1/right_105_center_revisit/factorial_destroyed_contact.png",
+    "left_contact": "outputs/visual_coupler_phase2_factorial_v1/left_117_center_revisit/factorial_destroyed_contact.png",
+    "worklog": "docs/2026-07-24-phase2-factorial-attribution-worklog.md"
+  },
+  "conclusion": "In this fixed-scene two-trajectory test, sparse local visual memory is the dominant cause of persistent destroyed-state reconstruction. The complete frozen learned visual stack adds a smaller but consistent cleanup gain and reaches zero measured resurrection."
+}

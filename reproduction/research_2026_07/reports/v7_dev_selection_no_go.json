@@ -1,0 +1,5102 @@
+{
+  "status": "NO_GO_V7_DEV",
+  "protocol_id": "state_spine_visual_coupler_multiscene_v7_20260725",
+  "scope": "three held-out Dev scenes; teacher-forced local compliance; no optimizer update and no Test access",
+  "evaluation_seed": 2026072505,
+  "ddim_steps": 10,
+  "parameters": 237378,
+  "candidate_updates": [
+    96,
+    192,
+    288,
+    384
+  ],
+  "selected_condition": null,
+  "selected_checkpoint": null,
+  "selection_rule": "all preregistered gates; largest macro destroyed ROI gain; then boundary gain; then earlier update",
+  "input_scoring_separation": {
+    "input_mask": "State Spine camera projection of per-scene calibration anchor mask",
+    "scoring_mask": "held-out trajectory paired-RGB dominant difference",
+    "scoring_mask_used_as_model_input": false,
+    "destroyed_scoring_rgb_vae_encoded_for_cache": false,
+    "time_aligned_reference_bank": false
+  },
+  "source_projection_iou": {
+    "iou_range": [
+      0.7333191065585432,
+      0.9369208258819705
+    ],
+    "iou_mean": 0.8759080347963326,
+    "rows": [
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 268,
+        "state_spine_to_scoring_iou": 0.7734245668248537,
+        "state_spine_bbox_xyxy_exclusive": [
+          114,
+          118,
+          204,
+          209
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          100,
+          117,
+          208,
+          210
+        ],
+        "state_spine_projection": {
+          "fraction": 0.03391059027777778,
+          "viewport_margin_px": 114,
+          "scale": 1.1824333118332562,
+          "center_xy": [
+            160.53799940498482,
+            162.98714016402852
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.035833333333333335,
+          "dominant_share_of_changed": 0.9997578106078954,
+          "viewport_margin_px": 100,
+          "changed_pixels": 8258,
+          "dominant_pixels": 8256
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 270,
+        "state_spine_to_scoring_iou": 0.8202349869451697,
+        "state_spine_bbox_xyxy_exclusive": [
+          149,
+          120,
+          234,
+          206
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          140,
+          119,
+          236,
+          206
+        ],
+        "state_spine_projection": {
+          "fraction": 0.030182291666666666,
+          "viewport_margin_px": 120,
+          "scale": 1.1199629577597452,
+          "center_xy": [
+            193.3877433412399,
+            162.43354713852563
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.030334201388888888,
+          "dominant_share_of_changed": 0.9994279994279994,
+          "viewport_margin_px": 119,
+          "changed_pixels": 6993,
+          "dominant_pixels": 6989
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 272,
+        "state_spine_to_scoring_iou": 0.8518626734842951,
+        "state_spine_bbox_xyxy_exclusive": [
+          177,
+          121,
+          259,
+          204
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          171,
+          121,
+          260,
+          204
+        ],
+        "state_spine_projection": {
+          "fraction": 0.02800347222222222,
+          "viewport_margin_px": 121,
+          "scale": 1.0783981634718753,
+          "center_xy": [
+            219.60009948049318,
+            162.06521274110648
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.02701388888888889,
+          "dominant_share_of_changed": 0.9993577392421323,
+          "viewport_margin_px": 121,
+          "changed_pixels": 6228,
+          "dominant_pixels": 6224
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 274,
+        "state_spine_to_scoring_iou": 0.867894819713431,
+        "state_spine_bbox_xyxy_exclusive": [
+          199,
+          122,
+          278,
+          203
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          195,
+          122,
+          278,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.02638888888888889,
+          "viewport_margin_px": 122,
+          "scale": 1.0517744308365147,
+          "center_xy": [
+            239.98612863343325,
+            161.82928142747176
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.02509982638888889,
+          "dominant_share_of_changed": 0.9996542783059637,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5785,
+          "dominant_pixels": 5783
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 288,
+        "state_spine_to_scoring_iou": 0.8740355585374036,
+        "state_spine_bbox_xyxy_exclusive": [
+          227,
+          123,
+          305,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          225,
+          123,
+          303,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.025434027777777778,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            267.17720473362095,
+            161.5898460351876
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023059895833333333,
+          "dominant_share_of_changed": 0.999623706491063,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5315,
+          "dominant_pixels": 5313
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 290,
+        "state_spine_to_scoring_iou": 0.8740355585374036,
+        "state_spine_bbox_xyxy_exclusive": [
+          227,
+          123,
+          305,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          225,
+          123,
+          303,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.025434027777777778,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            267.17720473362095,
+            161.5898460351876
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023059895833333333,
+          "dominant_share_of_changed": 0.999623706491063,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5315,
+          "dominant_pixels": 5313
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 292,
+        "state_spine_to_scoring_iou": 0.8740355585374036,
+        "state_spine_bbox_xyxy_exclusive": [
+          227,
+          123,
+          305,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          225,
+          123,
+          303,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.025434027777777778,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            267.17720473362095,
+            161.5898460351876
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023059895833333333,
+          "dominant_share_of_changed": 0.999623706491063,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5315,
+          "dominant_pixels": 5313
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 294,
+        "state_spine_to_scoring_iou": 0.8740355585374036,
+        "state_spine_bbox_xyxy_exclusive": [
+          227,
+          123,
+          305,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          225,
+          123,
+          303,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.025434027777777778,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            267.17720473362095,
+            161.5898460351876
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023059895833333333,
+          "dominant_share_of_changed": 0.999623706491063,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5315,
+          "dominant_pixels": 5313
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 296,
+        "state_spine_to_scoring_iou": 0.8740355585374036,
+        "state_spine_bbox_xyxy_exclusive": [
+          227,
+          123,
+          305,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          225,
+          123,
+          303,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.025434027777777778,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            267.17720473362095,
+            161.5898460351876
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023059895833333333,
+          "dominant_share_of_changed": 0.999623706491063,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5315,
+          "dominant_pixels": 5313
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 298,
+        "state_spine_to_scoring_iou": 0.8740355585374036,
+        "state_spine_bbox_xyxy_exclusive": [
+          227,
+          123,
+          305,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          225,
+          123,
+          303,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.025434027777777778,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            267.17720473362095,
+            161.5898460351876
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023059895833333333,
+          "dominant_share_of_changed": 0.999623706491063,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5315,
+          "dominant_pixels": 5313
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 300,
+        "state_spine_to_scoring_iou": 0.8740355585374036,
+        "state_spine_bbox_xyxy_exclusive": [
+          227,
+          123,
+          305,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          225,
+          123,
+          303,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.025434027777777778,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            267.17720473362095,
+            161.5898460351876
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023059895833333333,
+          "dominant_share_of_changed": 0.999623706491063,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5315,
+          "dominant_pixels": 5313
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 302,
+        "state_spine_to_scoring_iou": 0.8740355585374036,
+        "state_spine_bbox_xyxy_exclusive": [
+          227,
+          123,
+          305,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          225,
+          123,
+          303,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.025434027777777778,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            267.17720473362095,
+            161.5898460351876
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023059895833333333,
+          "dominant_share_of_changed": 0.999623706491063,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5315,
+          "dominant_pixels": 5313
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 304,
+        "state_spine_to_scoring_iou": 0.8740355585374036,
+        "state_spine_bbox_xyxy_exclusive": [
+          227,
+          123,
+          305,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          225,
+          123,
+          303,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.025434027777777778,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            267.17720473362095,
+            161.5898460351876
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023059895833333333,
+          "dominant_share_of_changed": 0.999623706491063,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5315,
+          "dominant_pixels": 5313
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 306,
+        "state_spine_to_scoring_iou": 0.8740355585374036,
+        "state_spine_bbox_xyxy_exclusive": [
+          227,
+          123,
+          305,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          225,
+          123,
+          303,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.025434027777777778,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            267.17720473362095,
+            161.5898460351876
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023059895833333333,
+          "dominant_share_of_changed": 0.999623706491063,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5315,
+          "dominant_pixels": 5313
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 308,
+        "state_spine_to_scoring_iou": 0.8740355585374036,
+        "state_spine_bbox_xyxy_exclusive": [
+          227,
+          123,
+          305,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          225,
+          123,
+          303,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.025434027777777778,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            267.17720473362095,
+            161.5898460351876
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023059895833333333,
+          "dominant_share_of_changed": 0.999623706491063,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5315,
+          "dominant_pixels": 5313
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 310,
+        "state_spine_to_scoring_iou": 0.8740355585374036,
+        "state_spine_bbox_xyxy_exclusive": [
+          227,
+          123,
+          305,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          225,
+          123,
+          303,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.025434027777777778,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            267.17720473362095,
+            161.5898460351876
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023059895833333333,
+          "dominant_share_of_changed": 0.999623706491063,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5315,
+          "dominant_pixels": 5313
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 312,
+        "state_spine_to_scoring_iou": 0.8740355585374036,
+        "state_spine_bbox_xyxy_exclusive": [
+          227,
+          123,
+          305,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          225,
+          123,
+          303,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.025434027777777778,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            267.17720473362095,
+            161.5898460351876
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023059895833333333,
+          "dominant_share_of_changed": 0.999623706491063,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5315,
+          "dominant_pixels": 5313
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 314,
+        "state_spine_to_scoring_iou": 0.8740355585374036,
+        "state_spine_bbox_xyxy_exclusive": [
+          227,
+          123,
+          305,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          225,
+          123,
+          303,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.025434027777777778,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            267.17720473362095,
+            161.5898460351876
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023059895833333333,
+          "dominant_share_of_changed": 0.999623706491063,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5315,
+          "dominant_pixels": 5313
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 316,
+        "state_spine_to_scoring_iou": 0.8740355585374036,
+        "state_spine_bbox_xyxy_exclusive": [
+          227,
+          123,
+          305,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          225,
+          123,
+          303,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.025434027777777778,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            267.17720473362095,
+            161.5898460351876
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023059895833333333,
+          "dominant_share_of_changed": 0.999623706491063,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5315,
+          "dominant_pixels": 5313
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "right",
+        "tick": 318,
+        "state_spine_to_scoring_iou": 0.8740355585374036,
+        "state_spine_bbox_xyxy_exclusive": [
+          227,
+          123,
+          305,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          225,
+          123,
+          303,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.025434027777777778,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            267.17720473362095,
+            161.5898460351876
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023059895833333333,
+          "dominant_share_of_changed": 0.999623706491063,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5315,
+          "dominant_pixels": 5313
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 268,
+        "state_spine_to_scoring_iou": 0.758347788378144,
+        "state_spine_bbox_xyxy_exclusive": [
+          437,
+          118,
+          526,
+          209
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          434,
+          115,
+          543,
+          213
+        ],
+        "state_spine_projection": {
+          "fraction": 0.03352430555555556,
+          "viewport_margin_px": 114,
+          "scale": 1.1824333964362623,
+          "center_xy": [
+            483.29256724715174,
+            162.9871409137543
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03687065972222222,
+          "dominant_share_of_changed": 0.9988242210464433,
+          "viewport_margin_px": 97,
+          "changed_pixels": 8505,
+          "dominant_pixels": 8495
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 270,
+        "state_spine_to_scoring_iou": 0.8079385403329066,
+        "state_spine_bbox_xyxy_exclusive": [
+          406,
+          120,
+          491,
+          206
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          405,
+          118,
+          502,
+          209
+        ],
+        "state_spine_projection": {
+          "fraction": 0.030212673611111112,
+          "viewport_margin_px": 120,
+          "scale": 1.119963031301353,
+          "center_xy": [
+            450.4428247037137,
+            162.4335477902287
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03107204861111111,
+          "dominant_share_of_changed": 0.9993020658849805,
+          "viewport_margin_px": 118,
+          "changed_pixels": 7164,
+          "dominant_pixels": 7159
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 272,
+        "state_spine_to_scoring_iou": 0.8507376337865201,
+        "state_spine_bbox_xyxy_exclusive": [
+          382,
+          121,
+          464,
+          204
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          382,
+          120,
+          471,
+          206
+        ],
+        "state_spine_projection": {
+          "fraction": 0.028059895833333334,
+          "viewport_margin_px": 121,
+          "scale": 1.0783982123918188,
+          "center_xy": [
+            424.23046027746847,
+            162.06521317461994
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.02747829861111111,
+          "dominant_share_of_changed": 0.9993685872138911,
+          "viewport_margin_px": 120,
+          "changed_pixels": 6335,
+          "dominant_pixels": 6331
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 274,
+        "state_spine_to_scoring_iou": 0.8647350480322281,
+        "state_spine_bbox_xyxy_exclusive": [
+          362,
+          122,
+          442,
+          203
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          363,
+          121,
+          447,
+          204
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026723090277777778,
+          "viewport_margin_px": 122,
+          "scale": 1.0517744632233599,
+          "center_xy": [
+            403.8444245145922,
+            161.82928171447398
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.02551215277777778,
+          "dominant_share_of_changed": 0.9991500934897162,
+          "viewport_margin_px": 121,
+          "changed_pixels": 5883,
+          "dominant_pixels": 5878
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 288,
+        "state_spine_to_scoring_iou": 0.8836388094837734,
+        "state_spine_bbox_xyxy_exclusive": [
+          336,
+          123,
+          414,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          338,
+          122,
+          417,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.0253515625,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            376.6533178991157,
+            161.58984601390262
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023268229166666668,
+          "dominant_share_of_changed": 0.9909426987060999,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5410,
+          "dominant_pixels": 5361
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 290,
+        "state_spine_to_scoring_iou": 0.8836388094837734,
+        "state_spine_bbox_xyxy_exclusive": [
+          336,
+          123,
+          414,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          338,
+          122,
+          417,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.0253515625,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            376.6533178991157,
+            161.58984601390262
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023268229166666668,
+          "dominant_share_of_changed": 0.9909426987060999,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5410,
+          "dominant_pixels": 5361
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 292,
+        "state_spine_to_scoring_iou": 0.8836388094837734,
+        "state_spine_bbox_xyxy_exclusive": [
+          336,
+          123,
+          414,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          338,
+          122,
+          417,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.0253515625,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            376.6533178991157,
+            161.58984601390262
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023268229166666668,
+          "dominant_share_of_changed": 0.9909426987060999,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5410,
+          "dominant_pixels": 5361
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 294,
+        "state_spine_to_scoring_iou": 0.8836388094837734,
+        "state_spine_bbox_xyxy_exclusive": [
+          336,
+          123,
+          414,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          338,
+          122,
+          417,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.0253515625,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            376.6533178991157,
+            161.58984601390262
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023268229166666668,
+          "dominant_share_of_changed": 0.9909426987060999,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5410,
+          "dominant_pixels": 5361
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 296,
+        "state_spine_to_scoring_iou": 0.8836388094837734,
+        "state_spine_bbox_xyxy_exclusive": [
+          336,
+          123,
+          414,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          338,
+          122,
+          417,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.0253515625,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            376.6533178991157,
+            161.58984601390262
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023268229166666668,
+          "dominant_share_of_changed": 0.9909426987060999,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5410,
+          "dominant_pixels": 5361
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 298,
+        "state_spine_to_scoring_iou": 0.8836388094837734,
+        "state_spine_bbox_xyxy_exclusive": [
+          336,
+          123,
+          414,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          338,
+          122,
+          417,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.0253515625,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            376.6533178991157,
+            161.58984601390262
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023268229166666668,
+          "dominant_share_of_changed": 0.9909426987060999,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5410,
+          "dominant_pixels": 5361
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 300,
+        "state_spine_to_scoring_iou": 0.8836388094837734,
+        "state_spine_bbox_xyxy_exclusive": [
+          336,
+          123,
+          414,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          338,
+          122,
+          417,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.0253515625,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            376.6533178991157,
+            161.58984601390262
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023268229166666668,
+          "dominant_share_of_changed": 0.9909426987060999,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5410,
+          "dominant_pixels": 5361
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 302,
+        "state_spine_to_scoring_iou": 0.8836388094837734,
+        "state_spine_bbox_xyxy_exclusive": [
+          336,
+          123,
+          414,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          338,
+          122,
+          417,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.0253515625,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            376.6533178991157,
+            161.58984601390262
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023268229166666668,
+          "dominant_share_of_changed": 0.9909426987060999,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5410,
+          "dominant_pixels": 5361
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 304,
+        "state_spine_to_scoring_iou": 0.8836388094837734,
+        "state_spine_bbox_xyxy_exclusive": [
+          336,
+          123,
+          414,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          338,
+          122,
+          417,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.0253515625,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            376.6533178991157,
+            161.58984601390262
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023268229166666668,
+          "dominant_share_of_changed": 0.9909426987060999,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5410,
+          "dominant_pixels": 5361
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 306,
+        "state_spine_to_scoring_iou": 0.8836388094837734,
+        "state_spine_bbox_xyxy_exclusive": [
+          336,
+          123,
+          414,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          338,
+          122,
+          417,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.0253515625,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            376.6533178991157,
+            161.58984601390262
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023268229166666668,
+          "dominant_share_of_changed": 0.9909426987060999,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5410,
+          "dominant_pixels": 5361
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 308,
+        "state_spine_to_scoring_iou": 0.8836388094837734,
+        "state_spine_bbox_xyxy_exclusive": [
+          336,
+          123,
+          414,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          338,
+          122,
+          417,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.0253515625,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            376.6533178991157,
+            161.58984601390262
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023268229166666668,
+          "dominant_share_of_changed": 0.9909426987060999,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5410,
+          "dominant_pixels": 5361
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 310,
+        "state_spine_to_scoring_iou": 0.8836388094837734,
+        "state_spine_bbox_xyxy_exclusive": [
+          336,
+          123,
+          414,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          338,
+          122,
+          417,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.0253515625,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            376.6533178991157,
+            161.58984601390262
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023268229166666668,
+          "dominant_share_of_changed": 0.9909426987060999,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5410,
+          "dominant_pixels": 5361
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 312,
+        "state_spine_to_scoring_iou": 0.8836388094837734,
+        "state_spine_bbox_xyxy_exclusive": [
+          336,
+          123,
+          414,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          338,
+          122,
+          417,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.0253515625,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            376.6533178991157,
+            161.58984601390262
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023268229166666668,
+          "dominant_share_of_changed": 0.9909426987060999,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5410,
+          "dominant_pixels": 5361
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 314,
+        "state_spine_to_scoring_iou": 0.8836388094837734,
+        "state_spine_bbox_xyxy_exclusive": [
+          336,
+          123,
+          414,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          338,
+          122,
+          417,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.0253515625,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            376.6533178991157,
+            161.58984601390262
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023268229166666668,
+          "dominant_share_of_changed": 0.9909426987060999,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5410,
+          "dominant_pixels": 5361
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 316,
+        "state_spine_to_scoring_iou": 0.8836388094837734,
+        "state_spine_bbox_xyxy_exclusive": [
+          336,
+          123,
+          414,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          338,
+          122,
+          417,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.0253515625,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            376.6533178991157,
+            161.58984601390262
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023268229166666668,
+          "dominant_share_of_changed": 0.9909426987060999,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5410,
+          "dominant_pixels": 5361
+        }
+      },
+      {
+        "scene_id": "v7_d00",
+        "direction": "left",
+        "tick": 318,
+        "state_spine_to_scoring_iou": 0.8836388094837734,
+        "state_spine_bbox_xyxy_exclusive": [
+          336,
+          123,
+          414,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          338,
+          122,
+          417,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.0253515625,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            376.6533178991157,
+            161.58984601390262
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.023268229166666668,
+          "dominant_share_of_changed": 0.9909426987060999,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5410,
+          "dominant_pixels": 5361
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 268,
+        "state_spine_to_scoring_iou": 0.8262392527332555,
+        "state_spine_bbox_xyxy_exclusive": [
+          113,
+          118,
+          203,
+          209
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          97,
+          115,
+          206,
+          213
+        ],
+        "state_spine_projection": {
+          "fraction": 0.035030381944444446,
+          "viewport_margin_px": 113,
+          "scale": 1.1824333964362623,
+          "center_xy": [
+            157.1358241713059,
+            162.85011215364386
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03964409722222222,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 97,
+          "changed_pixels": 9134,
+          "dominant_pixels": 9134
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 270,
+        "state_spine_to_scoring_iou": 0.8622289081108186,
+        "state_spine_bbox_xyxy_exclusive": [
+          149,
+          120,
+          234,
+          206
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          138,
+          118,
+          235,
+          209
+        ],
+        "state_spine_projection": {
+          "fraction": 0.03103732638888889,
+          "viewport_margin_px": 120,
+          "scale": 1.119963031301353,
+          "center_xy": [
+            189.98556671474392,
+            162.29651903011825
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.0334375,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 118,
+          "changed_pixels": 7704,
+          "dominant_pixels": 7704
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 272,
+        "state_spine_to_scoring_iou": 0.9064302800056283,
+        "state_spine_bbox_xyxy_exclusive": [
+          176,
+          121,
+          258,
+          204
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          169,
+          120,
+          258,
+          206
+        ],
+        "state_spine_projection": {
+          "fraction": 0.029066840277777777,
+          "viewport_margin_px": 121,
+          "scale": 1.0783982123918188,
+          "center_xy": [
+            216.19793114098917,
+            161.9281844145095
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.029739583333333333,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 120,
+          "changed_pixels": 6852,
+          "dominant_pixels": 6852
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 274,
+        "state_spine_to_scoring_iou": 0.9166036022400484,
+        "state_spine_bbox_xyxy_exclusive": [
+          198,
+          122,
+          278,
+          203
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          193,
+          121,
+          277,
+          204
+        ],
+        "state_spine_projection": {
+          "fraction": 0.027469618055555554,
+          "viewport_margin_px": 122,
+          "scale": 1.0517744632233599,
+          "center_xy": [
+            236.58396690386544,
+            161.69225295436354
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.027491319444444443,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 121,
+          "changed_pixels": 6334,
+          "dominant_pixels": 6334
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 288,
+        "state_spine_to_scoring_iou": 0.9369208258819705,
+        "state_spine_bbox_xyxy_exclusive": [
+          226,
+          123,
+          304,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          223,
+          122,
+          302,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026276041666666666,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            263.77507351934196,
+            161.45281725379218
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025434027777777778,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5860,
+          "dominant_pixels": 5860
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 290,
+        "state_spine_to_scoring_iou": 0.9369208258819705,
+        "state_spine_bbox_xyxy_exclusive": [
+          226,
+          123,
+          304,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          223,
+          122,
+          302,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026276041666666666,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            263.77507351934196,
+            161.45281725379218
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025434027777777778,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5860,
+          "dominant_pixels": 5860
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 292,
+        "state_spine_to_scoring_iou": 0.9369208258819705,
+        "state_spine_bbox_xyxy_exclusive": [
+          226,
+          123,
+          304,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          223,
+          122,
+          302,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026276041666666666,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            263.77507351934196,
+            161.45281725379218
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025434027777777778,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5860,
+          "dominant_pixels": 5860
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 294,
+        "state_spine_to_scoring_iou": 0.9369208258819705,
+        "state_spine_bbox_xyxy_exclusive": [
+          226,
+          123,
+          304,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          223,
+          122,
+          302,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026276041666666666,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            263.77507351934196,
+            161.45281725379218
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025434027777777778,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5860,
+          "dominant_pixels": 5860
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 296,
+        "state_spine_to_scoring_iou": 0.9369208258819705,
+        "state_spine_bbox_xyxy_exclusive": [
+          226,
+          123,
+          304,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          223,
+          122,
+          302,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026276041666666666,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            263.77507351934196,
+            161.45281725379218
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025434027777777778,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5860,
+          "dominant_pixels": 5860
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 298,
+        "state_spine_to_scoring_iou": 0.9369208258819705,
+        "state_spine_bbox_xyxy_exclusive": [
+          226,
+          123,
+          304,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          223,
+          122,
+          302,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026276041666666666,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            263.77507351934196,
+            161.45281725379218
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025434027777777778,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5860,
+          "dominant_pixels": 5860
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 300,
+        "state_spine_to_scoring_iou": 0.9369208258819705,
+        "state_spine_bbox_xyxy_exclusive": [
+          226,
+          123,
+          304,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          223,
+          122,
+          302,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026276041666666666,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            263.77507351934196,
+            161.45281725379218
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025434027777777778,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5860,
+          "dominant_pixels": 5860
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 302,
+        "state_spine_to_scoring_iou": 0.9369208258819705,
+        "state_spine_bbox_xyxy_exclusive": [
+          226,
+          123,
+          304,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          223,
+          122,
+          302,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026276041666666666,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            263.77507351934196,
+            161.45281725379218
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025434027777777778,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5860,
+          "dominant_pixels": 5860
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 304,
+        "state_spine_to_scoring_iou": 0.9369208258819705,
+        "state_spine_bbox_xyxy_exclusive": [
+          226,
+          123,
+          304,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          223,
+          122,
+          302,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026276041666666666,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            263.77507351934196,
+            161.45281725379218
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025434027777777778,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5860,
+          "dominant_pixels": 5860
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 306,
+        "state_spine_to_scoring_iou": 0.9369208258819705,
+        "state_spine_bbox_xyxy_exclusive": [
+          226,
+          123,
+          304,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          223,
+          122,
+          302,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026276041666666666,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            263.77507351934196,
+            161.45281725379218
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025434027777777778,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5860,
+          "dominant_pixels": 5860
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 308,
+        "state_spine_to_scoring_iou": 0.9369208258819705,
+        "state_spine_bbox_xyxy_exclusive": [
+          226,
+          123,
+          304,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          223,
+          122,
+          302,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026276041666666666,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            263.77507351934196,
+            161.45281725379218
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025434027777777778,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5860,
+          "dominant_pixels": 5860
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 310,
+        "state_spine_to_scoring_iou": 0.9369208258819705,
+        "state_spine_bbox_xyxy_exclusive": [
+          226,
+          123,
+          304,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          223,
+          122,
+          302,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026276041666666666,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            263.77507351934196,
+            161.45281725379218
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025434027777777778,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5860,
+          "dominant_pixels": 5860
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 312,
+        "state_spine_to_scoring_iou": 0.9369208258819705,
+        "state_spine_bbox_xyxy_exclusive": [
+          226,
+          123,
+          304,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          223,
+          122,
+          302,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026276041666666666,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            263.77507351934196,
+            161.45281725379218
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025434027777777778,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5860,
+          "dominant_pixels": 5860
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 314,
+        "state_spine_to_scoring_iou": 0.9369208258819705,
+        "state_spine_bbox_xyxy_exclusive": [
+          226,
+          123,
+          304,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          223,
+          122,
+          302,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026276041666666666,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            263.77507351934196,
+            161.45281725379218
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025434027777777778,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5860,
+          "dominant_pixels": 5860
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 316,
+        "state_spine_to_scoring_iou": 0.9369208258819705,
+        "state_spine_bbox_xyxy_exclusive": [
+          226,
+          123,
+          304,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          223,
+          122,
+          302,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026276041666666666,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            263.77507351934196,
+            161.45281725379218
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025434027777777778,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5860,
+          "dominant_pixels": 5860
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "right",
+        "tick": 318,
+        "state_spine_to_scoring_iou": 0.9369208258819705,
+        "state_spine_bbox_xyxy_exclusive": [
+          226,
+          123,
+          304,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          223,
+          122,
+          302,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026276041666666666,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552771002253,
+          "center_xy": [
+            263.77507351934196,
+            161.45281725379218
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025434027777777778,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 122,
+          "changed_pixels": 5860,
+          "dominant_pixels": 5860
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 268,
+        "state_spine_to_scoring_iou": 0.836095566078347,
+        "state_spine_bbox_xyxy_exclusive": [
+          436,
+          118,
+          526,
+          209
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          432,
+          117,
+          540,
+          210
+        ],
+        "state_spine_projection": {
+          "fraction": 0.03501736111111111,
+          "viewport_margin_px": 114,
+          "scale": 1.1824333118332562,
+          "center_xy": [
+            479.8903920134728,
+            162.85011140391808
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03903211805555556,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 100,
+          "changed_pixels": 8993,
+          "dominant_pixels": 8993
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 270,
+        "state_spine_to_scoring_iou": 0.882457929627741,
+        "state_spine_bbox_xyxy_exclusive": [
+          406,
+          120,
+          491,
+          206
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          404,
+          119,
+          500,
+          206
+        ],
+        "state_spine_projection": {
+          "fraction": 0.03103732638888889,
+          "viewport_margin_px": 120,
+          "scale": 1.1199629577597452,
+          "center_xy": [
+            447.0406480772177,
+            162.2965183784152
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.033051215277777775,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 119,
+          "changed_pixels": 7615,
+          "dominant_pixels": 7615
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 272,
+        "state_spine_to_scoring_iou": 0.9173659507893615,
+        "state_spine_bbox_xyxy_exclusive": [
+          381,
+          121,
+          463,
+          204
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          380,
+          121,
+          469,
+          204
+        ],
+        "state_spine_projection": {
+          "fraction": 0.029066840277777777,
+          "viewport_margin_px": 121,
+          "scale": 1.0783981634718753,
+          "center_xy": [
+            420.8282919379644,
+            161.92818398099604
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.029444444444444443,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 121,
+          "changed_pixels": 6784,
+          "dominant_pixels": 6784
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 274,
+        "state_spine_to_scoring_iou": 0.9277292910733426,
+        "state_spine_bbox_xyxy_exclusive": [
+          362,
+          122,
+          441,
+          203
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          362,
+          122,
+          445,
+          202
+        ],
+        "state_spine_projection": {
+          "fraction": 0.027313368055555554,
+          "viewport_margin_px": 122,
+          "scale": 1.0517744308365147,
+          "center_xy": [
+            400.44226278502435,
+            161.69225266736132
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.027330729166666668,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 122,
+          "changed_pixels": 6297,
+          "dominant_pixels": 6297
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 288,
+        "state_spine_to_scoring_iou": 0.9301075268817204,
+        "state_spine_bbox_xyxy_exclusive": [
+          335,
+          123,
+          413,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          337,
+          123,
+          415,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026293402777777777,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            373.2511866848367,
+            161.45281727507717
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025125868055555556,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5789,
+          "dominant_pixels": 5789
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 290,
+        "state_spine_to_scoring_iou": 0.9301075268817204,
+        "state_spine_bbox_xyxy_exclusive": [
+          335,
+          123,
+          413,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          337,
+          123,
+          415,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026293402777777777,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            373.2511866848367,
+            161.45281727507717
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025125868055555556,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5789,
+          "dominant_pixels": 5789
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 292,
+        "state_spine_to_scoring_iou": 0.9301075268817204,
+        "state_spine_bbox_xyxy_exclusive": [
+          335,
+          123,
+          413,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          337,
+          123,
+          415,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026293402777777777,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            373.2511866848367,
+            161.45281727507717
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025125868055555556,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5789,
+          "dominant_pixels": 5789
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 294,
+        "state_spine_to_scoring_iou": 0.9301075268817204,
+        "state_spine_bbox_xyxy_exclusive": [
+          335,
+          123,
+          413,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          337,
+          123,
+          415,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026293402777777777,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            373.2511866848367,
+            161.45281727507717
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025125868055555556,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5789,
+          "dominant_pixels": 5789
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 296,
+        "state_spine_to_scoring_iou": 0.9301075268817204,
+        "state_spine_bbox_xyxy_exclusive": [
+          335,
+          123,
+          413,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          337,
+          123,
+          415,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026293402777777777,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            373.2511866848367,
+            161.45281727507717
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025125868055555556,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5789,
+          "dominant_pixels": 5789
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 298,
+        "state_spine_to_scoring_iou": 0.9301075268817204,
+        "state_spine_bbox_xyxy_exclusive": [
+          335,
+          123,
+          413,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          337,
+          123,
+          415,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026293402777777777,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            373.2511866848367,
+            161.45281727507717
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025125868055555556,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5789,
+          "dominant_pixels": 5789
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 300,
+        "state_spine_to_scoring_iou": 0.9301075268817204,
+        "state_spine_bbox_xyxy_exclusive": [
+          335,
+          123,
+          413,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          337,
+          123,
+          415,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026293402777777777,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            373.2511866848367,
+            161.45281727507717
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025125868055555556,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5789,
+          "dominant_pixels": 5789
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 302,
+        "state_spine_to_scoring_iou": 0.9301075268817204,
+        "state_spine_bbox_xyxy_exclusive": [
+          335,
+          123,
+          413,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          337,
+          123,
+          415,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026293402777777777,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            373.2511866848367,
+            161.45281727507717
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025125868055555556,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5789,
+          "dominant_pixels": 5789
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 304,
+        "state_spine_to_scoring_iou": 0.9301075268817204,
+        "state_spine_bbox_xyxy_exclusive": [
+          335,
+          123,
+          413,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          337,
+          123,
+          415,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026293402777777777,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            373.2511866848367,
+            161.45281727507717
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025125868055555556,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5789,
+          "dominant_pixels": 5789
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 306,
+        "state_spine_to_scoring_iou": 0.9301075268817204,
+        "state_spine_bbox_xyxy_exclusive": [
+          335,
+          123,
+          413,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          337,
+          123,
+          415,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026293402777777777,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            373.2511866848367,
+            161.45281727507717
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025125868055555556,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5789,
+          "dominant_pixels": 5789
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 308,
+        "state_spine_to_scoring_iou": 0.9301075268817204,
+        "state_spine_bbox_xyxy_exclusive": [
+          335,
+          123,
+          413,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          337,
+          123,
+          415,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026293402777777777,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            373.2511866848367,
+            161.45281727507717
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025125868055555556,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5789,
+          "dominant_pixels": 5789
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 310,
+        "state_spine_to_scoring_iou": 0.9301075268817204,
+        "state_spine_bbox_xyxy_exclusive": [
+          335,
+          123,
+          413,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          337,
+          123,
+          415,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026293402777777777,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            373.2511866848367,
+            161.45281727507717
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025125868055555556,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5789,
+          "dominant_pixels": 5789
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 312,
+        "state_spine_to_scoring_iou": 0.9301075268817204,
+        "state_spine_bbox_xyxy_exclusive": [
+          335,
+          123,
+          413,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          337,
+          123,
+          415,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026293402777777777,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            373.2511866848367,
+            161.45281727507717
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025125868055555556,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5789,
+          "dominant_pixels": 5789
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 314,
+        "state_spine_to_scoring_iou": 0.9301075268817204,
+        "state_spine_bbox_xyxy_exclusive": [
+          335,
+          123,
+          413,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          337,
+          123,
+          415,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026293402777777777,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            373.2511866848367,
+            161.45281727507717
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025125868055555556,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5789,
+          "dominant_pixels": 5789
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 316,
+        "state_spine_to_scoring_iou": 0.9301075268817204,
+        "state_spine_bbox_xyxy_exclusive": [
+          335,
+          123,
+          413,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          337,
+          123,
+          415,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026293402777777777,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            373.2511866848367,
+            161.45281727507717
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025125868055555556,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5789,
+          "dominant_pixels": 5789
+        }
+      },
+      {
+        "scene_id": "v7_d01",
+        "direction": "left",
+        "tick": 318,
+        "state_spine_to_scoring_iou": 0.9301075268817204,
+        "state_spine_bbox_xyxy_exclusive": [
+          335,
+          123,
+          413,
+          202
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          337,
+          123,
+          415,
+          200
+        ],
+        "state_spine_projection": {
+          "fraction": 0.026293402777777777,
+          "viewport_margin_px": 123,
+          "scale": 1.0247552795021346,
+          "center_xy": [
+            373.2511866848367,
+            161.45281727507717
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.025125868055555556,
+          "dominant_share_of_changed": 1.0,
+          "viewport_margin_px": 123,
+          "changed_pixels": 5789,
+          "dominant_pixels": 5789
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 268,
+        "state_spine_to_scoring_iou": 0.7333191065585432,
+        "state_spine_bbox_xyxy_exclusive": [
+          103,
+          108,
+          215,
+          219
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          81,
+          103,
+          219,
+          225
+        ],
+        "state_spine_projection": {
+          "fraction": 0.051215277777777776,
+          "viewport_margin_px": 103,
+          "scale": 1.1821651047424615,
+          "center_xy": [
+            158.17462502556504,
+            164.90280364184463
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.05454427083333333,
+          "dominant_share_of_changed": 0.9944607106116958,
+          "viewport_margin_px": 81,
+          "changed_pixels": 12637,
+          "dominant_pixels": 12567
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 270,
+        "state_spine_to_scoring_iou": 0.7767298222185126,
+        "state_spine_bbox_xyxy_exclusive": [
+          138,
+          110,
+          245,
+          215
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          124,
+          107,
+          246,
+          220
+        ],
+        "state_spine_projection": {
+          "fraction": 0.04634548611111111,
+          "viewport_margin_px": 110,
+          "scale": 1.1197970827802453,
+          "center_xy": [
+            190.99593093683706,
+            164.21130071926706
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.04604600694444445,
+          "dominant_share_of_changed": 0.9967117624953025,
+          "viewport_margin_px": 107,
+          "changed_pixels": 10644,
+          "dominant_pixels": 10609
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 272,
+        "state_spine_to_scoring_iou": 0.8007331516119937,
+        "state_spine_bbox_xyxy_exclusive": [
+          167,
+          112,
+          269,
+          213
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          157,
+          109,
+          269,
+          216
+        ],
+        "state_spine_projection": {
+          "fraction": 0.04256076388888889,
+          "viewport_margin_px": 112,
+          "scale": 1.078294932845392,
+          "center_xy": [
+            217.19037068369883,
+            163.75114730938998
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.04059027777777778,
+          "dominant_share_of_changed": 0.9949994680285137,
+          "viewport_margin_px": 109,
+          "changed_pixels": 9399,
+          "dominant_pixels": 9352
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 274,
+        "state_spine_to_scoring_iou": 0.8273761169780666,
+        "state_spine_bbox_xyxy_exclusive": [
+          188,
+          113,
+          288,
+          211
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          182,
+          111,
+          287,
+          214
+        ],
+        "state_spine_projection": {
+          "fraction": 0.040442708333333334,
+          "viewport_margin_px": 113,
+          "scale": 1.0517090404637754,
+          "center_xy": [
+            237.56495191543956,
+            163.4563773022161
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03766493055555555,
+          "dominant_share_of_changed": 0.9960973370064279,
+          "viewport_margin_px": 111,
+          "changed_pixels": 8712,
+          "dominant_pixels": 8678
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 288,
+        "state_spine_to_scoring_iou": 0.8497204866820125,
+        "state_spine_bbox_xyxy_exclusive": [
+          217,
+          114,
+          314,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          213,
+          113,
+          312,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038446180555555556,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            264.74348790203976,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.034796006944444444,
+          "dominant_share_of_changed": 0.9987542045596113,
+          "viewport_margin_px": 113,
+          "changed_pixels": 8027,
+          "dominant_pixels": 8017
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 290,
+        "state_spine_to_scoring_iou": 0.8497204866820125,
+        "state_spine_bbox_xyxy_exclusive": [
+          217,
+          114,
+          314,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          213,
+          113,
+          312,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038446180555555556,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            264.74348790203976,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.034796006944444444,
+          "dominant_share_of_changed": 0.9987542045596113,
+          "viewport_margin_px": 113,
+          "changed_pixels": 8027,
+          "dominant_pixels": 8017
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 292,
+        "state_spine_to_scoring_iou": 0.8497204866820125,
+        "state_spine_bbox_xyxy_exclusive": [
+          217,
+          114,
+          314,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          213,
+          113,
+          312,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038446180555555556,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            264.74348790203976,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.034796006944444444,
+          "dominant_share_of_changed": 0.9987542045596113,
+          "viewport_margin_px": 113,
+          "changed_pixels": 8027,
+          "dominant_pixels": 8017
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 294,
+        "state_spine_to_scoring_iou": 0.8497204866820125,
+        "state_spine_bbox_xyxy_exclusive": [
+          217,
+          114,
+          314,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          213,
+          113,
+          312,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038446180555555556,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            264.74348790203976,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.034796006944444444,
+          "dominant_share_of_changed": 0.9987542045596113,
+          "viewport_margin_px": 113,
+          "changed_pixels": 8027,
+          "dominant_pixels": 8017
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 296,
+        "state_spine_to_scoring_iou": 0.8497204866820125,
+        "state_spine_bbox_xyxy_exclusive": [
+          217,
+          114,
+          314,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          213,
+          113,
+          312,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038446180555555556,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            264.74348790203976,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.034796006944444444,
+          "dominant_share_of_changed": 0.9987542045596113,
+          "viewport_margin_px": 113,
+          "changed_pixels": 8027,
+          "dominant_pixels": 8017
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 298,
+        "state_spine_to_scoring_iou": 0.8497204866820125,
+        "state_spine_bbox_xyxy_exclusive": [
+          217,
+          114,
+          314,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          213,
+          113,
+          312,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038446180555555556,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            264.74348790203976,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.034796006944444444,
+          "dominant_share_of_changed": 0.9987542045596113,
+          "viewport_margin_px": 113,
+          "changed_pixels": 8027,
+          "dominant_pixels": 8017
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 300,
+        "state_spine_to_scoring_iou": 0.8497204866820125,
+        "state_spine_bbox_xyxy_exclusive": [
+          217,
+          114,
+          314,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          213,
+          113,
+          312,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038446180555555556,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            264.74348790203976,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.034796006944444444,
+          "dominant_share_of_changed": 0.9987542045596113,
+          "viewport_margin_px": 113,
+          "changed_pixels": 8027,
+          "dominant_pixels": 8017
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 302,
+        "state_spine_to_scoring_iou": 0.8497204866820125,
+        "state_spine_bbox_xyxy_exclusive": [
+          217,
+          114,
+          314,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          213,
+          113,
+          312,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038446180555555556,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            264.74348790203976,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.034796006944444444,
+          "dominant_share_of_changed": 0.9987542045596113,
+          "viewport_margin_px": 113,
+          "changed_pixels": 8027,
+          "dominant_pixels": 8017
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 304,
+        "state_spine_to_scoring_iou": 0.8497204866820125,
+        "state_spine_bbox_xyxy_exclusive": [
+          217,
+          114,
+          314,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          213,
+          113,
+          312,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038446180555555556,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            264.74348790203976,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.034796006944444444,
+          "dominant_share_of_changed": 0.9987542045596113,
+          "viewport_margin_px": 113,
+          "changed_pixels": 8027,
+          "dominant_pixels": 8017
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 306,
+        "state_spine_to_scoring_iou": 0.8497204866820125,
+        "state_spine_bbox_xyxy_exclusive": [
+          217,
+          114,
+          314,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          213,
+          113,
+          312,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038446180555555556,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            264.74348790203976,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.034796006944444444,
+          "dominant_share_of_changed": 0.9987542045596113,
+          "viewport_margin_px": 113,
+          "changed_pixels": 8027,
+          "dominant_pixels": 8017
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 308,
+        "state_spine_to_scoring_iou": 0.8497204866820125,
+        "state_spine_bbox_xyxy_exclusive": [
+          217,
+          114,
+          314,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          213,
+          113,
+          312,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038446180555555556,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            264.74348790203976,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.034796006944444444,
+          "dominant_share_of_changed": 0.9987542045596113,
+          "viewport_margin_px": 113,
+          "changed_pixels": 8027,
+          "dominant_pixels": 8017
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 310,
+        "state_spine_to_scoring_iou": 0.8497204866820125,
+        "state_spine_bbox_xyxy_exclusive": [
+          217,
+          114,
+          314,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          213,
+          113,
+          312,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038446180555555556,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            264.74348790203976,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.034796006944444444,
+          "dominant_share_of_changed": 0.9987542045596113,
+          "viewport_margin_px": 113,
+          "changed_pixels": 8027,
+          "dominant_pixels": 8017
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 312,
+        "state_spine_to_scoring_iou": 0.8497204866820125,
+        "state_spine_bbox_xyxy_exclusive": [
+          217,
+          114,
+          314,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          213,
+          113,
+          312,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038446180555555556,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            264.74348790203976,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.034796006944444444,
+          "dominant_share_of_changed": 0.9987542045596113,
+          "viewport_margin_px": 113,
+          "changed_pixels": 8027,
+          "dominant_pixels": 8017
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 314,
+        "state_spine_to_scoring_iou": 0.8497204866820125,
+        "state_spine_bbox_xyxy_exclusive": [
+          217,
+          114,
+          314,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          213,
+          113,
+          312,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038446180555555556,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            264.74348790203976,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.034796006944444444,
+          "dominant_share_of_changed": 0.9987542045596113,
+          "viewport_margin_px": 113,
+          "changed_pixels": 8027,
+          "dominant_pixels": 8017
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 316,
+        "state_spine_to_scoring_iou": 0.8497204866820125,
+        "state_spine_bbox_xyxy_exclusive": [
+          217,
+          114,
+          314,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          213,
+          113,
+          312,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038446180555555556,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            264.74348790203976,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.034796006944444444,
+          "dominant_share_of_changed": 0.9987542045596113,
+          "viewport_margin_px": 113,
+          "changed_pixels": 8027,
+          "dominant_pixels": 8017
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "right",
+        "tick": 318,
+        "state_spine_to_scoring_iou": 0.8497204866820125,
+        "state_spine_bbox_xyxy_exclusive": [
+          217,
+          114,
+          314,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          213,
+          113,
+          312,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038446180555555556,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            264.74348790203976,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.034796006944444444,
+          "dominant_share_of_changed": 0.9987542045596113,
+          "viewport_margin_px": 113,
+          "changed_pixels": 8027,
+          "dominant_pixels": 8017
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 268,
+        "state_spine_to_scoring_iou": 0.7463679954197381,
+        "state_spine_bbox_xyxy_exclusive": [
+          425,
+          108,
+          537,
+          219
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          421,
+          103,
+          560,
+          225
+        ],
+        "state_spine_projection": {
+          "fraction": 0.05131076388888889,
+          "viewport_margin_px": 103,
+          "scale": 1.1821651047424615,
+          "center_xy": [
+            480.7491464177472,
+            164.90280364184463
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.054600694444444445,
+          "dominant_share_of_changed": 0.9968304278922345,
+          "viewport_margin_px": 80,
+          "changed_pixels": 12620,
+          "dominant_pixels": 12580
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 270,
+        "state_spine_to_scoring_iou": 0.7965268953833121,
+        "state_spine_bbox_xyxy_exclusive": [
+          395,
+          110,
+          502,
+          215
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          394,
+          106,
+          516,
+          220
+        ],
+        "state_spine_projection": {
+          "fraction": 0.04634548611111111,
+          "viewport_margin_px": 110,
+          "scale": 1.1197970827802453,
+          "center_xy": [
+            447.9278405064752,
+            164.21130071926706
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.045703125,
+          "dominant_share_of_changed": 0.992179402619429,
+          "viewport_margin_px": 106,
+          "changed_pixels": 10613,
+          "dominant_pixels": 10530
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 272,
+        "state_spine_to_scoring_iou": 0.8100368585199886,
+        "state_spine_bbox_xyxy_exclusive": [
+          371,
+          112,
+          473,
+          213
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          371,
+          109,
+          484,
+          216
+        ],
+        "state_spine_projection": {
+          "fraction": 0.04247395833333333,
+          "viewport_margin_px": 112,
+          "scale": 1.078294932845392,
+          "center_xy": [
+            421.73340075961346,
+            163.75114730938998
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.040651041666666665,
+          "dominant_share_of_changed": 0.9928972755221033,
+          "viewport_margin_px": 109,
+          "changed_pixels": 9433,
+          "dominant_pixels": 9366
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 274,
+        "state_spine_to_scoring_iou": 0.8239757207890743,
+        "state_spine_bbox_xyxy_exclusive": [
+          352,
+          113,
+          452,
+          211
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          353,
+          111,
+          459,
+          214
+        ],
+        "state_spine_projection": {
+          "fraction": 0.04049479166666667,
+          "viewport_margin_px": 113,
+          "scale": 1.0517090404637754,
+          "center_xy": [
+            401.3588195278727,
+            163.4563773022161
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.037760416666666664,
+          "dominant_share_of_changed": 0.9979353062629044,
+          "viewport_margin_px": 111,
+          "changed_pixels": 8718,
+          "dominant_pixels": 8700
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 288,
+        "state_spine_to_scoring_iou": 0.845800021903406,
+        "state_spine_bbox_xyxy_exclusive": [
+          326,
+          114,
+          423,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          328,
+          112,
+          427,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038415798611111114,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            374.1802835412725,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03473524305555555,
+          "dominant_share_of_changed": 0.9975071668951764,
+          "viewport_margin_px": 112,
+          "changed_pixels": 8023,
+          "dominant_pixels": 8003
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 290,
+        "state_spine_to_scoring_iou": 0.845800021903406,
+        "state_spine_bbox_xyxy_exclusive": [
+          326,
+          114,
+          423,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          328,
+          112,
+          427,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038415798611111114,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            374.1802835412725,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03473524305555555,
+          "dominant_share_of_changed": 0.9975071668951764,
+          "viewport_margin_px": 112,
+          "changed_pixels": 8023,
+          "dominant_pixels": 8003
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 292,
+        "state_spine_to_scoring_iou": 0.845800021903406,
+        "state_spine_bbox_xyxy_exclusive": [
+          326,
+          114,
+          423,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          328,
+          112,
+          427,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038415798611111114,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            374.1802835412725,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03473524305555555,
+          "dominant_share_of_changed": 0.9975071668951764,
+          "viewport_margin_px": 112,
+          "changed_pixels": 8023,
+          "dominant_pixels": 8003
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 294,
+        "state_spine_to_scoring_iou": 0.845800021903406,
+        "state_spine_bbox_xyxy_exclusive": [
+          326,
+          114,
+          423,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          328,
+          112,
+          427,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038415798611111114,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            374.1802835412725,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03473524305555555,
+          "dominant_share_of_changed": 0.9975071668951764,
+          "viewport_margin_px": 112,
+          "changed_pixels": 8023,
+          "dominant_pixels": 8003
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 296,
+        "state_spine_to_scoring_iou": 0.845800021903406,
+        "state_spine_bbox_xyxy_exclusive": [
+          326,
+          114,
+          423,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          328,
+          112,
+          427,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038415798611111114,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            374.1802835412725,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03473524305555555,
+          "dominant_share_of_changed": 0.9975071668951764,
+          "viewport_margin_px": 112,
+          "changed_pixels": 8023,
+          "dominant_pixels": 8003
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 298,
+        "state_spine_to_scoring_iou": 0.845800021903406,
+        "state_spine_bbox_xyxy_exclusive": [
+          326,
+          114,
+          423,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          328,
+          112,
+          427,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038415798611111114,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            374.1802835412725,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03473524305555555,
+          "dominant_share_of_changed": 0.9975071668951764,
+          "viewport_margin_px": 112,
+          "changed_pixels": 8023,
+          "dominant_pixels": 8003
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 300,
+        "state_spine_to_scoring_iou": 0.845800021903406,
+        "state_spine_bbox_xyxy_exclusive": [
+          326,
+          114,
+          423,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          328,
+          112,
+          427,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038415798611111114,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            374.1802835412725,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03473524305555555,
+          "dominant_share_of_changed": 0.9975071668951764,
+          "viewport_margin_px": 112,
+          "changed_pixels": 8023,
+          "dominant_pixels": 8003
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 302,
+        "state_spine_to_scoring_iou": 0.845800021903406,
+        "state_spine_bbox_xyxy_exclusive": [
+          326,
+          114,
+          423,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          328,
+          112,
+          427,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038415798611111114,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            374.1802835412725,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03473524305555555,
+          "dominant_share_of_changed": 0.9975071668951764,
+          "viewport_margin_px": 112,
+          "changed_pixels": 8023,
+          "dominant_pixels": 8003
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 304,
+        "state_spine_to_scoring_iou": 0.845800021903406,
+        "state_spine_bbox_xyxy_exclusive": [
+          326,
+          114,
+          423,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          328,
+          112,
+          427,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038415798611111114,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            374.1802835412725,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03473524305555555,
+          "dominant_share_of_changed": 0.9975071668951764,
+          "viewport_margin_px": 112,
+          "changed_pixels": 8023,
+          "dominant_pixels": 8003
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 306,
+        "state_spine_to_scoring_iou": 0.845800021903406,
+        "state_spine_bbox_xyxy_exclusive": [
+          326,
+          114,
+          423,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          328,
+          112,
+          427,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038415798611111114,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            374.1802835412725,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03473524305555555,
+          "dominant_share_of_changed": 0.9975071668951764,
+          "viewport_margin_px": 112,
+          "changed_pixels": 8023,
+          "dominant_pixels": 8003
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 308,
+        "state_spine_to_scoring_iou": 0.845800021903406,
+        "state_spine_bbox_xyxy_exclusive": [
+          326,
+          114,
+          423,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          328,
+          112,
+          427,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038415798611111114,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            374.1802835412725,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03473524305555555,
+          "dominant_share_of_changed": 0.9975071668951764,
+          "viewport_margin_px": 112,
+          "changed_pixels": 8023,
+          "dominant_pixels": 8003
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 310,
+        "state_spine_to_scoring_iou": 0.845800021903406,
+        "state_spine_bbox_xyxy_exclusive": [
+          326,
+          114,
+          423,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          328,
+          112,
+          427,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038415798611111114,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            374.1802835412725,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03473524305555555,
+          "dominant_share_of_changed": 0.9975071668951764,
+          "viewport_margin_px": 112,
+          "changed_pixels": 8023,
+          "dominant_pixels": 8003
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 312,
+        "state_spine_to_scoring_iou": 0.845800021903406,
+        "state_spine_bbox_xyxy_exclusive": [
+          326,
+          114,
+          423,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          328,
+          112,
+          427,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038415798611111114,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            374.1802835412725,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03473524305555555,
+          "dominant_share_of_changed": 0.9975071668951764,
+          "viewport_margin_px": 112,
+          "changed_pixels": 8023,
+          "dominant_pixels": 8003
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 314,
+        "state_spine_to_scoring_iou": 0.845800021903406,
+        "state_spine_bbox_xyxy_exclusive": [
+          326,
+          114,
+          423,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          328,
+          112,
+          427,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038415798611111114,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            374.1802835412725,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03473524305555555,
+          "dominant_share_of_changed": 0.9975071668951764,
+          "viewport_margin_px": 112,
+          "changed_pixels": 8023,
+          "dominant_pixels": 8003
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 316,
+        "state_spine_to_scoring_iou": 0.845800021903406,
+        "state_spine_bbox_xyxy_exclusive": [
+          326,
+          114,
+          423,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          328,
+          112,
+          427,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038415798611111114,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            374.1802835412725,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03473524305555555,
+          "dominant_share_of_changed": 0.9975071668951764,
+          "viewport_margin_px": 112,
+          "changed_pixels": 8023,
+          "dominant_pixels": 8003
+        }
+      },
+      {
+        "scene_id": "v7_d02",
+        "direction": "left",
+        "tick": 318,
+        "state_spine_to_scoring_iou": 0.845800021903406,
+        "state_spine_bbox_xyxy_exclusive": [
+          326,
+          114,
+          423,
+          210
+        ],
+        "scoring_bbox_xyxy_exclusive": [
+          328,
+          112,
+          427,
+          211
+        ],
+        "state_spine_projection": {
+          "fraction": 0.038415798611111114,
+          "viewport_margin_px": 114,
+          "scale": 1.0247264534817342,
+          "center_xy": [
+            374.1802835412725,
+            163.15720895969457
+          ]
+        },
+        "scoring_mask": {
+          "dominant_fraction": 0.03473524305555555,
+          "dominant_share_of_changed": 0.9975071668951764,
+          "viewport_margin_px": 112,
+          "changed_pixels": 8023,
+          "dominant_pixels": 8003
+        }
+      }
+    ]
+  },
+  "aggregates": {
+    "sparse_memory_only": {
+      "episodes": {
+        "v7_d00/left/destroyed": {
+          "roi_mae": 18.164516248010866,
+          "boundary_mae": 9.310890844796152,
+          "outside_mae": 8.681368281991615,
+          "correct_state_rate": 0.95,
+          "resurrection_rate": 0.05
+        },
+        "v7_d00/left/intact": {
+          "roi_mae": 20.455055027338496,
+          "boundary_mae": 10.342668297855894,
+          "outside_mae": 8.78028918194882,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d00/right/destroyed": {
+          "roi_mae": 17.768950668431312,
+          "boundary_mae": 9.36622518253749,
+          "outside_mae": 8.98446207284129,
+          "correct_state_rate": 0.95,
+          "resurrection_rate": 0.05
+        },
+        "v7_d00/right/intact": {
+          "roi_mae": 20.619664392836945,
+          "boundary_mae": 10.672502732583455,
+          "outside_mae": 9.07479756281853,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/left/destroyed": {
+          "roi_mae": 16.742820229569983,
+          "boundary_mae": 9.328437465444477,
+          "outside_mae": 8.887855586922269,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/left/intact": {
+          "roi_mae": 11.827163004662825,
+          "boundary_mae": 11.056839158151934,
+          "outside_mae": 8.936324325311721,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/right/destroyed": {
+          "roi_mae": 16.725339402788507,
+          "boundary_mae": 10.095394658189106,
+          "outside_mae": 9.151100512687714,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/right/intact": {
+          "roi_mae": 13.330724875834324,
+          "boundary_mae": 11.462657532878671,
+          "outside_mae": 9.272047254318393,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/left/destroyed": {
+          "roi_mae": 16.915614774130674,
+          "boundary_mae": 11.538944207003897,
+          "outside_mae": 9.277841414245248,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/left/intact": {
+          "roi_mae": 20.776169504191238,
+          "boundary_mae": 11.736585548194665,
+          "outside_mae": 9.271542831688595,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/right/destroyed": {
+          "roi_mae": 16.350577954779357,
+          "boundary_mae": 10.836123565458097,
+          "outside_mae": 8.918727247807016,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/right/intact": {
+          "roi_mae": 20.932676915008745,
+          "boundary_mae": 11.249471579000588,
+          "outside_mae": 9.02983987801535,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        }
+      },
+      "scenes": {
+        "v7_d00": {
+          "destroyed": {
+            "roi_mae": 17.96673345822109,
+            "boundary_mae": 9.33855801366682,
+            "outside_mae": 8.832915177416453,
+            "correct_state_rate": 0.95,
+            "resurrection_rate": 0.05
+          },
+          "intact": {
+            "roi_mae": 20.53735971008772,
+            "boundary_mae": 10.507585515219674,
+            "outside_mae": 8.927543372383674,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          }
+        },
+        "v7_d01": {
+          "destroyed": {
+            "roi_mae": 16.734079816179246,
+            "boundary_mae": 9.71191606181679,
+            "outside_mae": 9.019478049804992,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          },
+          "intact": {
+            "roi_mae": 12.578943940248575,
+            "boundary_mae": 11.259748345515302,
+            "outside_mae": 9.104185789815057,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          }
+        },
+        "v7_d02": {
+          "destroyed": {
+            "roi_mae": 16.633096364455014,
+            "boundary_mae": 11.187533886230998,
+            "outside_mae": 9.098284331026132,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          },
+          "intact": {
+            "roi_mae": 20.854423209599993,
+            "boundary_mae": 11.493028563597626,
+            "outside_mae": 9.150691354851972,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          }
+        }
+      },
+      "macro": {
+        "destroyed": {
+          "roi_mae": 17.111303212951782,
+          "boundary_mae": 10.079335987238203,
+          "outside_mae": 8.983559186082525,
+          "correct_state_rate": 0.9833333333333334,
+          "resurrection_rate": 0.016666666666666666
+        },
+        "intact": {
+          "roi_mae": 17.99024228664543,
+          "boundary_mae": 11.086787474777532,
+          "outside_mae": 9.0608068390169,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        }
+      },
+      "dynamic_temporal_delta_mae": 17.07317593557977
+    },
+    "complete_u096": {
+      "episodes": {
+        "v7_d00/left/destroyed": {
+          "roi_mae": 18.182544257437144,
+          "boundary_mae": 9.432506777426585,
+          "outside_mae": 8.691466274400383,
+          "correct_state_rate": 0.95,
+          "resurrection_rate": 0.05
+        },
+        "v7_d00/left/intact": {
+          "roi_mae": 20.43713127203734,
+          "boundary_mae": 10.488497076035395,
+          "outside_mae": 8.790955557743931,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d00/right/destroyed": {
+          "roi_mae": 17.79105127049678,
+          "boundary_mae": 9.473647601536387,
+          "outside_mae": 8.9937377911755,
+          "correct_state_rate": 0.95,
+          "resurrection_rate": 0.05
+        },
+        "v7_d00/right/intact": {
+          "roi_mae": 20.610256694911318,
+          "boundary_mae": 10.808265182246329,
+          "outside_mae": 9.08529246299214,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/left/destroyed": {
+          "roi_mae": 16.757372500184054,
+          "boundary_mae": 9.397900738992956,
+          "outside_mae": 8.893716516155076,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/left/intact": {
+          "roi_mae": 11.829982418075728,
+          "boundary_mae": 11.130474181492144,
+          "outside_mae": 8.939871454679963,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/right/destroyed": {
+          "roi_mae": 16.738142063597124,
+          "boundary_mae": 10.158294693613367,
+          "outside_mae": 9.154094448760407,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/right/intact": {
+          "roi_mae": 13.323894836774887,
+          "boundary_mae": 11.528035939855172,
+          "outside_mae": 9.272067133276924,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/left/destroyed": {
+          "roi_mae": 16.956438916798245,
+          "boundary_mae": 11.61405224578149,
+          "outside_mae": 9.281931296067858,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/left/intact": {
+          "roi_mae": 20.767889183412784,
+          "boundary_mae": 11.825356201242396,
+          "outside_mae": 9.273708203886452,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/right/destroyed": {
+          "roi_mae": 16.371889110615104,
+          "boundary_mae": 10.900329051315179,
+          "outside_mae": 8.920813210054215,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/right/intact": {
+          "roi_mae": 20.91934618662365,
+          "boundary_mae": 11.325654485656752,
+          "outside_mae": 9.028461131670321,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        }
+      },
+      "scenes": {
+        "v7_d00": {
+          "destroyed": {
+            "roi_mae": 17.986797763966962,
+            "boundary_mae": 9.453077189481487,
+            "outside_mae": 8.84260203278794,
+            "correct_state_rate": 0.95,
+            "resurrection_rate": 0.05
+          },
+          "intact": {
+            "roi_mae": 20.52369398347433,
+            "boundary_mae": 10.648381129140862,
+            "outside_mae": 8.938124010368035,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          }
+        },
+        "v7_d01": {
+          "destroyed": {
+            "roi_mae": 16.74775728189059,
+            "boundary_mae": 9.778097716303161,
+            "outside_mae": 9.023905482457742,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          },
+          "intact": {
+            "roi_mae": 12.576938627425307,
+            "boundary_mae": 11.329255060673658,
+            "outside_mae": 9.105969293978443,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          }
+        },
+        "v7_d02": {
+          "destroyed": {
+            "roi_mae": 16.664164013706674,
+            "boundary_mae": 11.257190648548335,
+            "outside_mae": 9.101372253061037,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          },
+          "intact": {
+            "roi_mae": 20.843617685018216,
+            "boundary_mae": 11.575505343449574,
+            "outside_mae": 9.151084667778386,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          }
+        }
+      },
+      "macro": {
+        "destroyed": {
+          "roi_mae": 17.132906353188073,
+          "boundary_mae": 10.162788518110995,
+          "outside_mae": 8.98929325610224,
+          "correct_state_rate": 0.9833333333333334,
+          "resurrection_rate": 0.016666666666666666
+        },
+        "intact": {
+          "roi_mae": 17.98141676530595,
+          "boundary_mae": 11.184380511088031,
+          "outside_mae": 9.065059324041622,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        }
+      },
+      "dynamic_temporal_delta_mae": 17.049980459859025
+    },
+    "complete_u192": {
+      "episodes": {
+        "v7_d00/left/destroyed": {
+          "roi_mae": 18.22528663654461,
+          "boundary_mae": 9.740613942207016,
+          "outside_mae": 8.706794600913282,
+          "correct_state_rate": 0.95,
+          "resurrection_rate": 0.05
+        },
+        "v7_d00/left/intact": {
+          "roi_mae": 20.18537100275306,
+          "boundary_mae": 11.024015766216035,
+          "outside_mae": 8.821623595792484,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d00/right/destroyed": {
+          "roi_mae": 17.87801277175164,
+          "boundary_mae": 9.72012757805779,
+          "outside_mae": 9.004182908180633,
+          "correct_state_rate": 0.95,
+          "resurrection_rate": 0.05
+        },
+        "v7_d00/right/intact": {
+          "roi_mae": 20.328896147505514,
+          "boundary_mae": 11.26151956587206,
+          "outside_mae": 9.118995039864904,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/left/destroyed": {
+          "roi_mae": 16.789871400028893,
+          "boundary_mae": 9.468550367052377,
+          "outside_mae": 8.896085250410929,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/left/intact": {
+          "roi_mae": 11.806321147522466,
+          "boundary_mae": 11.310548534413073,
+          "outside_mae": 8.962872144534895,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/right/destroyed": {
+          "roi_mae": 16.80159171505311,
+          "boundary_mae": 10.156757045692803,
+          "outside_mae": 9.144667753255815,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/right/intact": {
+          "roi_mae": 13.213971638551541,
+          "boundary_mae": 11.660933024944777,
+          "outside_mae": 9.274068176098565,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/left/destroyed": {
+          "roi_mae": 17.129602250936905,
+          "boundary_mae": 11.817782533982001,
+          "outside_mae": 9.271885818332724,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/left/intact": {
+          "roi_mae": 20.645789341064024,
+          "boundary_mae": 12.32356221912126,
+          "outside_mae": 9.281488610578094,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/right/destroyed": {
+          "roi_mae": 16.44460097644164,
+          "boundary_mae": 11.064497695129878,
+          "outside_mae": 8.90935782734832,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/right/intact": {
+          "roi_mae": 20.769578658777334,
+          "boundary_mae": 11.737532601869624,
+          "outside_mae": 9.028458082054094,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        }
+      },
+      "scenes": {
+        "v7_d00": {
+          "destroyed": {
+            "roi_mae": 18.051649704148126,
+            "boundary_mae": 9.730370760132402,
+            "outside_mae": 8.855488754546958,
+            "correct_state_rate": 0.95,
+            "resurrection_rate": 0.05
+          },
+          "intact": {
+            "roi_mae": 20.257133575129288,
+            "boundary_mae": 11.142767666044048,
+            "outside_mae": 8.970309317828693,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          }
+        },
+        "v7_d01": {
+          "destroyed": {
+            "roi_mae": 16.795731557541004,
+            "boundary_mae": 9.81265370637259,
+            "outside_mae": 9.020376501833372,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          },
+          "intact": {
+            "roi_mae": 12.510146393037004,
+            "boundary_mae": 11.485740779678924,
+            "outside_mae": 9.118470160316729,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          }
+        },
+        "v7_d02": {
+          "destroyed": {
+            "roi_mae": 16.787101613689273,
+            "boundary_mae": 11.441140114555939,
+            "outside_mae": 9.090621822840522,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          },
+          "intact": {
+            "roi_mae": 20.70768399992068,
+            "boundary_mae": 12.030547410495442,
+            "outside_mae": 9.154973346316094,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          }
+        }
+      },
+      "macro": {
+        "destroyed": {
+          "roi_mae": 17.2114942917928,
+          "boundary_mae": 10.328054860353644,
+          "outside_mae": 8.98882902640695,
+          "correct_state_rate": 0.9833333333333334,
+          "resurrection_rate": 0.016666666666666666
+        },
+        "intact": {
+          "roi_mae": 17.824987989362324,
+          "boundary_mae": 11.553018618739472,
+          "outside_mae": 9.081250941487172,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        }
+      },
+      "dynamic_temporal_delta_mae": 16.903618930252144
+    },
+    "complete_u288": {
+      "episodes": {
+        "v7_d00/left/destroyed": {
+          "roi_mae": 18.39704711628543,
+          "boundary_mae": 9.616833753844961,
+          "outside_mae": 8.670953221653246,
+          "correct_state_rate": 0.95,
+          "resurrection_rate": 0.05
+        },
+        "v7_d00/left/intact": {
+          "roi_mae": 19.540922021464837,
+          "boundary_mae": 10.714760667215533,
+          "outside_mae": 8.837928766254766,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d00/right/destroyed": {
+          "roi_mae": 18.221664956368894,
+          "boundary_mae": 9.480297087319451,
+          "outside_mae": 8.944282132948667,
+          "correct_state_rate": 0.95,
+          "resurrection_rate": 0.05
+        },
+        "v7_d00/right/intact": {
+          "roi_mae": 19.514118057006677,
+          "boundary_mae": 10.726181673783891,
+          "outside_mae": 9.102341229660267,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/left/destroyed": {
+          "roi_mae": 16.66869009871718,
+          "boundary_mae": 9.060507024917161,
+          "outside_mae": 8.81950710571555,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/left/intact": {
+          "roi_mae": 11.248367805773288,
+          "boundary_mae": 10.407718350214903,
+          "outside_mae": 8.917248050461504,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/right/destroyed": {
+          "roi_mae": 16.754013556501558,
+          "boundary_mae": 9.627652640581243,
+          "outside_mae": 9.066424055168943,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/right/intact": {
+          "roi_mae": 12.847961828648087,
+          "boundary_mae": 10.784376742292512,
+          "outside_mae": 9.235486739661141,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/left/destroyed": {
+          "roi_mae": 17.203039815817725,
+          "boundary_mae": 11.268874788010034,
+          "outside_mae": 9.195750961333456,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/left/intact": {
+          "roi_mae": 19.19576846359584,
+          "boundary_mae": 11.59007173471444,
+          "outside_mae": 9.228794093795686,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/right/destroyed": {
+          "roi_mae": 16.428497449146256,
+          "boundary_mae": 10.513005404407174,
+          "outside_mae": 8.824641213221856,
+          "correct_state_rate": 0.95,
+          "resurrection_rate": 0.05
+        },
+        "v7_d02/right/intact": {
+          "roi_mae": 19.71424496855797,
+          "boundary_mae": 11.053516999196356,
+          "outside_mae": 8.984049351623415,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        }
+      },
+      "scenes": {
+        "v7_d00": {
+          "destroyed": {
+            "roi_mae": 18.309356036327163,
+            "boundary_mae": 9.548565420582207,
+            "outside_mae": 8.807617677300957,
+            "correct_state_rate": 0.95,
+            "resurrection_rate": 0.05
+          },
+          "intact": {
+            "roi_mae": 19.527520039235757,
+            "boundary_mae": 10.720471170499712,
+            "outside_mae": 8.970134997957516,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          }
+        },
+        "v7_d01": {
+          "destroyed": {
+            "roi_mae": 16.71135182760937,
+            "boundary_mae": 9.344079832749202,
+            "outside_mae": 8.942965580442246,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          },
+          "intact": {
+            "roi_mae": 12.048164817210687,
+            "boundary_mae": 10.596047546253708,
+            "outside_mae": 9.076367395061322,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          }
+        },
+        "v7_d02": {
+          "destroyed": {
+            "roi_mae": 16.81576863248199,
+            "boundary_mae": 10.890940096208604,
+            "outside_mae": 9.010196087277656,
+            "correct_state_rate": 0.975,
+            "resurrection_rate": 0.025
+          },
+          "intact": {
+            "roi_mae": 19.455006716076905,
+            "boundary_mae": 11.321794366955398,
+            "outside_mae": 9.106421722709552,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          }
+        }
+      },
+      "macro": {
+        "destroyed": {
+          "roi_mae": 17.278825498806174,
+          "boundary_mae": 9.927861783180004,
+          "outside_mae": 8.92025978167362,
+          "correct_state_rate": 0.975,
+          "resurrection_rate": 0.025000000000000005
+        },
+        "intact": {
+          "roi_mae": 17.01023052417445,
+          "boundary_mae": 10.879437694569608,
+          "outside_mae": 9.050974705242796,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        }
+      },
+      "dynamic_temporal_delta_mae": 16.585217633952055
+    },
+    "complete_u384": {
+      "episodes": {
+        "v7_d00/left/destroyed": {
+          "roi_mae": 18.456718030790707,
+          "boundary_mae": 9.638079020964852,
+          "outside_mae": 8.657330182680713,
+          "correct_state_rate": 0.95,
+          "resurrection_rate": 0.05
+        },
+        "v7_d00/left/intact": {
+          "roi_mae": 19.24080713953662,
+          "boundary_mae": 10.348115834811864,
+          "outside_mae": 8.770527901177834,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d00/right/destroyed": {
+          "roi_mae": 18.291859519796244,
+          "boundary_mae": 9.387367858582444,
+          "outside_mae": 8.938353912024878,
+          "correct_state_rate": 0.95,
+          "resurrection_rate": 0.05
+        },
+        "v7_d00/right/intact": {
+          "roi_mae": 19.248310755926674,
+          "boundary_mae": 10.30004158675564,
+          "outside_mae": 9.05928099511506,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/left/destroyed": {
+          "roi_mae": 16.635160740076863,
+          "boundary_mae": 9.075359992103913,
+          "outside_mae": 8.810724093465513,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/left/intact": {
+          "roi_mae": 11.047276072255999,
+          "boundary_mae": 10.161873292400866,
+          "outside_mae": 8.889052198952495,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/right/destroyed": {
+          "roi_mae": 16.660040845535764,
+          "boundary_mae": 9.5842338085686,
+          "outside_mae": 9.067366696939192,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d01/right/intact": {
+          "roi_mae": 12.734883170611166,
+          "boundary_mae": 10.443978734545002,
+          "outside_mae": 9.216011050079754,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/left/destroyed": {
+          "roi_mae": 17.101793493435995,
+          "boundary_mae": 11.208536984471916,
+          "outside_mae": 9.206545944124633,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/left/intact": {
+          "roi_mae": 18.780032623739324,
+          "boundary_mae": 11.079083418568443,
+          "outside_mae": 9.208663047864889,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02/right/destroyed": {
+          "roi_mae": 16.31073638201536,
+          "boundary_mae": 10.413602150733881,
+          "outside_mae": 8.81472366327059,
+          "correct_state_rate": 0.95,
+          "resurrection_rate": 0.05
+        },
+        "v7_d02/right/intact": {
+          "roi_mae": 19.169960954962583,
+          "boundary_mae": 10.532099693223548,
+          "outside_mae": 8.9461640625,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        }
+      },
+      "scenes": {
+        "v7_d00": {
+          "destroyed": {
+            "roi_mae": 18.374288775293476,
+            "boundary_mae": 9.512723439773648,
+            "outside_mae": 8.797842047352795,
+            "correct_state_rate": 0.95,
+            "resurrection_rate": 0.05
+          },
+          "intact": {
+            "roi_mae": 19.244558947731647,
+            "boundary_mae": 10.324078710783752,
+            "outside_mae": 8.914904448146448,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          }
+        },
+        "v7_d01": {
+          "destroyed": {
+            "roi_mae": 16.647600792806315,
+            "boundary_mae": 9.329796900336255,
+            "outside_mae": 8.939045395202353,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          },
+          "intact": {
+            "roi_mae": 11.891079621433583,
+            "boundary_mae": 10.302926013472934,
+            "outside_mae": 9.052531624516124,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          }
+        },
+        "v7_d02": {
+          "destroyed": {
+            "roi_mae": 16.706264937725678,
+            "boundary_mae": 10.8110695676029,
+            "outside_mae": 9.010634803697611,
+            "correct_state_rate": 0.975,
+            "resurrection_rate": 0.025
+          },
+          "intact": {
+            "roi_mae": 18.974996789350953,
+            "boundary_mae": 10.805591555895996,
+            "outside_mae": 9.077413555182444,
+            "correct_state_rate": 1.0,
+            "resurrection_rate": 0.0
+          }
+        }
+      },
+      "macro": {
+        "destroyed": {
+          "roi_mae": 17.24271816860849,
+          "boundary_mae": 9.884529969237601,
+          "outside_mae": 8.915840748750918,
+          "correct_state_rate": 0.975,
+          "resurrection_rate": 0.025000000000000005
+        },
+        "intact": {
+          "roi_mae": 16.703545119505396,
+          "boundary_mae": 10.477532093384227,
+          "outside_mae": 9.01494987594834,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        }
+      },
+      "dynamic_temporal_delta_mae": 16.387478590932798
+    }
+  },
+  "candidate_neutrality": {
+    "complete_u096": {
+      "zero_gate_latent_bitwise": true,
+      "zero_mask_latent_bitwise": true,
+      "zero_gate_rgb_bitwise": true,
+      "zero_mask_rgb_bitwise": true
+    },
+    "complete_u192": {
+      "zero_gate_latent_bitwise": true,
+      "zero_mask_latent_bitwise": true,
+      "zero_gate_rgb_bitwise": true,
+      "zero_mask_rgb_bitwise": true
+    },
+    "complete_u288": {
+      "zero_gate_latent_bitwise": true,
+      "zero_mask_latent_bitwise": true,
+      "zero_gate_rgb_bitwise": true,
+      "zero_mask_rgb_bitwise": true
+    },
+    "complete_u384": {
+      "zero_gate_latent_bitwise": true,
+      "zero_mask_latent_bitwise": true,
+      "zero_gate_rgb_bitwise": true,
+      "zero_mask_rgb_bitwise": true
+    }
+  },
+  "gates": {
+    "complete_u096": {
+      "pass": false,
+      "checks": {
+        "macro_destroyed_roi_improvement_at_least_10pct": false,
+        "macro_destroyed_boundary_improvement_at_least_10pct": false,
+        "at_least_two_scenes_improve_roi_and_boundary": false,
+        "no_scene_destroyed_roi_worsening_above_5pct": true,
+        "every_scene_destroyed_correct_state_rate_at_least_90pct": true,
+        "every_scene_destroyed_resurrection_rate_at_most_10pct": true,
+        "macro_outside_worsening_at_most_2": true,
+        "no_scene_outside_worsening_above_5": true,
+        "zero_gate_and_zero_mask_neutrality": true,
+        "parameters_below_one_million": true
+      },
+      "macro_effects": {
+        "roi_relative_improvement_pct": -0.12625070088138654,
+        "boundary_relative_improvement_pct": -0.8279566330406527,
+        "outside_worsening": 0.005734070019714821,
+        "dynamic_temporal_relative_improvement_pct": 0.13585917352614874
+      },
+      "scene_effects": {
+        "v7_d00": {
+          "roi_relative_improvement_pct": -0.11167475597347286,
+          "boundary_relative_improvement_pct": -1.2263046997948768,
+          "outside_worsening": 0.009686855371487724,
+          "correct_state_rate": 0.95,
+          "resurrection_rate": 0.05
+        },
+        "v7_d01": {
+          "roi_relative_improvement_pct": -0.08173419669074833,
+          "boundary_relative_improvement_pct": -0.6814479662419021,
+          "outside_worsening": 0.004427432652750696,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02": {
+          "roi_relative_improvement_pct": -0.1867821154337342,
+          "boundary_relative_improvement_pct": -0.6226283917947837,
+          "outside_worsening": 0.003087922034904267,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        }
+      }
+    },
+    "complete_u192": {
+      "pass": false,
+      "checks": {
+        "macro_destroyed_roi_improvement_at_least_10pct": false,
+        "macro_destroyed_boundary_improvement_at_least_10pct": false,
+        "at_least_two_scenes_improve_roi_and_boundary": false,
+        "no_scene_destroyed_roi_worsening_above_5pct": true,
+        "every_scene_destroyed_correct_state_rate_at_least_90pct": true,
+        "every_scene_destroyed_resurrection_rate_at_most_10pct": true,
+        "macro_outside_worsening_at_most_2": true,
+        "no_scene_outside_worsening_above_5": true,
+        "zero_gate_and_zero_mask_neutrality": true,
+        "parameters_below_one_million": true
+      },
+      "macro_effects": {
+        "roi_relative_improvement_pct": -0.5855257054014555,
+        "boundary_relative_improvement_pct": -2.467611690198175,
+        "outside_worsening": 0.0052698403244253456,
+        "dynamic_temporal_relative_improvement_pct": 0.9931192999322175
+      },
+      "scene_effects": {
+        "v7_d00": {
+          "roi_relative_improvement_pct": -0.4726304095538377,
+          "boundary_relative_improvement_pct": -4.1956450438298,
+          "outside_worsening": 0.022573577130504674,
+          "correct_state_rate": 0.95,
+          "resurrection_rate": 0.05
+        },
+        "v7_d01": {
+          "roi_relative_improvement_pct": -0.3684202659422575,
+          "boundary_relative_improvement_pct": -1.037258187927076,
+          "outside_worsening": 0.0008984520283803477,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02": {
+          "roi_relative_improvement_pct": -0.9258964528298494,
+          "boundary_relative_improvement_pct": -2.266864448447082,
+          "outside_worsening": -0.007662508185610761,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        }
+      }
+    },
+    "complete_u288": {
+      "pass": false,
+      "checks": {
+        "macro_destroyed_roi_improvement_at_least_10pct": false,
+        "macro_destroyed_boundary_improvement_at_least_10pct": false,
+        "at_least_two_scenes_improve_roi_and_boundary": false,
+        "no_scene_destroyed_roi_worsening_above_5pct": true,
+        "every_scene_destroyed_correct_state_rate_at_least_90pct": true,
+        "every_scene_destroyed_resurrection_rate_at_most_10pct": true,
+        "macro_outside_worsening_at_most_2": true,
+        "no_scene_outside_worsening_above_5": true,
+        "zero_gate_and_zero_mask_neutrality": true,
+        "parameters_below_one_million": true
+      },
+      "macro_effects": {
+        "roi_relative_improvement_pct": -0.979015354760312,
+        "boundary_relative_improvement_pct": 1.5028192754957765,
+        "outside_worsening": -0.06329940440890525,
+        "dynamic_temporal_relative_improvement_pct": 2.8580406098365656
+      },
+      "scene_effects": {
+        "v7_d00": {
+          "roi_relative_improvement_pct": -1.9069831413862206,
+          "boundary_relative_improvement_pct": -2.248820498925481,
+          "outside_worsening": -0.025297500115495808,
+          "correct_state_rate": 0.95,
+          "resurrection_rate": 0.05
+        },
+        "v7_d01": {
+          "roi_relative_improvement_pct": 0.1358185739493242,
+          "boundary_relative_improvement_pct": 3.787473313466612,
+          "outside_worsening": -0.07651246936274525,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02": {
+          "roi_relative_improvement_pct": -1.0982457145943558,
+          "boundary_relative_improvement_pct": 2.651109646134124,
+          "outside_worsening": -0.08808824374847646,
+          "correct_state_rate": 0.975,
+          "resurrection_rate": 0.025
+        }
+      }
+    },
+    "complete_u384": {
+      "pass": false,
+      "checks": {
+        "macro_destroyed_roi_improvement_at_least_10pct": false,
+        "macro_destroyed_boundary_improvement_at_least_10pct": false,
+        "at_least_two_scenes_improve_roi_and_boundary": false,
+        "no_scene_destroyed_roi_worsening_above_5pct": true,
+        "every_scene_destroyed_correct_state_rate_at_least_90pct": true,
+        "every_scene_destroyed_resurrection_rate_at_most_10pct": true,
+        "macro_outside_worsening_at_most_2": true,
+        "no_scene_outside_worsening_above_5": true,
+        "zero_gate_and_zero_mask_neutrality": true,
+        "parameters_below_one_million": true
+      },
+      "macro_effects": {
+        "roi_relative_improvement_pct": -0.7680008589716241,
+        "boundary_relative_improvement_pct": 1.9327267019102485,
+        "outside_worsening": -0.06771843733160665,
+        "dynamic_temporal_relative_improvement_pct": 4.016226080222179
+      },
+      "scene_effects": {
+        "v7_d00": {
+          "roi_relative_improvement_pct": -2.268388508239934,
+          "boundary_relative_improvement_pct": -1.8650141258633322,
+          "outside_worsening": -0.0350731300636582,
+          "correct_state_rate": 0.95,
+          "resurrection_rate": 0.05
+        },
+        "v7_d01": {
+          "roi_relative_improvement_pct": 0.5167838585861122,
+          "boundary_relative_improvement_pct": 3.934539374602592,
+          "outside_worsening": -0.08043265460263882,
+          "correct_state_rate": 1.0,
+          "resurrection_rate": 0.0
+        },
+        "v7_d02": {
+          "roi_relative_improvement_pct": -0.43989748912310295,
+          "boundary_relative_improvement_pct": 3.365033996379042,
+          "outside_worsening": -0.08764952732852116,
+          "correct_state_rate": 0.975,
+          "resurrection_rate": 0.025
+        }
+      }
+    }
+  },
+  "attribution": {},
+  "artifacts": {
+    "condition_reports": "conditions/",
+    "overview": "outputs/visual_coupler_v7_dev_selection/dev_destroyed_dynamic_overview.png",
+    "dev_cache_report": "outputs/visual_coupler_v7_dev_cache/report.json",
+    "selection_contract": "research/VISUAL_COUPLER_V7_DEV_SELECTION_CONTRACT_2026-07-28.md"
+  },
+  "claim_boundary": "Dev checkpoint selection only; not sealed-Test transfer, causal rollout, general 3D memory or unconstrained Minecraft"
+}

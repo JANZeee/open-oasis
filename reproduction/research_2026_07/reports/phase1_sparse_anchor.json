@@ -1,0 +1,78 @@
+{
+  "status": "PASS_GATE1_CONFIRMATORY",
+  "date": "2026-07-24",
+  "algorithm": "single pose-indexed destroyed-state calibration anchor with State Spine lifecycle/visibility projection",
+  "single_variable": "destroyed-state memory source: online generated destroyed_now latent versus one trajectory-independent frontal calibration latent",
+  "frozen_boundary": {
+    "oasis": true,
+    "vae": true,
+    "visual_coupler_and_auxiliary_weights": true,
+    "installed_learned_parameters": 161251,
+    "under_one_million": true
+  },
+  "reference_independence": {
+    "time_aligned_test_trajectory_reference": false,
+    "test_gt_encoded_or_injected": false,
+    "background_reference_frames_in_all_four_rollouts": 0,
+    "calibration_anchors": 1,
+    "calibration_pose": "frontal initial camera pose",
+    "scope": "per-scene calibrated f02"
+  },
+  "trajectories": {
+    "right_105_center_revisit": {
+      "status": "PASS_PHASE1_TRAJECTORY",
+      "pose_error_max_deg": 1.65183883005049,
+      "online_destroyed_roi_mae": 23.381144817058857,
+      "sparse_destroyed_roi_mae": 11.92904516366812,
+      "destroyed_roi_improvement": 0.4898006382063593,
+      "destroyed_boundary_improvement": 0.3119656124081796,
+      "destroyed_outside_mae_change": 0.42328841869647604,
+      "intact_roi_relative_change": -0.00000967071114910123,
+      "online_resurrection_rate": 0.0,
+      "sparse_resurrection_rate": 0.0,
+      "report": "outputs/visual_coupler_phase1_sparse_anchor_v1/right_105_center_revisit/report.json"
+    },
+    "left_117_center_revisit": {
+      "original_status": "NO_GO_PHASE1_TRAJECTORY",
+      "original_failure_only": "pose match 6.266 degrees exceeded 5.0 degrees with 3-tick Test GT",
+      "confirmatory_status": "PASS_PHASE1_TRAJECTORY",
+      "confirmatory_pose_error_max_deg": 1.8422969824441555,
+      "online_destroyed_roi_mae": 31.930511077245075,
+      "sparse_destroyed_roi_mae": 17.905431071917217,
+      "destroyed_roi_improvement": 0.4392375672095858,
+      "destroyed_boundary_improvement": 0.28290062343293004,
+      "destroyed_outside_mae_change": 0.24691994984944543,
+      "intact_roi_relative_change": -0.00030866822860753373,
+      "online_resurrection_rate": 0.08333333333333337,
+      "sparse_resurrection_rate": 0.0,
+      "original_report": "outputs/visual_coupler_phase1_sparse_anchor_v1/left_117_center_revisit/report.json",
+      "confirmatory_report": "outputs/visual_coupler_phase1_sparse_anchor_v1/left_117_center_revisit_dense_confirm/report.json"
+    }
+  },
+  "state_spine": {
+    "all_four_rollouts_exact": true,
+    "destruction_events_per_rollout": 1,
+    "inventory_final": {"2": 1},
+    "final_state_version": 83
+  },
+  "performance": {
+    "right_online_oasis_seconds_per_frame": 1.8270855662466465,
+    "right_sparse_oasis_seconds_per_frame": 1.8461147231617192,
+    "left_online_oasis_seconds_per_frame": 1.7492298614019635,
+    "left_sparse_oasis_seconds_per_frame": 1.7113808571607216,
+    "interpretation": "per-frame differences are small and mixed in sign; sparse calibration adds one setup-time VAE/OASIS load in this prototype but no time-aligned rollout generation"
+  },
+  "retained_no_go_results": [
+    "The first invalid protocol smoke returned off-center before attack and produced no destruction; no visual score was produced.",
+    "The original left evaluation remains NO_GO because 3-tick Test GT exceeded the locked pose gate.",
+    "All four source rollout reports remain NO_GO under older same-source checks for endpoint threshold, edge residual, or compressed-video intact comparison; Phase-1 status is determined by the separately preregistered independent-GT gates."
+  ],
+  "conclusion": "In the fixed f02 scene, a single trajectory-independent destroyed-state calibration anchor improved destroyed-state agreement over online-only non-oracle memory on both right and left camera trajectories without changing intact-state output materially.",
+  "limitations": [
+    "same scene, dirt target, seed and frontal calibration pose",
+    "left PASS is a post-hoc dense-GT confirmation and does not erase the original NO_GO",
+    "counterfactual RGB-difference masks are not native instance masks",
+    "background is smoother but still locally blurry and brightness-shifted",
+    "not cross-scene, cross-material, reference-free, or general 3D memory"
+  ]
+}

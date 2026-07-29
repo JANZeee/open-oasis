@@ -1,0 +1,211 @@
+{
+  "status": "PASS",
+  "group_id": "it01",
+  "group": {
+    "group_id": "it01",
+    "role": "independent_test_gt",
+    "arena_variant": 0,
+    "target_block_id": "minecraft:dirt",
+    "target_block_pos": [
+      5,
+      -59,
+      32
+    ],
+    "camera_variant": 3,
+    "revisit_yaw_offset_deg": 12.0,
+    "revisit_pitch_offset_deg": 4.0,
+    "session_namespace": "independent_test_gt_v1",
+    "status": "RUNNING",
+    "attempts": [
+      {
+        "status": "FAIL",
+        "warmup_ticks": 40,
+        "report_archive": "outputs/minecraft_independent_test_gt_v1/failed_attempts/it01_warmup40_report.json",
+        "reason": "pre-event horizon/chunk render mismatch at tick 12"
+      }
+    ],
+    "warmup_ticks": 80
+  },
+  "source_sessions": {
+    "break_revisit": "minecraft_recorder_mod/run/oasis_recorder/sessions/independent_test_gt_v1/session_20260724T020056.250Z",
+    "no_attack_revisit": "minecraft_recorder_mod/run/oasis_recorder/sessions/independent_test_gt_v1/session_20260724T020125.336Z",
+    "attack_miss": "minecraft_recorder_mod/run/oasis_recorder/sessions/independent_test_gt_v1/session_20260724T020154.567Z"
+  },
+  "phase_policy": {
+    "destroy_tick": 54,
+    "first_fully_out_tick": 104,
+    "scripted_return_end_tick": 188,
+    "stable_revisit_start_tick": 194,
+    "unstable_handling": "retain raw frames; exclude destroy-through-return from stable state loss"
+  },
+  "validation_policy": {
+    "stable_mask_fraction_range": [
+      0.001,
+      0.2
+    ],
+    "mask_temporal_iou_min": 0.85,
+    "stable_revisit_observations_min": 12,
+    "rgb_drop_max_per_episode": 0,
+    "bbox_min_margin_px": 0,
+    "bbox_temporal_exact": false
+  },
+  "metrics": {
+    "rgb_per_episode": 79,
+    "rgb_drop_counts_raw": {
+      "break_revisit": 0,
+      "no_attack_revisit": 0,
+      "attack_miss": 0
+    },
+    "pre_event_mean_mae": 0.0016435185185185183,
+    "pre_event_high_amplitude_fraction_max": 0.0,
+    "fully_out_mean_mae": 0.0024282910628019324,
+    "fully_out_high_amplitude_fraction_max": 0.0,
+    "no_attack_vs_attack_miss_mean_mae": 0.0008372524027191748,
+    "stable_revisit_mean_mae": 2.5011906828703703,
+    "stable_to_pre_event_mae_ratio": 1521.8512323943662,
+    "stable_revisit_observations": 15,
+    "stable_revisit_ticks": [
+      195,
+      198,
+      201,
+      204,
+      207,
+      210,
+      213,
+      216,
+      219,
+      222,
+      225,
+      228,
+      231,
+      234,
+      237
+    ],
+    "final_target_view_angle_deg": 12.619425193389679,
+    "mask_fraction_mean": 0.03500868055555555,
+    "mask_fraction_range": [
+      0.03500868055555555,
+      0.03500868055555555
+    ],
+    "mask_temporal_iou_mean": 1.0,
+    "mask_bbox_range": [
+      [
+        211,
+        118,
+        305,
+        208
+      ],
+      [
+        211,
+        118,
+        305,
+        208
+      ],
+      [
+        211,
+        118,
+        305,
+        208
+      ],
+      [
+        211,
+        118,
+        305,
+        208
+      ],
+      [
+        211,
+        118,
+        305,
+        208
+      ],
+      [
+        211,
+        118,
+        305,
+        208
+      ],
+      [
+        211,
+        118,
+        305,
+        208
+      ],
+      [
+        211,
+        118,
+        305,
+        208
+      ],
+      [
+        211,
+        118,
+        305,
+        208
+      ],
+      [
+        211,
+        118,
+        305,
+        208
+      ],
+      [
+        211,
+        118,
+        305,
+        208
+      ],
+      [
+        211,
+        118,
+        305,
+        208
+      ],
+      [
+        211,
+        118,
+        305,
+        208
+      ],
+      [
+        211,
+        118,
+        305,
+        208
+      ],
+      [
+        211,
+        118,
+        305,
+        208
+      ]
+    ],
+    "mask_bbox_margin_min_px": 118,
+    "initial_scene_fingerprint_sha256": null,
+    "arena_context_fingerprint_sha256": null,
+    "rgb_sequence_sha256": {
+      "break_revisit": "b4d7ca0fb9ad6ebac30e6dd17d391817ddbbb7f39a4f6b7ca93cb33126704be0",
+      "no_attack_revisit": "2921da9a59b8f7265945392ab42b0bbfb1e1c3e4af83bbc00a31ad67ff70d2c8",
+      "attack_miss": "13807613947fb8e4029c1b0ecaa22385ff6b049fa29ce7a9c9c9778d067eaf23"
+    }
+  },
+  "checks": {
+    "complete_pass_triplet": true,
+    "rgb_drop_contract": true,
+    "manifest_identity_exact": true,
+    "scene_fingerprint_triplet_exact": true,
+    "rgb_tick_schedule_exact": true,
+    "camera_sequence_exact": true,
+    "player_sequence_exact": true,
+    "exit_revisit_protocol_present": true,
+    "final_target_is_spatially_offset": true,
+    "pre_event_visual_match": true,
+    "fully_out_visual_match": true,
+    "negative_action_visual_match": true,
+    "stable_revisit_state_contrast": true,
+    "stable_revisit_states_correct": true,
+    "counterfactual_mask_nonempty_bounded": true,
+    "counterfactual_mask_temporally_stable": true,
+    "counterfactual_bbox_contract": true
+  }
+}

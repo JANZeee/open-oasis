@@ -1,0 +1,1786 @@
+{
+  "status": "NO_GO_V9_STAGE9A_CANONICAL_ANCHOR_AUDIT",
+  "protocol": "research/VISUAL_COUPLER_V9_STAGE9A_CANONICAL_ANCHOR_AUDIT_2026-07-29.md",
+  "parent": "outputs/visual_coupler_v8_stage8b_recursive_predicted_residual/report.json",
+  "scope": "six Train scenes; shared left/right tick268 oracle anchor; no training",
+  "configuration": {
+    "canonical_size": 12,
+    "anchor_tick": 268,
+    "evaluation_ticks": [
+      270,
+      272,
+      274
+    ],
+    "direction_shared_memory": true,
+    "oracle_memory_inference_prohibited": true
+  },
+  "rows": [
+    {
+      "scene_id": "v7_t00",
+      "direction": "left",
+      "tick": 270,
+      "pair_id": "v7_t00_left_tick270",
+      "anchor_pair_id": "v7_t00_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.08026821166276932,
+          "support_cosine": 0.21734610199928284,
+          "teacher_roi_mae": 10.802289310188243,
+          "teacher_boundary_mae": 4.161529365392195,
+          "outside_change_vs_sparse": 0.49961805555555555,
+          "maximum_inside": 1.8354893922805786,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.05423464626073837,
+          "support_cosine": 0.3640184998512268,
+          "teacher_roi_mae": 10.896466314398943,
+          "teacher_boundary_mae": 3.0447378793851003,
+          "outside_change_vs_sparse": 0.3134548611111111,
+          "maximum_inside": 1.8131332397460938,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.05423464626073837,
+          "support_cosine": 0.3640184998512268,
+          "teacher_roi_mae": 10.896466314398943,
+          "teacher_boundary_mae": 3.0447378793851003,
+          "outside_change_vs_sparse": 0.3134548611111111,
+          "maximum_inside": 1.8131332397460938,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.045228831470012665,
+          "support_cosine": 0.36727824807167053,
+          "teacher_roi_mae": 10.138842805688574,
+          "teacher_boundary_mae": 2.373039022467481,
+          "outside_change_vs_sparse": 0.21177662037037037,
+          "maximum_inside": 1.6027922630310059,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t00",
+      "direction": "left",
+      "tick": 272,
+      "pair_id": "v7_t00_left_tick272",
+      "anchor_pair_id": "v7_t00_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.10123896598815918,
+          "support_cosine": 0.12097498774528503,
+          "teacher_roi_mae": 10.012726428239665,
+          "teacher_boundary_mae": 4.374519140673802,
+          "outside_change_vs_sparse": 0.39865150035511365,
+          "maximum_inside": 1.8354893922805786,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.06112965568900108,
+          "support_cosine": 0.31763511896133423,
+          "teacher_roi_mae": 10.941074953553182,
+          "teacher_boundary_mae": 2.7898501592887186,
+          "outside_change_vs_sparse": 0.24276515891335226,
+          "maximum_inside": 1.8008311986923218,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.06202302873134613,
+          "support_cosine": 0.3150101602077484,
+          "teacher_roi_mae": 10.944139717835577,
+          "teacher_boundary_mae": 2.7452213384416773,
+          "outside_change_vs_sparse": 0.2420643865411932,
+          "maximum_inside": 1.8054448366165161,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.055055513978004456,
+          "support_cosine": 0.31452417373657227,
+          "teacher_roi_mae": 10.395137598699488,
+          "teacher_boundary_mae": 2.1620234026881273,
+          "outside_change_vs_sparse": 0.17554923872514205,
+          "maximum_inside": 1.6174755096435547,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t00",
+      "direction": "left",
+      "tick": 274,
+      "pair_id": "v7_t00_left_tick274",
+      "anchor_pair_id": "v7_t00_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.07536305487155914,
+          "support_cosine": 0.11801905930042267,
+          "teacher_roi_mae": 8.813307621308017,
+          "teacher_boundary_mae": 4.544575457679506,
+          "outside_change_vs_sparse": 0.38349537037037035,
+          "maximum_inside": 1.8354893922805786,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.0516461618244648,
+          "support_cosine": 0.28612372279167175,
+          "teacher_roi_mae": 10.962561376079968,
+          "teacher_boundary_mae": 3.0568164932131587,
+          "outside_change_vs_sparse": 0.19671875,
+          "maximum_inside": 1.7919323444366455,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.053091686218976974,
+          "support_cosine": 0.2854894697666168,
+          "teacher_roi_mae": 11.05331085493269,
+          "teacher_boundary_mae": 3.0124352251113127,
+          "outside_change_vs_sparse": 0.18945987277560764,
+          "maximum_inside": 1.796488642692566,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.0460619255900383,
+          "support_cosine": 0.2932611107826233,
+          "teacher_roi_mae": 10.40740688416717,
+          "teacher_boundary_mae": 2.331373707203994,
+          "outside_change_vs_sparse": 0.1540316320348669,
+          "maximum_inside": 1.6268293857574463,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t00",
+      "direction": "right",
+      "tick": 270,
+      "pair_id": "v7_t00_right_tick270",
+      "anchor_pair_id": "v7_t00_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.0842902734875679,
+          "support_cosine": 0.25258204340934753,
+          "teacher_roi_mae": 11.187029212068682,
+          "teacher_boundary_mae": 4.1474634396310455,
+          "outside_change_vs_sparse": 0.48603782371238424,
+          "maximum_inside": 1.7995914220809937,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.06073043867945671,
+          "support_cosine": 0.3694521188735962,
+          "teacher_roi_mae": 11.447416212646525,
+          "teacher_boundary_mae": 3.098637239347235,
+          "outside_change_vs_sparse": 0.303092199254919,
+          "maximum_inside": 1.7725934982299805,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.06073043867945671,
+          "support_cosine": 0.3694521188735962,
+          "teacher_roi_mae": 11.447416212646525,
+          "teacher_boundary_mae": 3.098637239347235,
+          "outside_change_vs_sparse": 0.303092199254919,
+          "maximum_inside": 1.7725934982299805,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.05585306137800217,
+          "support_cosine": 0.3479081988334656,
+          "teacher_roi_mae": 10.643414902179297,
+          "teacher_boundary_mae": 2.4217613647561986,
+          "outside_change_vs_sparse": 0.2096373607494213,
+          "maximum_inside": 1.605205774307251,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t00",
+      "direction": "right",
+      "tick": 272,
+      "pair_id": "v7_t00_right_tick272",
+      "anchor_pair_id": "v7_t00_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.10851646959781647,
+          "support_cosine": 0.16000135242938995,
+          "teacher_roi_mae": 10.884562726491358,
+          "teacher_boundary_mae": 4.513993003498251,
+          "outside_change_vs_sparse": 0.5303427734375,
+          "maximum_inside": 1.7995914220809937,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.07435882091522217,
+          "support_cosine": 0.295437216758728,
+          "teacher_roi_mae": 12.200767166883479,
+          "teacher_boundary_mae": 3.2753899742836916,
+          "outside_change_vs_sparse": 0.25425377308238634,
+          "maximum_inside": 1.7599765062332153,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.07488306611776352,
+          "support_cosine": 0.2954203188419342,
+          "teacher_roi_mae": 12.157931988710278,
+          "teacher_boundary_mae": 3.282636351095286,
+          "outside_change_vs_sparse": 0.2515208407315341,
+          "maximum_inside": 1.76999032497406,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.07089383900165558,
+          "support_cosine": 0.28178277611732483,
+          "teacher_roi_mae": 11.507341368937,
+          "teacher_boundary_mae": 2.1525627160378145,
+          "outside_change_vs_sparse": 0.17896969327059659,
+          "maximum_inside": 1.6159371137619019,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t00",
+      "direction": "right",
+      "tick": 274,
+      "pair_id": "v7_t00_right_tick274",
+      "anchor_pair_id": "v7_t00_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.0742785781621933,
+          "support_cosine": 0.13895711302757263,
+          "teacher_roi_mae": 9.111379110190763,
+          "teacher_boundary_mae": 4.561527702702703,
+          "outside_change_vs_sparse": 0.36874229148582177,
+          "maximum_inside": 1.7995914220809937,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.05215977877378464,
+          "support_cosine": 0.3049948215484619,
+          "teacher_roi_mae": 11.734470695281125,
+          "teacher_boundary_mae": 2.9344864864864864,
+          "outside_change_vs_sparse": 0.18175541630497685,
+          "maximum_inside": 1.7528789043426514,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.05384691059589386,
+          "support_cosine": 0.30147334933280945,
+          "teacher_roi_mae": 11.888253012048192,
+          "teacher_boundary_mae": 3.1278557432432432,
+          "outside_change_vs_sparse": 0.18169366907190393,
+          "maximum_inside": 1.7628495693206787,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.04959492385387421,
+          "support_cosine": 0.290374755859375,
+          "teacher_roi_mae": 10.9570281124498,
+          "teacher_boundary_mae": 2.2825081081081082,
+          "outside_change_vs_sparse": 0.14469328703703704,
+          "maximum_inside": 1.623968482017517,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "left",
+      "tick": 270,
+      "pair_id": "v7_t01_left_tick270",
+      "anchor_pair_id": "v7_t01_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.1201050728559494,
+          "support_cosine": 0.17125560343265533,
+          "teacher_roi_mae": 11.9904572740113,
+          "teacher_boundary_mae": 4.478949968357839,
+          "outside_change_vs_sparse": 0.2947295158140121,
+          "maximum_inside": 2.5,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.07531347870826721,
+          "support_cosine": 0.37779584527015686,
+          "teacher_roi_mae": 12.418015830979284,
+          "teacher_boundary_mae": 2.291179621438574,
+          "outside_change_vs_sparse": 0.21554602838331655,
+          "maximum_inside": 2.4270641803741455,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.07531347870826721,
+          "support_cosine": 0.37779584527015686,
+          "teacher_roi_mae": 12.418015830979284,
+          "teacher_boundary_mae": 2.291179621438574,
+          "outside_change_vs_sparse": 0.21554602838331655,
+          "maximum_inside": 2.4270641803741455,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.049698103219270706,
+          "support_cosine": 0.38989508152008057,
+          "teacher_roi_mae": 10.919648216807909,
+          "teacher_boundary_mae": 1.8198416545483924,
+          "outside_change_vs_sparse": 0.13224798387096776,
+          "maximum_inside": 1.57722806930542,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "left",
+      "tick": 272,
+      "pair_id": "v7_t01_left_tick272",
+      "anchor_pair_id": "v7_t01_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.09672505408525467,
+          "support_cosine": 0.11865932494401932,
+          "teacher_roi_mae": 9.143903710154106,
+          "teacher_boundary_mae": 3.736866386072049,
+          "outside_change_vs_sparse": 0.24999832645539313,
+          "maximum_inside": 1.8968939781188965,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.06141599267721176,
+          "support_cosine": 0.3531850576400757,
+          "teacher_roi_mae": 11.706425150411652,
+          "teacher_boundary_mae": 2.4768334360468374,
+          "outside_change_vs_sparse": 0.18352991903981855,
+          "maximum_inside": 2.0588977336883545,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.061746109277009964,
+          "support_cosine": 0.3607504963874817,
+          "teacher_roi_mae": 11.91513616212793,
+          "teacher_boundary_mae": 2.4654414287915287,
+          "outside_change_vs_sparse": 0.1867741935483871,
+          "maximum_inside": 2.0139753818511963,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.047649916261434555,
+          "support_cosine": 0.4086289703845978,
+          "teacher_roi_mae": 11.164661177960735,
+          "teacher_boundary_mae": 1.797355594150933,
+          "outside_change_vs_sparse": 0.1384963103263609,
+          "maximum_inside": 1.5844098329544067,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "left",
+      "tick": 274,
+      "pair_id": "v7_t01_left_tick274",
+      "anchor_pair_id": "v7_t01_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.08662550151348114,
+          "support_cosine": 0.04443465545773506,
+          "teacher_roi_mae": 7.5926263086026395,
+          "teacher_boundary_mae": 3.050429156421753,
+          "outside_change_vs_sparse": 0.15094563484191895,
+          "maximum_inside": 1.8128658533096313,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.06610427051782608,
+          "support_cosine": 0.3895029127597809,
+          "teacher_roi_mae": 11.888408732077833,
+          "teacher_boundary_mae": 2.0564843524009255,
+          "outside_change_vs_sparse": 0.1598893165588379,
+          "maximum_inside": 1.9330942630767822,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.06544326990842819,
+          "support_cosine": 0.4024839699268341,
+          "teacher_roi_mae": 11.899863450159309,
+          "teacher_boundary_mae": 2.0135569587069715,
+          "outside_change_vs_sparse": 0.161435546875,
+          "maximum_inside": 2.0892019271850586,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.053241945803165436,
+          "support_cosine": 0.436966210603714,
+          "teacher_roi_mae": 11.17326627930132,
+          "teacher_boundary_mae": 1.467303094265259,
+          "outside_change_vs_sparse": 0.1168994140625,
+          "maximum_inside": 1.586969017982483,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "right",
+      "tick": 270,
+      "pair_id": "v7_t01_right_tick270",
+      "anchor_pair_id": "v7_t01_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.10790272057056427,
+          "support_cosine": 0.17710770666599274,
+          "teacher_roi_mae": 11.016108617016295,
+          "teacher_boundary_mae": 3.756282788471807,
+          "outside_change_vs_sparse": 0.2992422583795363,
+          "maximum_inside": 2.5,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.05661708861589432,
+          "support_cosine": 0.478595107793808,
+          "teacher_roi_mae": 11.700255490260348,
+          "teacher_boundary_mae": 2.6747650576676634,
+          "outside_change_vs_sparse": 0.1963272980720766,
+          "maximum_inside": 2.4242541790008545,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.05661708861589432,
+          "support_cosine": 0.478595107793808,
+          "teacher_roi_mae": 11.700255490260348,
+          "teacher_boundary_mae": 2.6747650576676634,
+          "outside_change_vs_sparse": 0.1963272980720766,
+          "maximum_inside": 2.4242541790008545,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.04455023258924484,
+          "support_cosine": 0.39984652400016785,
+          "teacher_roi_mae": 10.824873571829931,
+          "teacher_boundary_mae": 2.1971200375106794,
+          "outside_change_vs_sparse": 0.12715389128654234,
+          "maximum_inside": 1.5828592777252197,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "right",
+      "tick": 272,
+      "pair_id": "v7_t01_right_tick272",
+      "anchor_pair_id": "v7_t01_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.08464911580085754,
+          "support_cosine": 0.09386440366506577,
+          "teacher_roi_mae": 7.981679056534508,
+          "teacher_boundary_mae": 2.799840920767607,
+          "outside_change_vs_sparse": 0.2571522177419355,
+          "maximum_inside": 2.0125672817230225,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.04416041821241379,
+          "support_cosine": 0.42418980598449707,
+          "teacher_roi_mae": 10.741067331392909,
+          "teacher_boundary_mae": 1.8960231059764496,
+          "outside_change_vs_sparse": 0.18086693548387098,
+          "maximum_inside": 2.0343832969665527,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.045729029923677444,
+          "support_cosine": 0.4275037348270416,
+          "teacher_roi_mae": 11.003217104573107,
+          "teacher_boundary_mae": 2.0114605608475893,
+          "outside_change_vs_sparse": 0.18283770161290322,
+          "maximum_inside": 1.9808647632598877,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.03343446925282478,
+          "support_cosine": 0.4538643956184387,
+          "teacher_roi_mae": 10.190407357877072,
+          "teacher_boundary_mae": 1.4469191308181515,
+          "outside_change_vs_sparse": 0.12232527209866431,
+          "maximum_inside": 1.5221409797668457,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "right",
+      "tick": 274,
+      "pair_id": "v7_t01_right_tick274",
+      "anchor_pair_id": "v7_t01_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.08477208018302917,
+          "support_cosine": 0.020363282412290573,
+          "teacher_roi_mae": 7.411191662890802,
+          "teacher_boundary_mae": 2.963425767431245,
+          "outside_change_vs_sparse": 0.166328125,
+          "maximum_inside": 1.9449626207351685,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.057934097945690155,
+          "support_cosine": 0.41518375277519226,
+          "teacher_roi_mae": 11.143709114465338,
+          "teacher_boundary_mae": 2.026931416181673,
+          "outside_change_vs_sparse": 0.18014972686767577,
+          "maximum_inside": 1.9288601875305176,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.05678994953632355,
+          "support_cosine": 0.4399440586566925,
+          "teacher_roi_mae": 11.116975992580427,
+          "teacher_boundary_mae": 2.0762104337840923,
+          "outside_change_vs_sparse": 0.17291339874267578,
+          "maximum_inside": 2.064100980758667,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.0466085746884346,
+          "support_cosine": 0.45447447896003723,
+          "teacher_roi_mae": 10.936037147428635,
+          "teacher_boundary_mae": 1.849100309896725,
+          "outside_change_vs_sparse": 0.12499836921691894,
+          "maximum_inside": 1.5765897035598755,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "left",
+      "tick": 270,
+      "pair_id": "v7_t02_left_tick270",
+      "anchor_pair_id": "v7_t02_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.10517823696136475,
+          "support_cosine": 0.3312879204750061,
+          "teacher_roi_mae": 10.677524752475248,
+          "teacher_boundary_mae": 5.793700040150381,
+          "outside_change_vs_sparse": 0.34465083369502314,
+          "maximum_inside": 2.0513038635253906,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.051215894520282745,
+          "support_cosine": 0.5959725379943848,
+          "teacher_roi_mae": 9.763564356435644,
+          "teacher_boundary_mae": 3.244552323247071,
+          "outside_change_vs_sparse": 0.180345300745081,
+          "maximum_inside": 1.9313122034072876,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.051215894520282745,
+          "support_cosine": 0.5959725379943848,
+          "teacher_roi_mae": 9.763564356435644,
+          "teacher_boundary_mae": 3.244552323247071,
+          "outside_change_vs_sparse": 0.180345300745081,
+          "maximum_inside": 1.9313122034072876,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.042966410517692566,
+          "support_cosine": 0.6172617673873901,
+          "teacher_roi_mae": 9.448811881188119,
+          "teacher_boundary_mae": 3.0110473432310108,
+          "outside_change_vs_sparse": 0.15993055555555555,
+          "maximum_inside": 1.5798133611679077,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "left",
+      "tick": 272,
+      "pair_id": "v7_t02_left_tick272",
+      "anchor_pair_id": "v7_t02_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.13719284534454346,
+          "support_cosine": 0.12626923620700836,
+          "teacher_roi_mae": 10.542682926829269,
+          "teacher_boundary_mae": 7.058339245311961,
+          "outside_change_vs_sparse": 0.3703409090909091,
+          "maximum_inside": 2.0513038635253906,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.07808106392621994,
+          "support_cosine": 0.24644866585731506,
+          "teacher_roi_mae": 13.692359892717441,
+          "teacher_boundary_mae": 4.193209952736128,
+          "outside_change_vs_sparse": 0.20708143199573864,
+          "maximum_inside": 1.5821938514709473,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.0766061469912529,
+          "support_cosine": 0.28185975551605225,
+          "teacher_roi_mae": 13.857032688104004,
+          "teacher_boundary_mae": 3.9015991103271084,
+          "outside_change_vs_sparse": 0.21063068181818181,
+          "maximum_inside": 1.697128176689148,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.07753021270036697,
+          "support_cosine": 0.14827843010425568,
+          "teacher_roi_mae": 13.223884031293142,
+          "teacher_boundary_mae": 3.2135214940368906,
+          "outside_change_vs_sparse": 0.14930492054332387,
+          "maximum_inside": 1.593469262123108,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "left",
+      "tick": 274,
+      "pair_id": "v7_t02_left_tick274",
+      "anchor_pair_id": "v7_t02_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.0987878143787384,
+          "support_cosine": 0.11364283412694931,
+          "teacher_roi_mae": 10.17840058719633,
+          "teacher_boundary_mae": 6.9069988416259,
+          "outside_change_vs_sparse": 0.295,
+          "maximum_inside": 1.8855650424957275,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.06662189960479736,
+          "support_cosine": 0.21512819826602936,
+          "teacher_roi_mae": 14.218311345748637,
+          "teacher_boundary_mae": 4.284214294236965,
+          "outside_change_vs_sparse": 0.1515914351851852,
+          "maximum_inside": 1.5473095178604126,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.07033613324165344,
+          "support_cosine": 0.22279465198516846,
+          "teacher_roi_mae": 14.358865657535944,
+          "teacher_boundary_mae": 4.293083562025216,
+          "outside_change_vs_sparse": 0.15500965259693286,
+          "maximum_inside": 1.6605894565582275,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.06484289467334747,
+          "support_cosine": 0.1564239114522934,
+          "teacher_roi_mae": 13.965336630825483,
+          "teacher_boundary_mae": 3.547428707791433,
+          "outside_change_vs_sparse": 0.13814814814814816,
+          "maximum_inside": 1.5958225727081299,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "right",
+      "tick": 270,
+      "pair_id": "v7_t02_right_tick270",
+      "anchor_pair_id": "v7_t02_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.12078475952148438,
+          "support_cosine": 0.06119566783308983,
+          "teacher_roi_mae": 13.63463203727193,
+          "teacher_boundary_mae": 6.531364880952381,
+          "outside_change_vs_sparse": 0.3227797218605324,
+          "maximum_inside": 2.079571485519409,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.05997500941157341,
+          "support_cosine": 0.37877869606018066,
+          "teacher_roi_mae": 13.547597631476242,
+          "teacher_boundary_mae": 4.574514285714286,
+          "outside_change_vs_sparse": 0.23875578703703704,
+          "maximum_inside": 1.9143710136413574,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.05997500941157341,
+          "support_cosine": 0.37877869606018066,
+          "teacher_roi_mae": 13.547597631476242,
+          "teacher_boundary_mae": 4.574514285714286,
+          "outside_change_vs_sparse": 0.23875578703703704,
+          "maximum_inside": 1.9143710136413574,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.05607166513800621,
+          "support_cosine": 0.25826168060302734,
+          "teacher_roi_mae": 12.62191433310567,
+          "teacher_boundary_mae": 4.294755952380952,
+          "outside_change_vs_sparse": 0.1699170600043403,
+          "maximum_inside": 1.584169626235962,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "right",
+      "tick": 272,
+      "pair_id": "v7_t02_right_tick272",
+      "anchor_pair_id": "v7_t02_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.13268959522247314,
+          "support_cosine": -0.06152624264359474,
+          "teacher_roi_mae": 12.561677496439527,
+          "teacher_boundary_mae": 5.721331892743846,
+          "outside_change_vs_sparse": 0.30141141874296173,
+          "maximum_inside": 2.079571485519409,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.06509508192539215,
+          "support_cosine": 0.20335915684700012,
+          "teacher_roi_mae": 13.977614380203768,
+          "teacher_boundary_mae": 3.554417703188371,
+          "outside_change_vs_sparse": 0.20153905370213965,
+          "maximum_inside": 1.8937513828277588,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.06712748110294342,
+          "support_cosine": 0.2493390142917633,
+          "teacher_roi_mae": 14.014425052037685,
+          "teacher_boundary_mae": 3.5776814038469262,
+          "outside_change_vs_sparse": 0.2098854958474099,
+          "maximum_inside": 1.9785289764404297,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.05939486622810364,
+          "support_cosine": 0.15349699556827545,
+          "teacher_roi_mae": 13.066828200317703,
+          "teacher_boundary_mae": 2.8320819153314862,
+          "outside_change_vs_sparse": 0.147865990990991,
+          "maximum_inside": 1.590993046760559,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "right",
+      "tick": 274,
+      "pair_id": "v7_t02_right_tick274",
+      "anchor_pair_id": "v7_t02_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.11293836683034897,
+          "support_cosine": -0.10744944214820862,
+          "teacher_roi_mae": 11.517702132936508,
+          "teacher_boundary_mae": 5.81821289266742,
+          "outside_change_vs_sparse": 0.2816280788845486,
+          "maximum_inside": 2.079571485519409,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.05968927592039108,
+          "support_cosine": 0.15656523406505585,
+          "teacher_roi_mae": 14.349245557598039,
+          "teacher_boundary_mae": 4.355488520621575,
+          "outside_change_vs_sparse": 0.16410686351634837,
+          "maximum_inside": 1.8213920593261719,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.06370741873979568,
+          "support_cosine": 0.19002312421798706,
+          "teacher_roi_mae": 14.738211951447246,
+          "teacher_boundary_mae": 4.501819877546326,
+          "outside_change_vs_sparse": 0.17437113444010416,
+          "maximum_inside": 1.940561056137085,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.05443622171878815,
+          "support_cosine": 0.13036522269248962,
+          "teacher_roi_mae": 13.543767507002801,
+          "teacher_boundary_mae": 3.7995285115238215,
+          "outside_change_vs_sparse": 0.12907021981698497,
+          "maximum_inside": 1.5585862398147583,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "left",
+      "tick": 270,
+      "pair_id": "v7_t03_left_tick270",
+      "anchor_pair_id": "v7_t03_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.1220550537109375,
+          "support_cosine": 0.08817271143198013,
+          "teacher_roi_mae": 16.508583690987123,
+          "teacher_boundary_mae": 6.035914899303172,
+          "outside_change_vs_sparse": 0.2196,
+          "maximum_inside": 1.8545397520065308,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.06273678690195084,
+          "support_cosine": 0.36033791303634644,
+          "teacher_roi_mae": 13.425875553245708,
+          "teacher_boundary_mae": 3.9037111334002006,
+          "outside_change_vs_sparse": 0.17425333984375,
+          "maximum_inside": 1.5894725322723389,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.06273678690195084,
+          "support_cosine": 0.36033791303634644,
+          "teacher_roi_mae": 13.425875553245708,
+          "teacher_boundary_mae": 3.9037111334002006,
+          "outside_change_vs_sparse": 0.17425333984375,
+          "maximum_inside": 1.5894725322723389,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.047969698905944824,
+          "support_cosine": 0.4101463854312897,
+          "teacher_roi_mae": 13.106937785005364,
+          "teacher_boundary_mae": 3.401696454495064,
+          "outside_change_vs_sparse": 0.12485,
+          "maximum_inside": 1.0984669923782349,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "left",
+      "tick": 272,
+      "pair_id": "v7_t03_left_tick272",
+      "anchor_pair_id": "v7_t03_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.10368583351373672,
+          "support_cosine": -0.0006807241588830948,
+          "teacher_roi_mae": 13.978251501334519,
+          "teacher_boundary_mae": 5.950748752079867,
+          "outside_change_vs_sparse": 0.26481833984375,
+          "maximum_inside": 1.8545397520065308,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.04382288455963135,
+          "support_cosine": 0.292974591255188,
+          "teacher_roi_mae": 13.042011880931199,
+          "teacher_boundary_mae": 3.9199112590127565,
+          "outside_change_vs_sparse": 0.13721833984375,
+          "maximum_inside": 0.9408203959465027,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.04665425419807434,
+          "support_cosine": 0.3325445353984833,
+          "teacher_roi_mae": 13.101028460483393,
+          "teacher_boundary_mae": 3.9987798114254023,
+          "outside_change_vs_sparse": 0.150125,
+          "maximum_inside": 1.1870884895324707,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.031409792602062225,
+          "support_cosine": 0.45728233456611633,
+          "teacher_roi_mae": 12.197015402580071,
+          "teacher_boundary_mae": 3.1350154256794234,
+          "outside_change_vs_sparse": 0.107303330078125,
+          "maximum_inside": 1.0373530387878418,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "left",
+      "tick": 274,
+      "pair_id": "v7_t03_left_tick274",
+      "anchor_pair_id": "v7_t03_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.07436400651931763,
+          "support_cosine": 0.020066890865564346,
+          "teacher_roi_mae": 14.262416385409889,
+          "teacher_boundary_mae": 5.548595554559936,
+          "outside_change_vs_sparse": 0.2224885940551758,
+          "maximum_inside": 1.3230277299880981,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.0520913302898407,
+          "support_cosine": 0.22387780249118805,
+          "teacher_roi_mae": 13.84775536759922,
+          "teacher_boundary_mae": 4.110769755931046,
+          "outside_change_vs_sparse": 0.1652978515625,
+          "maximum_inside": 0.8960687518119812,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.05591234937310219,
+          "support_cosine": 0.23070648312568665,
+          "teacher_roi_mae": 14.145846464297332,
+          "teacher_boundary_mae": 4.061368372020254,
+          "outside_change_vs_sparse": 0.16863445281982423,
+          "maximum_inside": 0.9748415350914001,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.03773709386587143,
+          "support_cosine": 0.4024861752986908,
+          "teacher_roi_mae": 12.971264791395576,
+          "teacher_boundary_mae": 3.2753029527223076,
+          "outside_change_vs_sparse": 0.1221875,
+          "maximum_inside": 0.9840336441993713,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "right",
+      "tick": 270,
+      "pair_id": "v7_t03_right_tick270",
+      "anchor_pair_id": "v7_t03_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.12218873202800751,
+          "support_cosine": 0.06509403884410858,
+          "teacher_roi_mae": 14.919866946660356,
+          "teacher_boundary_mae": 6.437656349007287,
+          "outside_change_vs_sparse": 0.2274433203125,
+          "maximum_inside": 1.908219337463379,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.05045811086893082,
+          "support_cosine": 0.44638296961784363,
+          "teacher_roi_mae": 14.588878278799351,
+          "teacher_boundary_mae": 4.186785084882247,
+          "outside_change_vs_sparse": 0.16665833984375,
+          "maximum_inside": 1.5062390565872192,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.05045811086893082,
+          "support_cosine": 0.44638296961784363,
+          "teacher_roi_mae": 14.588878278799351,
+          "teacher_boundary_mae": 4.186785084882247,
+          "outside_change_vs_sparse": 0.16665833984375,
+          "maximum_inside": 1.5062390565872192,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.04184470698237419,
+          "support_cosine": 0.4087420105934143,
+          "teacher_roi_mae": 13.556878295700379,
+          "teacher_boundary_mae": 3.467384524501003,
+          "outside_change_vs_sparse": 0.113120009765625,
+          "maximum_inside": 1.0913033485412598,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "right",
+      "tick": 272,
+      "pair_id": "v7_t03_right_tick272",
+      "anchor_pair_id": "v7_t03_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.11419137567281723,
+          "support_cosine": -0.036190904676914215,
+          "teacher_roi_mae": 13.608897556248099,
+          "teacher_boundary_mae": 6.066906751799557,
+          "outside_change_vs_sparse": 0.2653477822580645,
+          "maximum_inside": 1.908219337463379,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.03972218185663223,
+          "support_cosine": 0.37981829047203064,
+          "teacher_roi_mae": 13.123037967467315,
+          "teacher_boundary_mae": 3.986378737541528,
+          "outside_change_vs_sparse": 0.12366935483870968,
+          "maximum_inside": 1.0616748332977295,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.038678400218486786,
+          "support_cosine": 0.4655742347240448,
+          "teacher_roi_mae": 12.659978099346306,
+          "teacher_boundary_mae": 3.9136030938538204,
+          "outside_change_vs_sparse": 0.14674227806829637,
+          "maximum_inside": 1.2731586694717407,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.0345764234662056,
+          "support_cosine": 0.44149115681648254,
+          "teacher_roi_mae": 12.954089388871997,
+          "teacher_boundary_mae": 3.3967700979374307,
+          "outside_change_vs_sparse": 0.11065860871345766,
+          "maximum_inside": 1.0140981674194336,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "right",
+      "tick": 274,
+      "pair_id": "v7_t03_right_tick274",
+      "anchor_pair_id": "v7_t03_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.06400357931852341,
+          "support_cosine": 0.049108393490314484,
+          "teacher_roi_mae": 12.995421844342708,
+          "teacher_boundary_mae": 5.44165889081999,
+          "outside_change_vs_sparse": 0.22251300811767577,
+          "maximum_inside": 1.606943130493164,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.04053240269422531,
+          "support_cosine": 0.3049015700817108,
+          "teacher_roi_mae": 12.219533038342053,
+          "teacher_boundary_mae": 4.134328790102,
+          "outside_change_vs_sparse": 0.13625650405883788,
+          "maximum_inside": 0.9991505146026611,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.04041958227753639,
+          "support_cosine": 0.36390626430511475,
+          "teacher_roi_mae": 12.105080424296926,
+          "teacher_boundary_mae": 4.263244166334264,
+          "outside_change_vs_sparse": 0.148115234375,
+          "maximum_inside": 1.2389575242996216,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.02791374735534191,
+          "support_cosine": 0.4976828396320343,
+          "teacher_roi_mae": 11.552540212148463,
+          "teacher_boundary_mae": 3.3181377856288106,
+          "outside_change_vs_sparse": 0.11757975578308105,
+          "maximum_inside": 1.013059139251709,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "left",
+      "tick": 270,
+      "pair_id": "v7_t04_left_tick270",
+      "anchor_pair_id": "v7_t04_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.09595254808664322,
+          "support_cosine": 0.5027539730072021,
+          "teacher_roi_mae": 4.8194832488184325,
+          "teacher_boundary_mae": 4.143957036262535,
+          "outside_change_vs_sparse": 0.6259015523976293,
+          "maximum_inside": 2.426809310913086,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.038949254900217056,
+          "support_cosine": 0.7323967218399048,
+          "teacher_roi_mae": 2.819964286300381,
+          "teacher_boundary_mae": 2.3937866100708143,
+          "outside_change_vs_sparse": 0.430114956559806,
+          "maximum_inside": 1.935248851776123,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.038949254900217056,
+          "support_cosine": 0.7323967218399048,
+          "teacher_roi_mae": 2.819964286300381,
+          "teacher_boundary_mae": 2.3937866100708143,
+          "outside_change_vs_sparse": 0.430114956559806,
+          "maximum_inside": 1.935248851776123,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.020217565819621086,
+          "support_cosine": 0.8432725667953491,
+          "teacher_roi_mae": 3.9228919481094917,
+          "teacher_boundary_mae": 2.584652248883133,
+          "outside_change_vs_sparse": 0.08917564655172414,
+          "maximum_inside": 1.4507842063903809,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "left",
+      "tick": 272,
+      "pair_id": "v7_t04_left_tick272",
+      "anchor_pair_id": "v7_t04_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.13881559669971466,
+          "support_cosine": 0.20827215909957886,
+          "teacher_roi_mae": 13.506954426507445,
+          "teacher_boundary_mae": 4.042803293324075,
+          "outside_change_vs_sparse": 0.5126067653623949,
+          "maximum_inside": 2.426809310913086,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.07904180884361267,
+          "support_cosine": 0.38802123069763184,
+          "teacher_roi_mae": 12.188560786156568,
+          "teacher_boundary_mae": 2.5063650447004266,
+          "outside_change_vs_sparse": 0.37106617647058826,
+          "maximum_inside": 1.8400450944900513,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.08080263435840607,
+          "support_cosine": 0.38619470596313477,
+          "teacher_roi_mae": 12.076123212442871,
+          "teacher_boundary_mae": 2.484227948926198,
+          "outside_change_vs_sparse": 0.4007895795036765,
+          "maximum_inside": 1.8149425983428955,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.0645088478922844,
+          "support_cosine": 0.3836512565612793,
+          "teacher_roi_mae": 13.30094883348076,
+          "teacher_boundary_mae": 2.948087096084218,
+          "outside_change_vs_sparse": 0.15212010487788866,
+          "maximum_inside": 1.4929988384246826,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "left",
+      "tick": 274,
+      "pair_id": "v7_t04_left_tick274",
+      "anchor_pair_id": "v7_t04_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.14690451323986053,
+          "support_cosine": 0.1379208117723465,
+          "teacher_roi_mae": 13.968228752978554,
+          "teacher_boundary_mae": 3.9117716316479787,
+          "outside_change_vs_sparse": 0.493919790572479,
+          "maximum_inside": 2.426809310913086,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.06648813933134079,
+          "support_cosine": 0.4277490973472595,
+          "teacher_roi_mae": 11.815196832803812,
+          "teacher_boundary_mae": 2.324846418192573,
+          "outside_change_vs_sparse": 0.32212010487788867,
+          "maximum_inside": 1.777875304222107,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.06862623244524002,
+          "support_cosine": 0.4164952039718628,
+          "teacher_roi_mae": 11.798200456711676,
+          "teacher_boundary_mae": 2.415457675393478,
+          "outside_change_vs_sparse": 0.33832109210871847,
+          "maximum_inside": 1.8151862621307373,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.05915694311261177,
+          "support_cosine": 0.39543619751930237,
+          "teacher_roi_mae": 12.942176330420969,
+          "teacher_boundary_mae": 2.365222922667421,
+          "outside_change_vs_sparse": 0.14568451697085083,
+          "maximum_inside": 1.468818187713623,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "right",
+      "tick": 270,
+      "pair_id": "v7_t04_right_tick270",
+      "anchor_pair_id": "v7_t04_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.11013752222061157,
+          "support_cosine": 0.5210752487182617,
+          "teacher_roi_mae": 5.224560661048324,
+          "teacher_boundary_mae": 3.715252586126194,
+          "outside_change_vs_sparse": 0.48416121773097825,
+          "maximum_inside": 2.447007179260254,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.037252698093652725,
+          "support_cosine": 0.8087281584739685,
+          "teacher_roi_mae": 2.4958430761236685,
+          "teacher_boundary_mae": 2.530393930794795,
+          "outside_change_vs_sparse": 0.25125,
+          "maximum_inside": 2.1724884510040283,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.037252698093652725,
+          "support_cosine": 0.8087281584739685,
+          "teacher_roi_mae": 2.4958430761236685,
+          "teacher_boundary_mae": 2.530393930794795,
+          "outside_change_vs_sparse": 0.25125,
+          "maximum_inside": 2.1724884510040283,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.055654264986515045,
+          "support_cosine": 0.69346022605896,
+          "teacher_roi_mae": 3.9637568199532347,
+          "teacher_boundary_mae": 2.5903703367815014,
+          "outside_change_vs_sparse": 0.08494202721637228,
+          "maximum_inside": 1.54075288772583,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "right",
+      "tick": 272,
+      "pair_id": "v7_t04_right_tick272",
+      "anchor_pair_id": "v7_t04_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.13185308873653412,
+          "support_cosine": 0.23578663170337677,
+          "teacher_roi_mae": 13.468956734283626,
+          "teacher_boundary_mae": 3.8287246604999017,
+          "outside_change_vs_sparse": 0.3532933756510417,
+          "maximum_inside": 2.298982858657837,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.08832129091024399,
+          "support_cosine": 0.3896917998790741,
+          "teacher_roi_mae": 12.613108781067252,
+          "teacher_boundary_mae": 3.0637508302991536,
+          "outside_change_vs_sparse": 0.2531319580078125,
+          "maximum_inside": 1.7263327836990356,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.09039583802223206,
+          "support_cosine": 0.38726547360420227,
+          "teacher_roi_mae": 12.713597633406433,
+          "teacher_boundary_mae": 3.0591745750098407,
+          "outside_change_vs_sparse": 0.2698923543294271,
+          "maximum_inside": 1.71974515914917,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.07116343826055527,
+          "support_cosine": 0.40177294611930847,
+          "teacher_roi_mae": 12.962182474415204,
+          "teacher_boundary_mae": 2.541691396255658,
+          "outside_change_vs_sparse": 0.1365920206705729,
+          "maximum_inside": 1.4565752744674683,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "right",
+      "tick": 274,
+      "pair_id": "v7_t04_right_tick274",
+      "anchor_pair_id": "v7_t04_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.13724999129772186,
+          "support_cosine": 0.14500871300697327,
+          "teacher_roi_mae": 13.897614157054827,
+          "teacher_boundary_mae": 3.746373276189271,
+          "outside_change_vs_sparse": 0.3820693277310924,
+          "maximum_inside": 2.298982858657837,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.07071133702993393,
+          "support_cosine": 0.43113934993743896,
+          "teacher_roi_mae": 12.538683540053722,
+          "teacher_boundary_mae": 2.6613190315030364,
+          "outside_change_vs_sparse": 0.23332632369353992,
+          "maximum_inside": 1.6421306133270264,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.0766400620341301,
+          "support_cosine": 0.4284743666648865,
+          "teacher_roi_mae": 12.691104439879918,
+          "teacher_boundary_mae": 2.7161099206098176,
+          "outside_change_vs_sparse": 0.24769609210871849,
+          "maximum_inside": 2.05757999420166,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.06404229998588562,
+          "support_cosine": 0.38676121830940247,
+          "teacher_roi_mae": 12.997102869726655,
+          "teacher_boundary_mae": 2.747081580528846,
+          "outside_change_vs_sparse": 0.12825979024422268,
+          "maximum_inside": 1.4594752788543701,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "left",
+      "tick": 270,
+      "pair_id": "v7_t05_left_tick270",
+      "anchor_pair_id": "v7_t05_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.04943501204252243,
+          "support_cosine": 0.6171025037765503,
+          "teacher_roi_mae": 4.11981094176081,
+          "teacher_boundary_mae": 3.4113103319133,
+          "outside_change_vs_sparse": 0.3408260869565217,
+          "maximum_inside": 1.8128926753997803,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.012169099412858486,
+          "support_cosine": 0.8912118673324585,
+          "teacher_roi_mae": 2.5181576459226074,
+          "teacher_boundary_mae": 2.229077853623426,
+          "outside_change_vs_sparse": 0.23322826086956522,
+          "maximum_inside": 1.7768449783325195,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.012169099412858486,
+          "support_cosine": 0.8912118673324585,
+          "teacher_roi_mae": 2.5181576459226074,
+          "teacher_boundary_mae": 2.229077853623426,
+          "outside_change_vs_sparse": 0.23322826086956522,
+          "maximum_inside": 1.7768449783325195,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.010581264272332191,
+          "support_cosine": 0.9203624129295349,
+          "teacher_roi_mae": 3.5247370471367354,
+          "teacher_boundary_mae": 2.3630917984293807,
+          "outside_change_vs_sparse": 0.09491304347826086,
+          "maximum_inside": 1.418168067932129,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "left",
+      "tick": 272,
+      "pair_id": "v7_t05_left_tick272",
+      "anchor_pair_id": "v7_t05_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.09906087070703506,
+          "support_cosine": 0.24059829115867615,
+          "teacher_roi_mae": 12.889733089095161,
+          "teacher_boundary_mae": 3.667924343394747,
+          "outside_change_vs_sparse": 0.3089895833333333,
+          "maximum_inside": 1.770581603050232,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.05844825506210327,
+          "support_cosine": 0.4846167266368866,
+          "teacher_roi_mae": 11.128245596404035,
+          "teacher_boundary_mae": 3.019371615910427,
+          "outside_change_vs_sparse": 0.260609375,
+          "maximum_inside": 1.7261337041854858,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.058935895562171936,
+          "support_cosine": 0.483762264251709,
+          "teacher_roi_mae": 11.17151526640842,
+          "teacher_boundary_mae": 3.14313014504116,
+          "outside_change_vs_sparse": 0.295296875,
+          "maximum_inside": 1.7193450927734375,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.06015494093298912,
+          "support_cosine": 0.4302566945552826,
+          "teacher_roi_mae": 12.091799444525654,
+          "teacher_boundary_mae": 2.2205670340675225,
+          "outside_change_vs_sparse": 0.15695485432942707,
+          "maximum_inside": 1.4129966497421265,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "left",
+      "tick": 274,
+      "pair_id": "v7_t05_left_tick274",
+      "anchor_pair_id": "v7_t05_left_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.1109461784362793,
+          "support_cosine": 0.16212400794029236,
+          "teacher_roi_mae": 14.175925514914773,
+          "teacher_boundary_mae": 4.067945147639289,
+          "outside_change_vs_sparse": 0.35605920102415967,
+          "maximum_inside": 1.770581603050232,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.058627672493457794,
+          "support_cosine": 0.4841238260269165,
+          "teacher_roi_mae": 11.347589666193182,
+          "teacher_boundary_mae": 2.816119423991701,
+          "outside_change_vs_sparse": 0.23566527294511555,
+          "maximum_inside": 1.6891570091247559,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.060369305312633514,
+          "support_cosine": 0.47311046719551086,
+          "teacher_roi_mae": 11.495371192392676,
+          "teacher_boundary_mae": 2.7479042526947017,
+          "outside_change_vs_sparse": 0.25478642824317227,
+          "maximum_inside": 1.7102227210998535,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.06469149887561798,
+          "support_cosine": 0.39445722103118896,
+          "teacher_roi_mae": 12.401515151515152,
+          "teacher_boundary_mae": 2.467334649056222,
+          "outside_change_vs_sparse": 0.13690651260504202,
+          "maximum_inside": 1.4097425937652588,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "right",
+      "tick": 270,
+      "pair_id": "v7_t05_right_tick270",
+      "anchor_pair_id": "v7_t05_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.06262021511793137,
+          "support_cosine": 0.5606106519699097,
+          "teacher_roi_mae": 4.074836902145388,
+          "teacher_boundary_mae": 3.8511214597985175,
+          "outside_change_vs_sparse": 0.3067870251885776,
+          "maximum_inside": 1.706194519996643,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.023128407076001167,
+          "support_cosine": 0.8078169822692871,
+          "teacher_roi_mae": 2.5303765909985567,
+          "teacher_boundary_mae": 1.8276150936727809,
+          "outside_change_vs_sparse": 0.19560525828394396,
+          "maximum_inside": 1.6698137521743774,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.023128407076001167,
+          "support_cosine": 0.8078169822692871,
+          "teacher_roi_mae": 2.5303765909985567,
+          "teacher_boundary_mae": 1.8276150936727809,
+          "outside_change_vs_sparse": 0.19560525828394396,
+          "maximum_inside": 1.6698137521743774,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.015002420172095299,
+          "support_cosine": 0.8903824687004089,
+          "teacher_roi_mae": 3.425622098887941,
+          "teacher_boundary_mae": 1.746356777763258,
+          "outside_change_vs_sparse": 0.08706896551724137,
+          "maximum_inside": 1.4102869033813477,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "right",
+      "tick": 272,
+      "pair_id": "v7_t05_right_tick272",
+      "anchor_pair_id": "v7_t05_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.09507064521312714,
+          "support_cosine": 0.2578609585762024,
+          "teacher_roi_mae": 13.128285232797996,
+          "teacher_boundary_mae": 4.896279761904762,
+          "outside_change_vs_sparse": 0.26695554589023107,
+          "maximum_inside": 1.706194519996643,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.055934127420186996,
+          "support_cosine": 0.4732528030872345,
+          "teacher_roi_mae": 12.228476775453071,
+          "teacher_boundary_mae": 2.4972222222222222,
+          "outside_change_vs_sparse": 0.2410066594997374,
+          "maximum_inside": 1.6466829776763916,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.057377249002456665,
+          "support_cosine": 0.47153615951538086,
+          "teacher_roi_mae": 12.211041098791808,
+          "teacher_boundary_mae": 2.5271827334449406,
+          "outside_change_vs_sparse": 0.24959558823529412,
+          "maximum_inside": 1.6483817100524902,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.051580801606178284,
+          "support_cosine": 0.45096567273139954,
+          "teacher_roi_mae": 12.59152262597613,
+          "teacher_boundary_mae": 2.51089603484623,
+          "outside_change_vs_sparse": 0.16158963243500526,
+          "maximum_inside": 1.3879939317703247,
+          "maximum_outside": 0.0
+        }
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "right",
+      "tick": 274,
+      "pair_id": "v7_t05_right_tick274",
+      "anchor_pair_id": "v7_t05_right_tick268",
+      "metrics": {
+        "raw": {
+          "delta_mse": 0.12421566247940063,
+          "support_cosine": 0.04774449020624161,
+          "teacher_roi_mae": 13.65898698164919,
+          "teacher_boundary_mae": 4.836084951144253,
+          "outside_change_vs_sparse": 0.2294292853860294,
+          "maximum_inside": 1.706194519996643,
+          "maximum_outside": 0.0
+        },
+        "stepwise": {
+          "delta_mse": 0.05902479216456413,
+          "support_cosine": 0.4313567280769348,
+          "teacher_roi_mae": 12.087861455354306,
+          "teacher_boundary_mae": 2.8956544098740036,
+          "outside_change_vs_sparse": 0.23211308839942227,
+          "maximum_inside": 1.6311390399932861,
+          "maximum_outside": 0.0
+        },
+        "direct": {
+          "delta_mse": 0.060743387788534164,
+          "support_cosine": 0.4251876175403595,
+          "teacher_roi_mae": 12.10523166904989,
+          "teacher_boundary_mae": 2.801028542041656,
+          "outside_change_vs_sparse": 0.23070027327337184,
+          "maximum_inside": 1.6305471658706665,
+          "maximum_outside": 0.0
+        },
+        "canonical": {
+          "delta_mse": 0.05368838459253311,
+          "support_cosine": 0.43325987458229065,
+          "teacher_roi_mae": 12.360291051000953,
+          "teacher_boundary_mae": 2.665449625546413,
+          "outside_change_vs_sparse": 0.14765407530199579,
+          "maximum_inside": 1.3771491050720215,
+          "maximum_outside": 0.0
+        }
+      }
+    }
+  ],
+  "horizon_summary": {
+    "270": {
+      "raw": {
+        "delta_mse": 0.0984098631888628,
+        "support_cosine": 0.2971320142969489,
+        "teacher_roi_mae": 9.91459863287101,
+        "teacher_boundary_mae": 4.705375262113888,
+        "outside_change_vs_sparse": 0.3709814509669375
+      },
+      "stepwise": {
+        "delta_mse": 0.04856507612081865,
+        "support_cosine": 0.5509572848677635,
+        "teacher_roi_mae": 9.012700938965605,
+        "teacher_boundary_mae": 2.999979676103683,
+        "outside_change_vs_sparse": 0.24155263583369638
+      },
+      "direct": {
+        "delta_mse": 0.04856507612081865,
+        "support_cosine": 0.5509572848677635,
+        "teacher_roi_mae": 9.012700938965605,
+        "teacher_boundary_mae": 2.999979676103683,
+        "outside_change_vs_sparse": 0.24155263583369638
+      },
+      "canonical": {
+        "delta_mse": 0.040469852120925985,
+        "support_cosine": 0.5455681309103966,
+        "teacher_roi_mae": 8.841527475466053,
+        "teacher_boundary_mae": 2.6892597929790045,
+        "outside_change_vs_sparse": 0.13372776369720177
+      }
+    },
+    "272": {
+      "raw": {
+        "delta_mse": 0.11197412138183911,
+        "support_cosine": 0.12199078950410087,
+        "teacher_roi_mae": 11.809025907079606,
+        "teacher_boundary_mae": 4.7215231793392025,
+        "outside_change_vs_sparse": 0.339992378180219
+      },
+      "stepwise": {
+        "delta_mse": 0.06246096516648928,
+        "support_cosine": 0.354052538673083,
+        "teacher_roi_mae": 12.298562555220157,
+        "teacher_boundary_mae": 3.0982270034338923,
+        "outside_change_vs_sparse": 0.22139484465649203
+      },
+      "direct": {
+        "delta_mse": 0.06341326112548511,
+        "support_cosine": 0.3713967377940814,
+        "teacher_roi_mae": 12.318763873688985,
+        "teacher_boundary_mae": 3.09251154175429,
+        "outside_change_vs_sparse": 0.23301291460302528
+      },
+      "canonical": {
+        "delta_mse": 0.05477942184855541,
+        "support_cosine": 0.36049965023994446,
+        "teacher_roi_mae": 12.137151492077912,
+        "teacher_boundary_mae": 2.5297909448278237,
+        "outside_change_vs_sparse": 0.14481083142162957
+      }
+    },
+    "274": {
+      "raw": {
+        "delta_mse": 0.0992041106025378,
+        "support_cosine": 0.07416173412154119,
+        "teacher_roi_mae": 11.465266754956248,
+        "teacher_boundary_mae": 4.616466605877437,
+        "outside_change_vs_sparse": 0.2960515589557727
+      },
+      "stepwise": {
+        "delta_mse": 0.05846926321585973,
+        "support_cosine": 0.3392205846806367,
+        "teacher_roi_mae": 12.346110560133104,
+        "teacher_boundary_mae": 3.138121616061262,
+        "outside_change_vs_sparse": 0.19658255449752737
+      },
+      "direct": {
+        "delta_mse": 0.060493857289354004,
+        "support_cosine": 0.34834075222412747,
+        "teacher_roi_mae": 12.449692963777686,
+        "teacher_boundary_mae": 3.1691728941259445,
+        "outside_change_vs_sparse": 0.20192807061925247
+      },
+      "canonical": {
+        "delta_mse": 0.05183470450962583,
+        "support_cosine": 0.3559957680602868,
+        "teacher_roi_mae": 12.183977747281915,
+        "teacher_boundary_mae": 2.6763143295782803,
+        "outside_change_vs_sparse": 0.13384276843513734
+      }
+    }
+  },
+  "tick274_attribution": {
+    "stepwise_roi_mae": 12.346110560133104,
+    "canonical_roi_mae": 12.183977747281915,
+    "canonical_vs_stepwise_roi_gain_pct": 1.3132298796572641,
+    "stepwise_boundary_mae": 3.138121616061262,
+    "canonical_boundary_mae": 2.6763143295782803,
+    "canonical_vs_stepwise_boundary_gain_pct": 14.716041727618192,
+    "direct_anchor_boundary_mae": 3.1691728941259445,
+    "canonical_vs_direct_boundary_gap_pct": -15.55164647095072,
+    "boundary_wins": 10,
+    "wall_stepwise_boundary_mae": 4.221200340222897,
+    "wall_canonical_boundary_mae": 3.485099489416593,
+    "wall_boundary_gain_pct": 17.438187991035612
+  },
+  "checks": {
+    "primary": {
+      "tick274_boundary_gain_at_least_10pct": true,
+      "tick274_roi_gain_at_least_5pct": false,
+      "boundary_wins_at_least_9_of_12": true,
+      "all_four_wall_pairs_no_worse": true,
+      "wall_macro_boundary_gain_positive": true,
+      "canonical_boundary_within_5pct_of_direct_anchor": true
+    },
+    "integrity": {
+      "exactly_six_shared_memories": true,
+      "exactly_thirty_six_rows": true,
+      "all_values_finite": true,
+      "canonical_bounded": true,
+      "canonical_exactly_local": true,
+      "geometry_zero_outside_support": true,
+      "oasis_frozen": true,
+      "vae_frozen": true,
+      "v7_gate_zero": true,
+      "zero_new_trainable_parameters": true,
+      "dev_remained_sealed": true,
+      "test_remained_sealed": true
+    }
+  },
+  "runtime_seconds": 24.733346041990444,
+  "trainable_boundaries": {
+    "oasis_trainable_parameters": 0,
+    "vae_trainable_parameters": 0,
+    "v7_trainable_parameters": 0,
+    "new_trainable_parameters": 0
+  },
+  "sealed_dev_accessed": false,
+  "sealed_test_accessed": false,
+  "artifacts": {
+    "report": "outputs/visual_coupler_v9_stage9a_canonical_anchor_audit/report.json",
+    "wall_contact": "outputs/visual_coupler_v9_stage9a_canonical_anchor_audit/canonical_anchor_wall_tick274_contact.png",
+    "wall_video": "outputs/visual_coupler_v9_stage9a_canonical_anchor_audit/canonical_anchor_wall_horizon.mp4",
+    "audit_only_memory": "outputs/visual_coupler_v9_stage9a_canonical_anchor_audit/oracle_canonical_memories_inference_prohibited.pt"
+  },
+  "next_action": "stop canonical branch; retain fixed-scene keyframe transport",
+  "claim_boundary": "oracle-derived Train-only canonical representation audit; not learned"
+}

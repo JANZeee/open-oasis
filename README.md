@@ -15,6 +15,7 @@ facts to the generated visual world.
 [Watch the demo](reproduction/fixed_f02/evidence/demo_large_angle_closed_loop.mp4)
 · [Reproduce the result](#reproduction)
 · [Read the result boundary](docs/RESULTS_AND_LIMITATIONS.md)
+· [July 2026 research update](reproduction/research_2026_07/README.md)
 
 ![Fixed-f02 closed-loop stages](reproduction/fixed_f02/evidence/large_angle_closed_loop_contact.png)
 
@@ -152,6 +153,18 @@ does not demonstrate cross-scene generalization.
 - [Machine-readable three-seed results](reproduction/fixed_f02/evidence/multiseed_report.json)
 - [Component attribution and ablations](reproduction/fixed_f02/evidence/attribution_report.json)
 
+**Latest end-to-end HUD demo (July 2026)**
+
+![Latest complete HUD demo](reproduction/research_2026_07/evidence/complete_hud_demo_contact.png)
+
+This newer presentation assembles the complete fixed-scene interaction loop,
+including the generated world frame and isolated traditional HUD layer. It is
+an inspection artifact for the same deliberately narrow task, not a new
+cross-scene result.
+
+- [Latest complete HUD demo (MP4)](reproduction/research_2026_07/evidence/complete_hud_demo.mp4)
+- [Latest cover frame](reproduction/research_2026_07/evidence/complete_hud_demo_cover.png)
+
 ## System scale
 
 | Component | Responsibility | Parameters | Status |
@@ -208,6 +221,33 @@ optimize: the generative model creates an open and dynamic visual world, while
 the state system provides a stable and verifiable logical foundation for
 interaction.
 
+### July 2026 research update
+
+The original fixed-f02 release used same-source, reference-conditioned visual
+diagnostics. The following extensions keep the deployment claim narrow, but
+make its evidence and failure boundary clearer:
+
+| Study | Result | Interpretation |
+|---|---|---|
+| Independent rendered Minecraft GT | Intact/destroyed ROI MAE improved **41.38% / 21.58%** on one newly evaluated trajectory | Scoring is independent of injected latents, but remains in the f02 arena |
+| One-anchor memory | With no time-aligned test-trajectory bank, destroyed ROI/boundary improved **48.98% / 31.20%** right and **43.92% / 28.29%** left | A per-scene sparse calibration anchor is sufficient for these two paths |
+| Independent 2×2 attribution | State only `37.23`, Coupler only `37.95`, sparse memory `17.10`, complete `14.92` destroyed ROI MAE | Local memory/transport is the primary mechanism; the learned stack adds smaller, consistent cleanup |
+| Second scene and six-scene v7 study | f05 cleanup transfer and all four v7 Dev candidates were **NO-GO** | The current learned cleanup is not cross-scene or cross-material generalization |
+
+![Independent-GT factorial attribution](reproduction/research_2026_07/evidence/phase2_factorial_right_contact.png)
+
+The experiment record also identifies why the next work is harder than simply
+adding more Adapter layers. A spatial State Spine blueprint contributes to
+wall-background reconstruction relative to a matched collapsed-geometry
+control, while State-Spine-aligned *oracle* residual transport improves RGB
+boundary error. However, recursively transporting a model's own predicted
+residual and a direction-shared canonical anchor both failed their locked
+gates. These are useful negative results: projection is not the dominant
+remaining error; local de-occlusion and stable continuous rollout memory are.
+
+- [Research-update evidence and machine-readable reports](reproduction/research_2026_07/README.md)
+- [Expanded results and limitations](docs/RESULTS_AND_LIMITATIONS.md)
+
 ## Limitations
 
 Of course, this method still has clear limitations. The current experiment is
@@ -218,11 +258,11 @@ information. When scene structure, camera motion, or the interaction type goes
 far beyond the defined range, the generated frames can still drift, deform
 locally, or leave unexpected visual residue.
 
-The evaluation is reference-conditioned. The injected latent references and
-RGB scoring targets are different tensors, but they derive from the same
-paired `f02` intact/destroyed images. The current ROI MAE and A/B metrics
-therefore describe fidelity within this controlled task, not independent
-visual generalization.
+The original evaluation is reference-conditioned. Its injected latent
+references and RGB scoring targets are different tensors, but derive from the
+same paired `f02` intact/destroyed images. A later evaluation adds independently
+rendered Minecraft GT on an unseen f02 trajectory; this resolves the scoring
+dependency for that trajectory, not the fixed-scene dependency of the system.
 
 Put more simply, within some predefined range, the state machine can guarantee
 that the logical result is correct, but it cannot completely remove the visual
@@ -234,8 +274,10 @@ extending the system to more scenes, objects, and interaction types, are the
 main directions I need to think about next.
 
 The three seeds test diffusion randomness only, not cross-scene
-generalization. This remains an **engineered, object-centric local
-visual-memory prototype**, not a learned universal world-consistency solution.
+generalization. A second micro-scene and a six-Train/three-Dev visual-coupler
+study both failed their locked visual-transfer gates. This remains an
+**engineered, object-centric local visual-memory prototype**, not a learned
+universal world-consistency solution.
 
 ## A final note
 
@@ -280,6 +322,7 @@ python scripts/evaluate_ablation.py
 configs/          Canonical fixed-f02 configuration
 docs/             Method, reproducibility, data, results, and limitations
 reproduction/     Checkpoints, fixed-f02 inputs, reports, and demo
+  research_2026_07/  Curated follow-up evidence and machine-readable reports
 scripts/          User-facing commands
 tests/            Lightweight contracts and tiny fixtures
 src/open_oasis/   Installable source package
@@ -291,10 +334,12 @@ src/open_oasis/   Installable source package
   training/       Retained auxiliary training components
 ```
 
-The complete experiment history is preserved on the
-[`archive/full-experiment-history`](https://github.com/JANZeee/statespine-oasis/tree/archive/full-experiment-history)
-branch. The default branch intentionally retains only the reproducible
-fixed-f02 release.
+The default branch intentionally retains the compact reproducible fixed-f02
+release. The fuller research code and worklogs, including the ongoing
+multi-scene and continuous-memory investigations, are preserved on the
+[`release/state-spine-visual-coupler`](https://github.com/JANZeee/statespine-oasis/tree/release/state-spine-visual-coupler)
+branch; the older history is also retained on
+[`archive/full-experiment-history`](https://github.com/JANZeee/statespine-oasis/tree/archive/full-experiment-history).
 
 ## Documentation
 

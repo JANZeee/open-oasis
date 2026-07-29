@@ -10,6 +10,7 @@
 [观看 Demo](reproduction/fixed_f02/evidence/demo_large_angle_closed_loop.mp4)
 · [复现结果](#复现)
 · [阅读结果边界](docs/RESULTS_AND_LIMITATIONS.md)
+· [2026 年 7 月研究更新](reproduction/research_2026_07/README.md)
 
 ![Fixed-f02 闭环阶段](reproduction/fixed_f02/evidence/large_angle_closed_loop_contact.png)
 
@@ -94,6 +95,15 @@ Coupler 和局部视觉记忆生成。
 - [机器可读的三 seed 结果](reproduction/fixed_f02/evidence/multiseed_report.json)
 - [组件归因与消融结果](reproduction/fixed_f02/evidence/attribution_report.json)
 
+**最新完整 HUD 演示（2026 年 7 月）**
+
+![最新完整 HUD 演示](reproduction/research_2026_07/evidence/complete_hud_demo_contact.png)
+
+这一版汇总了固定场景的完整交互闭环，包括生成世界画面和隔离的传统 HUD 展示层。它仍是对同一受控任务的展示，不代表新的跨场景结果。
+
+- [最新完整 HUD Demo（MP4）](reproduction/research_2026_07/evidence/complete_hud_demo.mp4)
+- [封面帧](reproduction/research_2026_07/evidence/complete_hud_demo_cover.png)
+
 ### 系统规模
 
 | 组件 | 职责 | 参数量 | 状态 |
@@ -122,13 +132,31 @@ Coupler 和局部视觉记忆生成。
 | destroyed 路径 ROI MAE 相对下降 | **28.69%** |
 | State Spine 平均单步耗时 | **0.032 ms**（canonical seed） |
 
+### 2026 年 7 月研究更新
+
+最早的 fixed-f02 release 使用同源、reference-conditioned 的视觉诊断。后续工作没有扩大最终主张，但明显补强了证据链，并更准确地定位了失败原因：
+
+| 研究 | 结果 | 正确解释 |
+|---|---|---|
+| 独立 Minecraft GT | 一个新相机轨迹上，intact/destroyed ROI MAE 分别降低 **41.38% / 21.58%** | 评分不再依赖注入 latent，但仍是同一 f02 arena |
+| 单锚点记忆 | 禁用逐帧测试轨迹 reference bank 后，左右 destroyed ROI/boundary 分别改善 **48.98% / 31.20%** 与 **43.92% / 28.29%** | 一个场景级稀疏校准锚点可支持这两条轨迹 |
+| 独立 GT 下的 2×2 归因 | State only `37.23`、Coupler only `37.95`、sparse memory `17.10`、complete `14.92` destroyed ROI MAE | memory/transport 是主机制；学习栈提供较小但一致的局部清理增益 |
+| 第二场景与六场景 v7 | f05 transfer 与四个 v7 Dev checkpoint 均为 **NO-GO** | 当前学习到的 cleanup 不是跨场景、跨材质泛化能力 |
+
+![独立 GT 下的因子归因](reproduction/research_2026_07/evidence/phase2_factorial_right_contact.png)
+
+后续机制实验还表明：State Spine 的空间 blueprint 确实比抹去空间排列的对照更有帮助；对象坐标对齐的 *oracle* residual transport 也能明显改善边界。但当历史只能来自模型自己预测的 residual，或使用共享 canonical anchor 时，严格门槛仍未通过。这说明当前瓶颈主要是局部去遮挡与连续 rollout 记忆，而不是简单的二维投影误差。
+
+- [研究更新的图、视频与机器可读报告](reproduction/research_2026_07/README.md)
+- [完整结果与局限](docs/RESULTS_AND_LIMITATIONS.md)
+
 ## 局限
 
 当然这一方法仍存在明显局限。当前实验仅在固定场景、固定对象和有限交互轨迹下验证，尚不能说明系统具备跨场景、跨对象或通用三维记忆能力。桥接层依赖预先定义的状态和局部参考信息；当场景结构、视角变化或交互类型显著超出设定范围时，生成画面仍可能出现漂移、局部形变或不符合预期的视觉残留。  再简单讲一下做得不好的地方，在某些预定义范围下，状态机能够保证逻辑结果正确，但不能完全消除生成模型自身的视觉不稳定性。例如在大角度视角变化或对象被破坏后的回访过程中，仍可能出现短暂的纹理残留、边缘伪影，甚至类似被破坏对象的局部结构。如何进一步提升系统在复杂视角变化下的视觉稳定性，以及如何将其推广到更多场景、对象和交互类型，是我今后在这类项目中需要重点思考的优化方向。
 
 ### 关于指标的补充说明
 
-三个 seed 只检验扩散采样随机性，不代表跨场景泛化。当前评估也是 reference-conditioned diagnostic：注入使用的 latent reference 与评分使用的 RGB target 虽然不是同一个张量，但都来自同一对 `f02` intact/destroyed 图像。因此，ROI MAE 和 A/B 指标可用于描述这个固定任务，不能作为独立视觉泛化证据。当前成果是一个工程化、对象中心的局部视觉记忆原型，不是已经学得的通用世界一致性。
+三个 seed 只检验扩散采样随机性，不代表跨场景泛化。最早的评估是 reference-conditioned diagnostic：注入使用的 latent reference 与评分使用的 RGB target 虽然不是同一个张量，但都来自同一对 `f02` intact/destroyed 图像。后续增加了同一 f02 arena 的独立 Minecraft GT 评分，解决了那条轨迹的评分同源问题，但没有把系统变成跨场景结果。第二微场景和六 Train / 三 Dev 的实验均未通过视觉迁移门槛。当前成果仍是工程化、对象中心的局部视觉记忆原型，不是已经学得的通用世界一致性。
 
 ## 最后
 
@@ -165,6 +193,7 @@ python scripts/evaluate_ablation.py
 configs/          固定 f02 配置
 docs/             方法、复现、数据、结果与局限
 reproduction/     Checkpoint、固定 f02 输入、报告和 Demo
+  research_2026_07/  后续研究的精选证据与机器可读报告
 scripts/          用户入口命令
 tests/            轻量契约测试与小型 fixture
 src/open_oasis/   可安装源码包
@@ -176,9 +205,10 @@ src/open_oasis/   可安装源码包
   training/       保留的辅助训练组件
 ```
 
-完整实验历史保存在
-[`archive/full-experiment-history`](https://github.com/JANZeee/statespine-oasis/tree/archive/full-experiment-history)
-分支；默认分支只保留可复现的 fixed-f02 release。
+默认分支保留紧凑、可复现的 fixed-f02 release。更完整的研究代码与工作日志（包括多场景与连续记忆探索）保存在
+[`release/state-spine-visual-coupler`](https://github.com/JANZeee/statespine-oasis/tree/release/state-spine-visual-coupler)
+分支；更早的完整历史保留在
+[`archive/full-experiment-history`](https://github.com/JANZeee/statespine-oasis/tree/archive/full-experiment-history)。
 
 ## 技术文档
 

@@ -1,0 +1,5049 @@
+{
+  "status": "COMPLETE_V8_STAGE6C_COLLAPSED_GEOMETRY_CONTROL",
+  "protocol": "research/VISUAL_COUPLER_V8_STAGE6C_COLLAPSED_GEOMETRY_CONTROL_2026-07-29.md",
+  "parent": "outputs/visual_coupler_v8_stage6a_blueprint_projection_audit/report.json",
+  "data_parent": "outputs/visual_coupler_v8_stage5w_expanded_aligned_teachers/report.json",
+  "scope": "six fixed Train scenes; 60-pair train, 12-pair intra-scene eval",
+  "run_role": "collapsed_capacity_control",
+  "geometry_mode": "collapsed",
+  "single_variable_vs_stage5y": "add the frozen eight-channel State Spine blueprint material/depth projection to the otherwise unchanged 17x17 head",
+  "configuration": {
+    "updates": 384,
+    "learning_rate": 0.02,
+    "seed": 2026072904,
+    "width": 32,
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "effective_receptive_field_latent_cells": 17,
+    "geometry_channels": 8,
+    "geometry_sha256": "abfff6eb455243d04695819ffa3caaf157e2bc749ebf4990159fb7045b960645",
+    "max_delta": 2.5
+  },
+  "parameters": {
+    "residual_head": 8721,
+    "v7_visual_coupler": 237378,
+    "combined": 246099
+  },
+  "training": {
+    "initial_delta_mse": 0.05725538358092308,
+    "final_delta_mse": 0.0066291214898228645,
+    "delta_mse_reduction_pct": 88.42183725753324,
+    "trained_gate": 0.9988318681716919,
+    "first_gradient_norm": 0.005258969031274319,
+    "curve": [
+      {
+        "update": 0,
+        "train_delta_mse": 0.05725538358092308
+      },
+      {
+        "update": 1,
+        "train_delta_mse": 0.05718286335468292,
+        "gradient_norm_before_update": 0.005258969031274319
+      },
+      {
+        "update": 2,
+        "train_delta_mse": 0.05709400027990341,
+        "gradient_norm_before_update": 0.0022596749177989104
+      },
+      {
+        "update": 3,
+        "train_delta_mse": 0.05664190649986267,
+        "gradient_norm_before_update": 0.05194847306534127
+      },
+      {
+        "update": 4,
+        "train_delta_mse": 0.0561768114566803,
+        "gradient_norm_before_update": 0.0180536449363716
+      },
+      {
+        "update": 5,
+        "train_delta_mse": 0.05576564371585846,
+        "gradient_norm_before_update": 0.055932258789803235
+      },
+      {
+        "update": 6,
+        "train_delta_mse": 0.05501178652048111,
+        "gradient_norm_before_update": 0.06956205686568383
+      },
+      {
+        "update": 7,
+        "train_delta_mse": 0.054182518273591995,
+        "gradient_norm_before_update": 0.0458222958381514
+      },
+      {
+        "update": 8,
+        "train_delta_mse": 0.05327898636460304,
+        "gradient_norm_before_update": 0.01672010005650498
+      },
+      {
+        "update": 9,
+        "train_delta_mse": 0.05219976603984833,
+        "gradient_norm_before_update": 0.007176803762176625
+      },
+      {
+        "update": 10,
+        "train_delta_mse": 0.05088047310709953,
+        "gradient_norm_before_update": 0.011714453985715701
+      },
+      {
+        "update": 11,
+        "train_delta_mse": 0.050013717263936996,
+        "gradient_norm_before_update": 0.024929103414518497
+      },
+      {
+        "update": 12,
+        "train_delta_mse": 0.04927320033311844,
+        "gradient_norm_before_update": 0.026540026248423047
+      },
+      {
+        "update": 13,
+        "train_delta_mse": 0.04795750603079796,
+        "gradient_norm_before_update": 0.02408192974245806
+      },
+      {
+        "update": 14,
+        "train_delta_mse": 0.04654714837670326,
+        "gradient_norm_before_update": 0.025677701729500794
+      },
+      {
+        "update": 15,
+        "train_delta_mse": 0.045560985803604126,
+        "gradient_norm_before_update": 0.02498047775909975
+      },
+      {
+        "update": 16,
+        "train_delta_mse": 0.04423952475190163,
+        "gradient_norm_before_update": 0.020691520328209628
+      },
+      {
+        "update": 17,
+        "train_delta_mse": 0.042953696101903915,
+        "gradient_norm_before_update": 0.024499965228502917
+      },
+      {
+        "update": 18,
+        "train_delta_mse": 0.04151053726673126,
+        "gradient_norm_before_update": 0.027086840300621914
+      },
+      {
+        "update": 19,
+        "train_delta_mse": 0.040188923478126526,
+        "gradient_norm_before_update": 0.028188828439469207
+      },
+      {
+        "update": 20,
+        "train_delta_mse": 0.03863876312971115,
+        "gradient_norm_before_update": 0.02742048341141186
+      },
+      {
+        "update": 21,
+        "train_delta_mse": 0.03703727573156357,
+        "gradient_norm_before_update": 0.02650584198349963
+      },
+      {
+        "update": 22,
+        "train_delta_mse": 0.0355738066136837,
+        "gradient_norm_before_update": 0.029584457683716547
+      },
+      {
+        "update": 23,
+        "train_delta_mse": 0.03416494280099869,
+        "gradient_norm_before_update": 0.031506889563979276
+      },
+      {
+        "update": 24,
+        "train_delta_mse": 0.03292451053857803,
+        "gradient_norm_before_update": 0.027369247812858728
+      },
+      {
+        "update": 25,
+        "train_delta_mse": 0.032038602977991104,
+        "gradient_norm_before_update": 0.023667087380003116
+      },
+      {
+        "update": 26,
+        "train_delta_mse": 0.03161422908306122,
+        "gradient_norm_before_update": 0.026267036236523808
+      },
+      {
+        "update": 27,
+        "train_delta_mse": 0.02988758683204651,
+        "gradient_norm_before_update": 0.03326790527581824
+      },
+      {
+        "update": 28,
+        "train_delta_mse": 0.028589248657226562,
+        "gradient_norm_before_update": 0.024008801671748507
+      },
+      {
+        "update": 29,
+        "train_delta_mse": 0.027948373928666115,
+        "gradient_norm_before_update": 0.02219761621980271
+      },
+      {
+        "update": 30,
+        "train_delta_mse": 0.02662467397749424,
+        "gradient_norm_before_update": 0.030494308303416713
+      },
+      {
+        "update": 31,
+        "train_delta_mse": 0.026004571467638016,
+        "gradient_norm_before_update": 0.021293584473385203
+      },
+      {
+        "update": 32,
+        "train_delta_mse": 0.02492363192141056,
+        "gradient_norm_before_update": 0.01748566148578736
+      },
+      {
+        "update": 33,
+        "train_delta_mse": 0.02435651421546936,
+        "gradient_norm_before_update": 0.01249530105727604
+      },
+      {
+        "update": 34,
+        "train_delta_mse": 0.02340320497751236,
+        "gradient_norm_before_update": 0.019724659408521552
+      },
+      {
+        "update": 35,
+        "train_delta_mse": 0.022943470627069473,
+        "gradient_norm_before_update": 0.013133754598789352
+      },
+      {
+        "update": 36,
+        "train_delta_mse": 0.022572748363018036,
+        "gradient_norm_before_update": 0.016327449089563933
+      },
+      {
+        "update": 37,
+        "train_delta_mse": 0.02246091142296791,
+        "gradient_norm_before_update": 0.0261381519527619
+      },
+      {
+        "update": 38,
+        "train_delta_mse": 0.02138817124068737,
+        "gradient_norm_before_update": 0.023711197663587046
+      },
+      {
+        "update": 39,
+        "train_delta_mse": 0.021224237978458405,
+        "gradient_norm_before_update": 0.014934511520980973
+      },
+      {
+        "update": 40,
+        "train_delta_mse": 0.02047457918524742,
+        "gradient_norm_before_update": 0.019125039030081625
+      },
+      {
+        "update": 41,
+        "train_delta_mse": 0.019951671361923218,
+        "gradient_norm_before_update": 0.012404880484224858
+      },
+      {
+        "update": 42,
+        "train_delta_mse": 0.01954888552427292,
+        "gradient_norm_before_update": 0.013778373905899746
+      },
+      {
+        "update": 43,
+        "train_delta_mse": 0.01907040923833847,
+        "gradient_norm_before_update": 0.012511844042366117
+      },
+      {
+        "update": 44,
+        "train_delta_mse": 0.018653783947229385,
+        "gradient_norm_before_update": 0.011651613685974976
+      },
+      {
+        "update": 45,
+        "train_delta_mse": 0.018152067437767982,
+        "gradient_norm_before_update": 0.011685276321498931
+      },
+      {
+        "update": 46,
+        "train_delta_mse": 0.0178054329007864,
+        "gradient_norm_before_update": 0.010203807348784275
+      },
+      {
+        "update": 47,
+        "train_delta_mse": 0.01746978797018528,
+        "gradient_norm_before_update": 0.009912836759014786
+      },
+      {
+        "update": 48,
+        "train_delta_mse": 0.017054418101906776,
+        "gradient_norm_before_update": 0.010401989427211081
+      },
+      {
+        "update": 49,
+        "train_delta_mse": 0.01674683578312397,
+        "gradient_norm_before_update": 0.008856728963534285
+      },
+      {
+        "update": 50,
+        "train_delta_mse": 0.016449017450213432,
+        "gradient_norm_before_update": 0.009347562225017909
+      },
+      {
+        "update": 51,
+        "train_delta_mse": 0.016063429415225983,
+        "gradient_norm_before_update": 0.009099582577182285
+      },
+      {
+        "update": 52,
+        "train_delta_mse": 0.01584782637655735,
+        "gradient_norm_before_update": 0.007899008703348599
+      },
+      {
+        "update": 53,
+        "train_delta_mse": 0.015523373149335384,
+        "gradient_norm_before_update": 0.007893722789263606
+      },
+      {
+        "update": 54,
+        "train_delta_mse": 0.015243157744407654,
+        "gradient_norm_before_update": 0.007893011872151622
+      },
+      {
+        "update": 55,
+        "train_delta_mse": 0.014978980645537376,
+        "gradient_norm_before_update": 0.006961929058834594
+      },
+      {
+        "update": 56,
+        "train_delta_mse": 0.01472034677863121,
+        "gradient_norm_before_update": 0.006477606685088794
+      },
+      {
+        "update": 57,
+        "train_delta_mse": 0.014470684342086315,
+        "gradient_norm_before_update": 0.0065069314682208385
+      },
+      {
+        "update": 58,
+        "train_delta_mse": 0.01421038806438446,
+        "gradient_norm_before_update": 0.006772763339536263
+      },
+      {
+        "update": 59,
+        "train_delta_mse": 0.014013955369591713,
+        "gradient_norm_before_update": 0.005952482380363234
+      },
+      {
+        "update": 60,
+        "train_delta_mse": 0.013770350255072117,
+        "gradient_norm_before_update": 0.007041368256106919
+      },
+      {
+        "update": 61,
+        "train_delta_mse": 0.013577869161963463,
+        "gradient_norm_before_update": 0.005569623854278788
+      },
+      {
+        "update": 62,
+        "train_delta_mse": 0.013415803201496601,
+        "gradient_norm_before_update": 0.005877777586998946
+      },
+      {
+        "update": 63,
+        "train_delta_mse": 0.013198984786868095,
+        "gradient_norm_before_update": 0.006638983680661832
+      },
+      {
+        "update": 64,
+        "train_delta_mse": 0.013022740371525288,
+        "gradient_norm_before_update": 0.005456932005416632
+      },
+      {
+        "update": 65,
+        "train_delta_mse": 0.012903724797070026,
+        "gradient_norm_before_update": 0.0056578396376279405
+      },
+      {
+        "update": 66,
+        "train_delta_mse": 0.012780706398189068,
+        "gradient_norm_before_update": 0.008431613179745974
+      },
+      {
+        "update": 67,
+        "train_delta_mse": 0.012717846781015396,
+        "gradient_norm_before_update": 0.01103604344503772
+      },
+      {
+        "update": 68,
+        "train_delta_mse": 0.012670975178480148,
+        "gradient_norm_before_update": 0.014784376704824277
+      },
+      {
+        "update": 69,
+        "train_delta_mse": 0.012661359272897243,
+        "gradient_norm_before_update": 0.018562038335934714
+      },
+      {
+        "update": 70,
+        "train_delta_mse": 0.012341565452516079,
+        "gradient_norm_before_update": 0.020532191262319293
+      },
+      {
+        "update": 71,
+        "train_delta_mse": 0.012025011703372002,
+        "gradient_norm_before_update": 0.015385001530134067
+      },
+      {
+        "update": 72,
+        "train_delta_mse": 0.01202512625604868,
+        "gradient_norm_before_update": 0.006928655082681691
+      },
+      {
+        "update": 73,
+        "train_delta_mse": 0.01204008236527443,
+        "gradient_norm_before_update": 0.013738280258448489
+      },
+      {
+        "update": 74,
+        "train_delta_mse": 0.011870604008436203,
+        "gradient_norm_before_update": 0.018640660808612333
+      },
+      {
+        "update": 75,
+        "train_delta_mse": 0.0116164181381464,
+        "gradient_norm_before_update": 0.01583274824337647
+      },
+      {
+        "update": 76,
+        "train_delta_mse": 0.01155636552721262,
+        "gradient_norm_before_update": 0.008089131063109538
+      },
+      {
+        "update": 77,
+        "train_delta_mse": 0.011576011776924133,
+        "gradient_norm_before_update": 0.012562489435681858
+      },
+      {
+        "update": 78,
+        "train_delta_mse": 0.011358886025846004,
+        "gradient_norm_before_update": 0.01576773905504828
+      },
+      {
+        "update": 79,
+        "train_delta_mse": 0.011235669255256653,
+        "gradient_norm_before_update": 0.01109670669128453
+      },
+      {
+        "update": 80,
+        "train_delta_mse": 0.011145469732582569,
+        "gradient_norm_before_update": 0.008621987317843466
+      },
+      {
+        "update": 81,
+        "train_delta_mse": 0.01108002569526434,
+        "gradient_norm_before_update": 0.009832882208907927
+      },
+      {
+        "update": 82,
+        "train_delta_mse": 0.011023463681340218,
+        "gradient_norm_before_update": 0.010695581657698015
+      },
+      {
+        "update": 83,
+        "train_delta_mse": 0.010856029577553272,
+        "gradient_norm_before_update": 0.010456456733622973
+      },
+      {
+        "update": 84,
+        "train_delta_mse": 0.010752937756478786,
+        "gradient_norm_before_update": 0.006085471049305005
+      },
+      {
+        "update": 85,
+        "train_delta_mse": 0.010758143849670887,
+        "gradient_norm_before_update": 0.006689392968268071
+      },
+      {
+        "update": 86,
+        "train_delta_mse": 0.010644868947565556,
+        "gradient_norm_before_update": 0.009096704135605189
+      },
+      {
+        "update": 87,
+        "train_delta_mse": 0.01054790336638689,
+        "gradient_norm_before_update": 0.008388221087287227
+      },
+      {
+        "update": 88,
+        "train_delta_mse": 0.010440297424793243,
+        "gradient_norm_before_update": 0.007646674868732371
+      },
+      {
+        "update": 89,
+        "train_delta_mse": 0.010370571166276932,
+        "gradient_norm_before_update": 0.006406452882607734
+      },
+      {
+        "update": 90,
+        "train_delta_mse": 0.010314125567674637,
+        "gradient_norm_before_update": 0.0057564290142861855
+      },
+      {
+        "update": 91,
+        "train_delta_mse": 0.010241986252367496,
+        "gradient_norm_before_update": 0.006000841562758938
+      },
+      {
+        "update": 92,
+        "train_delta_mse": 0.010234827175736427,
+        "gradient_norm_before_update": 0.007049305268075219
+      },
+      {
+        "update": 93,
+        "train_delta_mse": 0.010256786830723286,
+        "gradient_norm_before_update": 0.009502478965671622
+      },
+      {
+        "update": 94,
+        "train_delta_mse": 0.010396061465144157,
+        "gradient_norm_before_update": 0.013866617763614246
+      },
+      {
+        "update": 95,
+        "train_delta_mse": 0.01082183700054884,
+        "gradient_norm_before_update": 0.021171206363041463
+      },
+      {
+        "update": 96,
+        "train_delta_mse": 0.010508036240935326,
+        "gradient_norm_before_update": 0.028293573277937124
+      },
+      {
+        "update": 97,
+        "train_delta_mse": 0.01004799734801054,
+        "gradient_norm_before_update": 0.023378014083143606
+      },
+      {
+        "update": 98,
+        "train_delta_mse": 0.0100259929895401,
+        "gradient_norm_before_update": 0.011156464515052646
+      },
+      {
+        "update": 99,
+        "train_delta_mse": 0.010032927617430687,
+        "gradient_norm_before_update": 0.01245480872244484
+      },
+      {
+        "update": 100,
+        "train_delta_mse": 0.009875385090708733,
+        "gradient_norm_before_update": 0.013557969568283666
+      },
+      {
+        "update": 101,
+        "train_delta_mse": 0.009863341227173805,
+        "gradient_norm_before_update": 0.01043702220988659
+      },
+      {
+        "update": 102,
+        "train_delta_mse": 0.009809303097426891,
+        "gradient_norm_before_update": 0.011586707702596495
+      },
+      {
+        "update": 103,
+        "train_delta_mse": 0.00979120098054409,
+        "gradient_norm_before_update": 0.012381573452015373
+      },
+      {
+        "update": 104,
+        "train_delta_mse": 0.009702041745185852,
+        "gradient_norm_before_update": 0.013042212453627595
+      },
+      {
+        "update": 105,
+        "train_delta_mse": 0.009643727913498878,
+        "gradient_norm_before_update": 0.011801075013877607
+      },
+      {
+        "update": 106,
+        "train_delta_mse": 0.009530493058264256,
+        "gradient_norm_before_update": 0.010698809107724683
+      },
+      {
+        "update": 107,
+        "train_delta_mse": 0.009473137557506561,
+        "gradient_norm_before_update": 0.007962441462667995
+      },
+      {
+        "update": 108,
+        "train_delta_mse": 0.009446846321225166,
+        "gradient_norm_before_update": 0.007226498394002433
+      },
+      {
+        "update": 109,
+        "train_delta_mse": 0.009351110085844994,
+        "gradient_norm_before_update": 0.00813336910809437
+      },
+      {
+        "update": 110,
+        "train_delta_mse": 0.009335006587207317,
+        "gradient_norm_before_update": 0.0055233585132887595
+      },
+      {
+        "update": 111,
+        "train_delta_mse": 0.009305997751653194,
+        "gradient_norm_before_update": 0.0067754070696708964
+      },
+      {
+        "update": 112,
+        "train_delta_mse": 0.009271317161619663,
+        "gradient_norm_before_update": 0.008798365848864963
+      },
+      {
+        "update": 113,
+        "train_delta_mse": 0.00929198507219553,
+        "gradient_norm_before_update": 0.009094281915306241
+      },
+      {
+        "update": 114,
+        "train_delta_mse": 0.009309621527791023,
+        "gradient_norm_before_update": 0.012127690343249594
+      },
+      {
+        "update": 115,
+        "train_delta_mse": 0.00939150620251894,
+        "gradient_norm_before_update": 0.016388887218363266
+      },
+      {
+        "update": 116,
+        "train_delta_mse": 0.009458254091441631,
+        "gradient_norm_before_update": 0.02087063273746865
+      },
+      {
+        "update": 117,
+        "train_delta_mse": 0.00940292701125145,
+        "gradient_norm_before_update": 0.02299007589439756
+      },
+      {
+        "update": 118,
+        "train_delta_mse": 0.009195059537887573,
+        "gradient_norm_before_update": 0.021888662652825727
+      },
+      {
+        "update": 119,
+        "train_delta_mse": 0.009008851833641529,
+        "gradient_norm_before_update": 0.016488002625669584
+      },
+      {
+        "update": 120,
+        "train_delta_mse": 0.009039778262376785,
+        "gradient_norm_before_update": 0.007997306476961284
+      },
+      {
+        "update": 121,
+        "train_delta_mse": 0.00905982032418251,
+        "gradient_norm_before_update": 0.011165519171781943
+      },
+      {
+        "update": 122,
+        "train_delta_mse": 0.009050236083567142,
+        "gradient_norm_before_update": 0.015856130169646182
+      },
+      {
+        "update": 123,
+        "train_delta_mse": 0.008908923715353012,
+        "gradient_norm_before_update": 0.016083240721375743
+      },
+      {
+        "update": 124,
+        "train_delta_mse": 0.008866742253303528,
+        "gradient_norm_before_update": 0.011071519272607267
+      },
+      {
+        "update": 125,
+        "train_delta_mse": 0.008859113790094852,
+        "gradient_norm_before_update": 0.009235358188588168
+      },
+      {
+        "update": 126,
+        "train_delta_mse": 0.008839007467031479,
+        "gradient_norm_before_update": 0.010904169697202794
+      },
+      {
+        "update": 127,
+        "train_delta_mse": 0.008788993582129478,
+        "gradient_norm_before_update": 0.011523579109694496
+      },
+      {
+        "update": 128,
+        "train_delta_mse": 0.008741067722439766,
+        "gradient_norm_before_update": 0.010954117564515434
+      },
+      {
+        "update": 129,
+        "train_delta_mse": 0.008710896596312523,
+        "gradient_norm_before_update": 0.00974137388153764
+      },
+      {
+        "update": 130,
+        "train_delta_mse": 0.008698554709553719,
+        "gradient_norm_before_update": 0.010482722255272674
+      },
+      {
+        "update": 131,
+        "train_delta_mse": 0.008684895001351833,
+        "gradient_norm_before_update": 0.011453322057090749
+      },
+      {
+        "update": 132,
+        "train_delta_mse": 0.008609314449131489,
+        "gradient_norm_before_update": 0.010925703238005112
+      },
+      {
+        "update": 133,
+        "train_delta_mse": 0.008580707013607025,
+        "gradient_norm_before_update": 0.008710200477642956
+      },
+      {
+        "update": 134,
+        "train_delta_mse": 0.008543267846107483,
+        "gradient_norm_before_update": 0.006841866910160001
+      },
+      {
+        "update": 135,
+        "train_delta_mse": 0.008553823456168175,
+        "gradient_norm_before_update": 0.007663335354532322
+      },
+      {
+        "update": 136,
+        "train_delta_mse": 0.008505764417350292,
+        "gradient_norm_before_update": 0.010301070972485326
+      },
+      {
+        "update": 137,
+        "train_delta_mse": 0.008494599722325802,
+        "gradient_norm_before_update": 0.010514098559368634
+      },
+      {
+        "update": 138,
+        "train_delta_mse": 0.008522557094693184,
+        "gradient_norm_before_update": 0.008893580523925188
+      },
+      {
+        "update": 139,
+        "train_delta_mse": 0.008441897109150887,
+        "gradient_norm_before_update": 0.00735839652243425
+      },
+      {
+        "update": 140,
+        "train_delta_mse": 0.008517764508724213,
+        "gradient_norm_before_update": 0.00671814424879187
+      },
+      {
+        "update": 141,
+        "train_delta_mse": 0.008491439744830132,
+        "gradient_norm_before_update": 0.009395175778591225
+      },
+      {
+        "update": 142,
+        "train_delta_mse": 0.008532022126019001,
+        "gradient_norm_before_update": 0.010241850354423227
+      },
+      {
+        "update": 143,
+        "train_delta_mse": 0.008539588190615177,
+        "gradient_norm_before_update": 0.013015656665868859
+      },
+      {
+        "update": 144,
+        "train_delta_mse": 0.008660843595862389,
+        "gradient_norm_before_update": 0.016938537409683103
+      },
+      {
+        "update": 145,
+        "train_delta_mse": 0.008711050264537334,
+        "gradient_norm_before_update": 0.020914093129127544
+      },
+      {
+        "update": 146,
+        "train_delta_mse": 0.008601210080087185,
+        "gradient_norm_before_update": 0.023151126797086384
+      },
+      {
+        "update": 147,
+        "train_delta_mse": 0.00834321416914463,
+        "gradient_norm_before_update": 0.019500308965652486
+      },
+      {
+        "update": 148,
+        "train_delta_mse": 0.008306233212351799,
+        "gradient_norm_before_update": 0.009688684560653723
+      },
+      {
+        "update": 149,
+        "train_delta_mse": 0.008353014476597309,
+        "gradient_norm_before_update": 0.0086295816364084
+      },
+      {
+        "update": 150,
+        "train_delta_mse": 0.0083609102293849,
+        "gradient_norm_before_update": 0.012977811538334647
+      },
+      {
+        "update": 151,
+        "train_delta_mse": 0.008268089964985847,
+        "gradient_norm_before_update": 0.013332178515110668
+      },
+      {
+        "update": 152,
+        "train_delta_mse": 0.008188087493181229,
+        "gradient_norm_before_update": 0.009973717786025148
+      },
+      {
+        "update": 153,
+        "train_delta_mse": 0.008168945088982582,
+        "gradient_norm_before_update": 0.006769297866210747
+      },
+      {
+        "update": 154,
+        "train_delta_mse": 0.00825114268809557,
+        "gradient_norm_before_update": 0.008987091539504046
+      },
+      {
+        "update": 155,
+        "train_delta_mse": 0.008197496645152569,
+        "gradient_norm_before_update": 0.012863608904118641
+      },
+      {
+        "update": 156,
+        "train_delta_mse": 0.008139125071465969,
+        "gradient_norm_before_update": 0.011827056527770826
+      },
+      {
+        "update": 157,
+        "train_delta_mse": 0.008184162899851799,
+        "gradient_norm_before_update": 0.010409185456241046
+      },
+      {
+        "update": 158,
+        "train_delta_mse": 0.008354724384844303,
+        "gradient_norm_before_update": 0.014985949429402125
+      },
+      {
+        "update": 159,
+        "train_delta_mse": 0.008572952821850777,
+        "gradient_norm_before_update": 0.021871064963941124
+      },
+      {
+        "update": 160,
+        "train_delta_mse": 0.008760219439864159,
+        "gradient_norm_before_update": 0.02870645266255563
+      },
+      {
+        "update": 161,
+        "train_delta_mse": 0.008700164034962654,
+        "gradient_norm_before_update": 0.033515712732456626
+      },
+      {
+        "update": 162,
+        "train_delta_mse": 0.008298818953335285,
+        "gradient_norm_before_update": 0.032588474644375254
+      },
+      {
+        "update": 163,
+        "train_delta_mse": 0.008022606372833252,
+        "gradient_norm_before_update": 0.021226853838514484
+      },
+      {
+        "update": 164,
+        "train_delta_mse": 0.008189883083105087,
+        "gradient_norm_before_update": 0.010625024119439483
+      },
+      {
+        "update": 165,
+        "train_delta_mse": 0.008297059684991837,
+        "gradient_norm_before_update": 0.019908480711871946
+      },
+      {
+        "update": 166,
+        "train_delta_mse": 0.00813240371644497,
+        "gradient_norm_before_update": 0.02295653319216102
+      },
+      {
+        "update": 167,
+        "train_delta_mse": 0.007987774908542633,
+        "gradient_norm_before_update": 0.016383678163404185
+      },
+      {
+        "update": 168,
+        "train_delta_mse": 0.008001400157809258,
+        "gradient_norm_before_update": 0.010769542603957693
+      },
+      {
+        "update": 169,
+        "train_delta_mse": 0.008059636689722538,
+        "gradient_norm_before_update": 0.014178254194807328
+      },
+      {
+        "update": 170,
+        "train_delta_mse": 0.00802744459360838,
+        "gradient_norm_before_update": 0.016423656462360294
+      },
+      {
+        "update": 171,
+        "train_delta_mse": 0.007882858626544476,
+        "gradient_norm_before_update": 0.013372708025592032
+      },
+      {
+        "update": 172,
+        "train_delta_mse": 0.007913856767117977,
+        "gradient_norm_before_update": 0.0097274275930831
+      },
+      {
+        "update": 173,
+        "train_delta_mse": 0.007934365421533585,
+        "gradient_norm_before_update": 0.011981407568541278
+      },
+      {
+        "update": 174,
+        "train_delta_mse": 0.007882886566221714,
+        "gradient_norm_before_update": 0.013806318119157574
+      },
+      {
+        "update": 175,
+        "train_delta_mse": 0.00780363567173481,
+        "gradient_norm_before_update": 0.012144454885096655
+      },
+      {
+        "update": 176,
+        "train_delta_mse": 0.007768777199089527,
+        "gradient_norm_before_update": 0.008713274928916563
+      },
+      {
+        "update": 177,
+        "train_delta_mse": 0.00784698873758316,
+        "gradient_norm_before_update": 0.008926426519389755
+      },
+      {
+        "update": 178,
+        "train_delta_mse": 0.007787145674228668,
+        "gradient_norm_before_update": 0.01351439114817915
+      },
+      {
+        "update": 179,
+        "train_delta_mse": 0.007678080815821886,
+        "gradient_norm_before_update": 0.012141880874208885
+      },
+      {
+        "update": 180,
+        "train_delta_mse": 0.007693259045481682,
+        "gradient_norm_before_update": 0.006133257530531864
+      },
+      {
+        "update": 181,
+        "train_delta_mse": 0.007718038745224476,
+        "gradient_norm_before_update": 0.00890816172454226
+      },
+      {
+        "update": 182,
+        "train_delta_mse": 0.007681563030928373,
+        "gradient_norm_before_update": 0.011437156203246568
+      },
+      {
+        "update": 183,
+        "train_delta_mse": 0.00763367535546422,
+        "gradient_norm_before_update": 0.009111469727007443
+      },
+      {
+        "update": 184,
+        "train_delta_mse": 0.007604846730828285,
+        "gradient_norm_before_update": 0.007549988743167881
+      },
+      {
+        "update": 185,
+        "train_delta_mse": 0.007597933989018202,
+        "gradient_norm_before_update": 0.007614433153470515
+      },
+      {
+        "update": 186,
+        "train_delta_mse": 0.007580787409096956,
+        "gradient_norm_before_update": 0.007751398999432937
+      },
+      {
+        "update": 187,
+        "train_delta_mse": 0.00756166921928525,
+        "gradient_norm_before_update": 0.007995848853117889
+      },
+      {
+        "update": 188,
+        "train_delta_mse": 0.007576714735478163,
+        "gradient_norm_before_update": 0.008515289089565642
+      },
+      {
+        "update": 189,
+        "train_delta_mse": 0.007615638896822929,
+        "gradient_norm_before_update": 0.011420078594116144
+      },
+      {
+        "update": 190,
+        "train_delta_mse": 0.007712321821600199,
+        "gradient_norm_before_update": 0.014957237523113268
+      },
+      {
+        "update": 191,
+        "train_delta_mse": 0.007898329757153988,
+        "gradient_norm_before_update": 0.020323942171874203
+      },
+      {
+        "update": 192,
+        "train_delta_mse": 0.008067408576607704,
+        "gradient_norm_before_update": 0.028222969262568676
+      },
+      {
+        "update": 193,
+        "train_delta_mse": 0.007907033897936344,
+        "gradient_norm_before_update": 0.03437820710126186
+      },
+      {
+        "update": 194,
+        "train_delta_mse": 0.007547901943325996,
+        "gradient_norm_before_update": 0.03018175086481995
+      },
+      {
+        "update": 195,
+        "train_delta_mse": 0.007483404129743576,
+        "gradient_norm_before_update": 0.012873886738118451
+      },
+      {
+        "update": 196,
+        "train_delta_mse": 0.007682796102017164,
+        "gradient_norm_before_update": 0.012154358264537514
+      },
+      {
+        "update": 197,
+        "train_delta_mse": 0.0076458025723695755,
+        "gradient_norm_before_update": 0.02290837523880733
+      },
+      {
+        "update": 198,
+        "train_delta_mse": 0.0075118932873010635,
+        "gradient_norm_before_update": 0.01860111458209642
+      },
+      {
+        "update": 199,
+        "train_delta_mse": 0.00751514034345746,
+        "gradient_norm_before_update": 0.009916845435630824
+      },
+      {
+        "update": 200,
+        "train_delta_mse": 0.007537230383604765,
+        "gradient_norm_before_update": 0.014370838969578161
+      },
+      {
+        "update": 201,
+        "train_delta_mse": 0.007450881879776716,
+        "gradient_norm_before_update": 0.01466744496740383
+      },
+      {
+        "update": 202,
+        "train_delta_mse": 0.007445238064974546,
+        "gradient_norm_before_update": 0.009344580884419763
+      },
+      {
+        "update": 203,
+        "train_delta_mse": 0.007488605100661516,
+        "gradient_norm_before_update": 0.009962743091447932
+      },
+      {
+        "update": 204,
+        "train_delta_mse": 0.00743623822927475,
+        "gradient_norm_before_update": 0.012149788544131906
+      },
+      {
+        "update": 205,
+        "train_delta_mse": 0.007405704818665981,
+        "gradient_norm_before_update": 0.010066205151637647
+      },
+      {
+        "update": 206,
+        "train_delta_mse": 0.0074746389873325825,
+        "gradient_norm_before_update": 0.009946528069614512
+      },
+      {
+        "update": 207,
+        "train_delta_mse": 0.007504885550588369,
+        "gradient_norm_before_update": 0.013685898845375508
+      },
+      {
+        "update": 208,
+        "train_delta_mse": 0.007501056417822838,
+        "gradient_norm_before_update": 0.015369547354847407
+      },
+      {
+        "update": 209,
+        "train_delta_mse": 0.007552368100732565,
+        "gradient_norm_before_update": 0.01644485295643002
+      },
+      {
+        "update": 210,
+        "train_delta_mse": 0.0076784854754805565,
+        "gradient_norm_before_update": 0.019313608748823662
+      },
+      {
+        "update": 211,
+        "train_delta_mse": 0.007694931700825691,
+        "gradient_norm_before_update": 0.022829686793910793
+      },
+      {
+        "update": 212,
+        "train_delta_mse": 0.007548450026661158,
+        "gradient_norm_before_update": 0.023645827035050363
+      },
+      {
+        "update": 213,
+        "train_delta_mse": 0.00747293746098876,
+        "gradient_norm_before_update": 0.02032217956839583
+      },
+      {
+        "update": 214,
+        "train_delta_mse": 0.007367043290287256,
+        "gradient_norm_before_update": 0.016114115566032323
+      },
+      {
+        "update": 215,
+        "train_delta_mse": 0.0072540645487606525,
+        "gradient_norm_before_update": 0.010035794602686634
+      },
+      {
+        "update": 216,
+        "train_delta_mse": 0.00737212086096406,
+        "gradient_norm_before_update": 0.00707254111570561
+      },
+      {
+        "update": 217,
+        "train_delta_mse": 0.007383660413324833,
+        "gradient_norm_before_update": 0.013632220183480709
+      },
+      {
+        "update": 218,
+        "train_delta_mse": 0.007323188241571188,
+        "gradient_norm_before_update": 0.01494831145604284
+      },
+      {
+        "update": 219,
+        "train_delta_mse": 0.007318809162825346,
+        "gradient_norm_before_update": 0.013478302530419324
+      },
+      {
+        "update": 220,
+        "train_delta_mse": 0.00725814513862133,
+        "gradient_norm_before_update": 0.013419024029015058
+      },
+      {
+        "update": 221,
+        "train_delta_mse": 0.007211139425635338,
+        "gradient_norm_before_update": 0.012117739133151331
+      },
+      {
+        "update": 222,
+        "train_delta_mse": 0.007194570265710354,
+        "gradient_norm_before_update": 0.010113306785899105
+      },
+      {
+        "update": 223,
+        "train_delta_mse": 0.007171859499067068,
+        "gradient_norm_before_update": 0.007794158826388584
+      },
+      {
+        "update": 224,
+        "train_delta_mse": 0.007216159719973803,
+        "gradient_norm_before_update": 0.007643438900997756
+      },
+      {
+        "update": 225,
+        "train_delta_mse": 0.007246479857712984,
+        "gradient_norm_before_update": 0.012881111516042598
+      },
+      {
+        "update": 226,
+        "train_delta_mse": 0.007199143525213003,
+        "gradient_norm_before_update": 0.014674964421449886
+      },
+      {
+        "update": 227,
+        "train_delta_mse": 0.007213674485683441,
+        "gradient_norm_before_update": 0.012752098024599243
+      },
+      {
+        "update": 228,
+        "train_delta_mse": 0.0072185080498456955,
+        "gradient_norm_before_update": 0.013211569663823822
+      },
+      {
+        "update": 229,
+        "train_delta_mse": 0.007199882995337248,
+        "gradient_norm_before_update": 0.014426262914204338
+      },
+      {
+        "update": 230,
+        "train_delta_mse": 0.007205433212220669,
+        "gradient_norm_before_update": 0.013419376509887546
+      },
+      {
+        "update": 231,
+        "train_delta_mse": 0.007167219650000334,
+        "gradient_norm_before_update": 0.012728775648682245
+      },
+      {
+        "update": 232,
+        "train_delta_mse": 0.007152162492275238,
+        "gradient_norm_before_update": 0.012681162143645633
+      },
+      {
+        "update": 233,
+        "train_delta_mse": 0.007125324569642544,
+        "gradient_norm_before_update": 0.012800699146813938
+      },
+      {
+        "update": 234,
+        "train_delta_mse": 0.007082764524966478,
+        "gradient_norm_before_update": 0.013095011029609556
+      },
+      {
+        "update": 235,
+        "train_delta_mse": 0.007035321556031704,
+        "gradient_norm_before_update": 0.012083478508055917
+      },
+      {
+        "update": 236,
+        "train_delta_mse": 0.00702677434310317,
+        "gradient_norm_before_update": 0.009624397421049766
+      },
+      {
+        "update": 237,
+        "train_delta_mse": 0.007013820111751556,
+        "gradient_norm_before_update": 0.007857091390423199
+      },
+      {
+        "update": 238,
+        "train_delta_mse": 0.007042063400149345,
+        "gradient_norm_before_update": 0.007101552763716536
+      },
+      {
+        "update": 239,
+        "train_delta_mse": 0.007082205265760422,
+        "gradient_norm_before_update": 0.008491138541463685
+      },
+      {
+        "update": 240,
+        "train_delta_mse": 0.007231720257550478,
+        "gradient_norm_before_update": 0.011970701019832513
+      },
+      {
+        "update": 241,
+        "train_delta_mse": 0.0072895255871117115,
+        "gradient_norm_before_update": 0.01722670064083204
+      },
+      {
+        "update": 242,
+        "train_delta_mse": 0.00747702969238162,
+        "gradient_norm_before_update": 0.02194586505805281
+      },
+      {
+        "update": 243,
+        "train_delta_mse": 0.007705007679760456,
+        "gradient_norm_before_update": 0.02704095890046334
+      },
+      {
+        "update": 244,
+        "train_delta_mse": 0.007804668042808771,
+        "gradient_norm_before_update": 0.03270999531058305
+      },
+      {
+        "update": 245,
+        "train_delta_mse": 0.007851842790842056,
+        "gradient_norm_before_update": 0.0349653106670863
+      },
+      {
+        "update": 246,
+        "train_delta_mse": 0.007756053004413843,
+        "gradient_norm_before_update": 0.03361244545043275
+      },
+      {
+        "update": 247,
+        "train_delta_mse": 0.007662913762032986,
+        "gradient_norm_before_update": 0.030733028537271924
+      },
+      {
+        "update": 248,
+        "train_delta_mse": 0.007131903897970915,
+        "gradient_norm_before_update": 0.02167893623403632
+      },
+      {
+        "update": 249,
+        "train_delta_mse": 0.007283938117325306,
+        "gradient_norm_before_update": 0.009517204863813274
+      },
+      {
+        "update": 250,
+        "train_delta_mse": 0.007503827568143606,
+        "gradient_norm_before_update": 0.01714137845228595
+      },
+      {
+        "update": 251,
+        "train_delta_mse": 0.007215619087219238,
+        "gradient_norm_before_update": 0.02278012745497711
+      },
+      {
+        "update": 252,
+        "train_delta_mse": 0.007127314805984497,
+        "gradient_norm_before_update": 0.016374325444098944
+      },
+      {
+        "update": 253,
+        "train_delta_mse": 0.007178688887506723,
+        "gradient_norm_before_update": 0.011080674444042992
+      },
+      {
+        "update": 254,
+        "train_delta_mse": 0.0071126436814665794,
+        "gradient_norm_before_update": 0.014922771999544306
+      },
+      {
+        "update": 255,
+        "train_delta_mse": 0.007114962209016085,
+        "gradient_norm_before_update": 0.014074321354833082
+      },
+      {
+        "update": 256,
+        "train_delta_mse": 0.0070631797425448895,
+        "gradient_norm_before_update": 0.014168915883516896
+      },
+      {
+        "update": 257,
+        "train_delta_mse": 0.006990944501012564,
+        "gradient_norm_before_update": 0.01069388709269041
+      },
+      {
+        "update": 258,
+        "train_delta_mse": 0.007027533371001482,
+        "gradient_norm_before_update": 0.01013506989735653
+      },
+      {
+        "update": 259,
+        "train_delta_mse": 0.006965715438127518,
+        "gradient_norm_before_update": 0.011652381511444992
+      },
+      {
+        "update": 260,
+        "train_delta_mse": 0.006980657111853361,
+        "gradient_norm_before_update": 0.010700927617063417
+      },
+      {
+        "update": 261,
+        "train_delta_mse": 0.006930459290742874,
+        "gradient_norm_before_update": 0.010243796943942758
+      },
+      {
+        "update": 262,
+        "train_delta_mse": 0.006892547942698002,
+        "gradient_norm_before_update": 0.008918764850674983
+      },
+      {
+        "update": 263,
+        "train_delta_mse": 0.006918626371771097,
+        "gradient_norm_before_update": 0.007920376100723193
+      },
+      {
+        "update": 264,
+        "train_delta_mse": 0.0068987044505774975,
+        "gradient_norm_before_update": 0.0095021514063289
+      },
+      {
+        "update": 265,
+        "train_delta_mse": 0.006881680805236101,
+        "gradient_norm_before_update": 0.010511873061226173
+      },
+      {
+        "update": 266,
+        "train_delta_mse": 0.006874097511172295,
+        "gradient_norm_before_update": 0.011403214144101245
+      },
+      {
+        "update": 267,
+        "train_delta_mse": 0.006821848452091217,
+        "gradient_norm_before_update": 0.009802738858634008
+      },
+      {
+        "update": 268,
+        "train_delta_mse": 0.006805261131376028,
+        "gradient_norm_before_update": 0.007009873140410318
+      },
+      {
+        "update": 269,
+        "train_delta_mse": 0.006823880132287741,
+        "gradient_norm_before_update": 0.007539655761895216
+      },
+      {
+        "update": 270,
+        "train_delta_mse": 0.006797916255891323,
+        "gradient_norm_before_update": 0.006902257386565814
+      },
+      {
+        "update": 271,
+        "train_delta_mse": 0.006811877246946096,
+        "gradient_norm_before_update": 0.0063813193491135236
+      },
+      {
+        "update": 272,
+        "train_delta_mse": 0.006862386129796505,
+        "gradient_norm_before_update": 0.009903328363092042
+      },
+      {
+        "update": 273,
+        "train_delta_mse": 0.006786376237869263,
+        "gradient_norm_before_update": 0.01105058686458084
+      },
+      {
+        "update": 274,
+        "train_delta_mse": 0.00684319157153368,
+        "gradient_norm_before_update": 0.010329714578032455
+      },
+      {
+        "update": 275,
+        "train_delta_mse": 0.006843701470643282,
+        "gradient_norm_before_update": 0.012740637287629385
+      },
+      {
+        "update": 276,
+        "train_delta_mse": 0.006822851020842791,
+        "gradient_norm_before_update": 0.013848955957250334
+      },
+      {
+        "update": 277,
+        "train_delta_mse": 0.0068595013581216335,
+        "gradient_norm_before_update": 0.013959813071794565
+      },
+      {
+        "update": 278,
+        "train_delta_mse": 0.006883045192807913,
+        "gradient_norm_before_update": 0.01571226247129308
+      },
+      {
+        "update": 279,
+        "train_delta_mse": 0.006877254229038954,
+        "gradient_norm_before_update": 0.018023641274742746
+      },
+      {
+        "update": 280,
+        "train_delta_mse": 0.006903699599206448,
+        "gradient_norm_before_update": 0.02016677410161994
+      },
+      {
+        "update": 281,
+        "train_delta_mse": 0.006941637955605984,
+        "gradient_norm_before_update": 0.023150704064871876
+      },
+      {
+        "update": 282,
+        "train_delta_mse": 0.0069599151611328125,
+        "gradient_norm_before_update": 0.026337261574800624
+      },
+      {
+        "update": 283,
+        "train_delta_mse": 0.006984181702136993,
+        "gradient_norm_before_update": 0.029103655223915757
+      },
+      {
+        "update": 284,
+        "train_delta_mse": 0.007001593243330717,
+        "gradient_norm_before_update": 0.03005915443192684
+      },
+      {
+        "update": 285,
+        "train_delta_mse": 0.0070176576264202595,
+        "gradient_norm_before_update": 0.028047909427174004
+      },
+      {
+        "update": 286,
+        "train_delta_mse": 0.007153592072427273,
+        "gradient_norm_before_update": 0.025063489335206805
+      },
+      {
+        "update": 287,
+        "train_delta_mse": 0.007182872388511896,
+        "gradient_norm_before_update": 0.02581026142127959
+      },
+      {
+        "update": 288,
+        "train_delta_mse": 0.007116631604731083,
+        "gradient_norm_before_update": 0.027144389657372814
+      },
+      {
+        "update": 289,
+        "train_delta_mse": 0.006890381686389446,
+        "gradient_norm_before_update": 0.02532649022689105
+      },
+      {
+        "update": 290,
+        "train_delta_mse": 0.006757623516023159,
+        "gradient_norm_before_update": 0.01755615860311412
+      },
+      {
+        "update": 291,
+        "train_delta_mse": 0.006904404144734144,
+        "gradient_norm_before_update": 0.010829850821141657
+      },
+      {
+        "update": 292,
+        "train_delta_mse": 0.00694759888574481,
+        "gradient_norm_before_update": 0.017399359825366494
+      },
+      {
+        "update": 293,
+        "train_delta_mse": 0.006810344755649567,
+        "gradient_norm_before_update": 0.020472166175025425
+      },
+      {
+        "update": 294,
+        "train_delta_mse": 0.006672173272818327,
+        "gradient_norm_before_update": 0.015683726426142793
+      },
+      {
+        "update": 295,
+        "train_delta_mse": 0.006745157763361931,
+        "gradient_norm_before_update": 0.008870689971821492
+      },
+      {
+        "update": 296,
+        "train_delta_mse": 0.006787055172026157,
+        "gradient_norm_before_update": 0.013017721788003218
+      },
+      {
+        "update": 297,
+        "train_delta_mse": 0.0066837589256465435,
+        "gradient_norm_before_update": 0.01576926213552952
+      },
+      {
+        "update": 298,
+        "train_delta_mse": 0.006642569322139025,
+        "gradient_norm_before_update": 0.0127295915178513
+      },
+      {
+        "update": 299,
+        "train_delta_mse": 0.006677274126559496,
+        "gradient_norm_before_update": 0.011228870718179448
+      },
+      {
+        "update": 300,
+        "train_delta_mse": 0.0066567519679665565,
+        "gradient_norm_before_update": 0.013375373840411727
+      },
+      {
+        "update": 301,
+        "train_delta_mse": 0.006613269913941622,
+        "gradient_norm_before_update": 0.012123791249081766
+      },
+      {
+        "update": 302,
+        "train_delta_mse": 0.006585697177797556,
+        "gradient_norm_before_update": 0.009019091577330666
+      },
+      {
+        "update": 303,
+        "train_delta_mse": 0.006572716869413853,
+        "gradient_norm_before_update": 0.008773345198794138
+      },
+      {
+        "update": 304,
+        "train_delta_mse": 0.006597541272640228,
+        "gradient_norm_before_update": 0.009494976757921804
+      },
+      {
+        "update": 305,
+        "train_delta_mse": 0.0065985131077468395,
+        "gradient_norm_before_update": 0.01054191294151259
+      },
+      {
+        "update": 306,
+        "train_delta_mse": 0.006532764527946711,
+        "gradient_norm_before_update": 0.00985605946491806
+      },
+      {
+        "update": 307,
+        "train_delta_mse": 0.006547817960381508,
+        "gradient_norm_before_update": 0.0075611805908137155
+      },
+      {
+        "update": 308,
+        "train_delta_mse": 0.006563896778970957,
+        "gradient_norm_before_update": 0.0077006845336986705
+      },
+      {
+        "update": 309,
+        "train_delta_mse": 0.00651210593059659,
+        "gradient_norm_before_update": 0.008993316516627568
+      },
+      {
+        "update": 310,
+        "train_delta_mse": 0.006530560553073883,
+        "gradient_norm_before_update": 0.009620473450112592
+      },
+      {
+        "update": 311,
+        "train_delta_mse": 0.006532610859721899,
+        "gradient_norm_before_update": 0.009904232645591877
+      },
+      {
+        "update": 312,
+        "train_delta_mse": 0.0064789108000695705,
+        "gradient_norm_before_update": 0.008050871348566309
+      },
+      {
+        "update": 313,
+        "train_delta_mse": 0.006517174653708935,
+        "gradient_norm_before_update": 0.007204572119023874
+      },
+      {
+        "update": 314,
+        "train_delta_mse": 0.006505732890218496,
+        "gradient_norm_before_update": 0.00959963674952869
+      },
+      {
+        "update": 315,
+        "train_delta_mse": 0.006480723153799772,
+        "gradient_norm_before_update": 0.009946068099181917
+      },
+      {
+        "update": 316,
+        "train_delta_mse": 0.006526096723973751,
+        "gradient_norm_before_update": 0.01007779151065967
+      },
+      {
+        "update": 317,
+        "train_delta_mse": 0.006490896921604872,
+        "gradient_norm_before_update": 0.010532528837709157
+      },
+      {
+        "update": 318,
+        "train_delta_mse": 0.006504146382212639,
+        "gradient_norm_before_update": 0.009999904392239826
+      },
+      {
+        "update": 319,
+        "train_delta_mse": 0.006593617610633373,
+        "gradient_norm_before_update": 0.012766420150494206
+      },
+      {
+        "update": 320,
+        "train_delta_mse": 0.0067410957999527454,
+        "gradient_norm_before_update": 0.017980566285461803
+      },
+      {
+        "update": 321,
+        "train_delta_mse": 0.007094934117048979,
+        "gradient_norm_before_update": 0.024767827054391085
+      },
+      {
+        "update": 322,
+        "train_delta_mse": 0.007535525597631931,
+        "gradient_norm_before_update": 0.03408314838938366
+      },
+      {
+        "update": 323,
+        "train_delta_mse": 0.007905974984169006,
+        "gradient_norm_before_update": 0.04458821094799818
+      },
+      {
+        "update": 324,
+        "train_delta_mse": 0.007785665802657604,
+        "gradient_norm_before_update": 0.05159059654804677
+      },
+      {
+        "update": 325,
+        "train_delta_mse": 0.007498717866837978,
+        "gradient_norm_before_update": 0.04484667248897089
+      },
+      {
+        "update": 326,
+        "train_delta_mse": 0.007428101729601622,
+        "gradient_norm_before_update": 0.028651350232315992
+      },
+      {
+        "update": 327,
+        "train_delta_mse": 0.007441843394190073,
+        "gradient_norm_before_update": 0.027609494695200777
+      },
+      {
+        "update": 328,
+        "train_delta_mse": 0.007195586804300547,
+        "gradient_norm_before_update": 0.0325096941724745
+      },
+      {
+        "update": 329,
+        "train_delta_mse": 0.007120204623788595,
+        "gradient_norm_before_update": 0.024461959438156496
+      },
+      {
+        "update": 330,
+        "train_delta_mse": 0.007175486534833908,
+        "gradient_norm_before_update": 0.02203162691369156
+      },
+      {
+        "update": 331,
+        "train_delta_mse": 0.006987741217017174,
+        "gradient_norm_before_update": 0.026404497958045604
+      },
+      {
+        "update": 332,
+        "train_delta_mse": 0.006836937740445137,
+        "gradient_norm_before_update": 0.022022219751948582
+      },
+      {
+        "update": 333,
+        "train_delta_mse": 0.006922251544892788,
+        "gradient_norm_before_update": 0.01624215304728858
+      },
+      {
+        "update": 334,
+        "train_delta_mse": 0.00681884353980422,
+        "gradient_norm_before_update": 0.02049704907364619
+      },
+      {
+        "update": 335,
+        "train_delta_mse": 0.006690371781587601,
+        "gradient_norm_before_update": 0.01968190702373623
+      },
+      {
+        "update": 336,
+        "train_delta_mse": 0.00674647931009531,
+        "gradient_norm_before_update": 0.012329450582512502
+      },
+      {
+        "update": 337,
+        "train_delta_mse": 0.006695854477584362,
+        "gradient_norm_before_update": 0.018521120371452298
+      },
+      {
+        "update": 338,
+        "train_delta_mse": 0.006575253792107105,
+        "gradient_norm_before_update": 0.016227562024403633
+      },
+      {
+        "update": 339,
+        "train_delta_mse": 0.006610183045268059,
+        "gradient_norm_before_update": 0.011807270279037033
+      },
+      {
+        "update": 340,
+        "train_delta_mse": 0.006567927077412605,
+        "gradient_norm_before_update": 0.014675159535993526
+      },
+      {
+        "update": 341,
+        "train_delta_mse": 0.006527833174914122,
+        "gradient_norm_before_update": 0.012863800872534761
+      },
+      {
+        "update": 342,
+        "train_delta_mse": 0.006491457112133503,
+        "gradient_norm_before_update": 0.01214764956050554
+      },
+      {
+        "update": 343,
+        "train_delta_mse": 0.006477522663772106,
+        "gradient_norm_before_update": 0.010602258534259444
+      },
+      {
+        "update": 344,
+        "train_delta_mse": 0.006496181711554527,
+        "gradient_norm_before_update": 0.010820114854591856
+      },
+      {
+        "update": 345,
+        "train_delta_mse": 0.006436448078602552,
+        "gradient_norm_before_update": 0.012522047256872802
+      },
+      {
+        "update": 346,
+        "train_delta_mse": 0.006433084141463041,
+        "gradient_norm_before_update": 0.008591014648217859
+      },
+      {
+        "update": 347,
+        "train_delta_mse": 0.00642299372702837,
+        "gradient_norm_before_update": 0.008373203262604878
+      },
+      {
+        "update": 348,
+        "train_delta_mse": 0.006401234772056341,
+        "gradient_norm_before_update": 0.009468518578647117
+      },
+      {
+        "update": 349,
+        "train_delta_mse": 0.0063886577263474464,
+        "gradient_norm_before_update": 0.00972579819765164
+      },
+      {
+        "update": 350,
+        "train_delta_mse": 0.006354392971843481,
+        "gradient_norm_before_update": 0.007705355665214083
+      },
+      {
+        "update": 351,
+        "train_delta_mse": 0.00635932944715023,
+        "gradient_norm_before_update": 0.00612712766306562
+      },
+      {
+        "update": 352,
+        "train_delta_mse": 0.006323232781141996,
+        "gradient_norm_before_update": 0.008345851205732209
+      },
+      {
+        "update": 353,
+        "train_delta_mse": 0.006326926872134209,
+        "gradient_norm_before_update": 0.0067494632448485544
+      },
+      {
+        "update": 354,
+        "train_delta_mse": 0.006304153241217136,
+        "gradient_norm_before_update": 0.005755364613980253
+      },
+      {
+        "update": 355,
+        "train_delta_mse": 0.006287827622145414,
+        "gradient_norm_before_update": 0.005854959522609067
+      },
+      {
+        "update": 356,
+        "train_delta_mse": 0.006278483662754297,
+        "gradient_norm_before_update": 0.005027277521838742
+      },
+      {
+        "update": 357,
+        "train_delta_mse": 0.0062584057450294495,
+        "gradient_norm_before_update": 0.004856654709544936
+      },
+      {
+        "update": 358,
+        "train_delta_mse": 0.006261184345930815,
+        "gradient_norm_before_update": 0.00486355708972669
+      },
+      {
+        "update": 359,
+        "train_delta_mse": 0.006246549542993307,
+        "gradient_norm_before_update": 0.00548210191530663
+      },
+      {
+        "update": 360,
+        "train_delta_mse": 0.006230892147868872,
+        "gradient_norm_before_update": 0.004787125021515816
+      },
+      {
+        "update": 361,
+        "train_delta_mse": 0.006232194136828184,
+        "gradient_norm_before_update": 0.004453087613259784
+      },
+      {
+        "update": 362,
+        "train_delta_mse": 0.006224323529750109,
+        "gradient_norm_before_update": 0.004100249848036238
+      },
+      {
+        "update": 363,
+        "train_delta_mse": 0.006217812653630972,
+        "gradient_norm_before_update": 0.004139678929909554
+      },
+      {
+        "update": 364,
+        "train_delta_mse": 0.006212588865309954,
+        "gradient_norm_before_update": 0.004121712070896937
+      },
+      {
+        "update": 365,
+        "train_delta_mse": 0.0062006632797420025,
+        "gradient_norm_before_update": 0.003233088427139977
+      },
+      {
+        "update": 366,
+        "train_delta_mse": 0.006205948069691658,
+        "gradient_norm_before_update": 0.004564560856610123
+      },
+      {
+        "update": 367,
+        "train_delta_mse": 0.006210844963788986,
+        "gradient_norm_before_update": 0.00652369776532032
+      },
+      {
+        "update": 368,
+        "train_delta_mse": 0.006207822356373072,
+        "gradient_norm_before_update": 0.006674203297101887
+      },
+      {
+        "update": 369,
+        "train_delta_mse": 0.006218369584530592,
+        "gradient_norm_before_update": 0.006889543382895175
+      },
+      {
+        "update": 370,
+        "train_delta_mse": 0.006209618411958218,
+        "gradient_norm_before_update": 0.007774414646377109
+      },
+      {
+        "update": 371,
+        "train_delta_mse": 0.006242514122277498,
+        "gradient_norm_before_update": 0.00988545852290654
+      },
+      {
+        "update": 372,
+        "train_delta_mse": 0.006314587779343128,
+        "gradient_norm_before_update": 0.014157273555551925
+      },
+      {
+        "update": 373,
+        "train_delta_mse": 0.006471541710197926,
+        "gradient_norm_before_update": 0.020071723998353434
+      },
+      {
+        "update": 374,
+        "train_delta_mse": 0.0067225112579762936,
+        "gradient_norm_before_update": 0.02743239750900948
+      },
+      {
+        "update": 375,
+        "train_delta_mse": 0.006979950703680515,
+        "gradient_norm_before_update": 0.03629578506478736
+      },
+      {
+        "update": 376,
+        "train_delta_mse": 0.007035572547465563,
+        "gradient_norm_before_update": 0.044690351706294595
+      },
+      {
+        "update": 377,
+        "train_delta_mse": 0.006695345975458622,
+        "gradient_norm_before_update": 0.045969938586623356
+      },
+      {
+        "update": 378,
+        "train_delta_mse": 0.0064626820385456085,
+        "gradient_norm_before_update": 0.0349884848091727
+      },
+      {
+        "update": 379,
+        "train_delta_mse": 0.0068777031265199184,
+        "gradient_norm_before_update": 0.020625224161965647
+      },
+      {
+        "update": 380,
+        "train_delta_mse": 0.00721070496365428,
+        "gradient_norm_before_update": 0.031671644892223696
+      },
+      {
+        "update": 381,
+        "train_delta_mse": 0.006988788489252329,
+        "gradient_norm_before_update": 0.04113454396143263
+      },
+      {
+        "update": 382,
+        "train_delta_mse": 0.006551600061357021,
+        "gradient_norm_before_update": 0.03384228641898511
+      },
+      {
+        "update": 383,
+        "train_delta_mse": 0.006583924405276775,
+        "gradient_norm_before_update": 0.01654015664138671
+      },
+      {
+        "update": 384,
+        "train_delta_mse": 0.0066291214898228645,
+        "gradient_norm_before_update": 0.01873073689796261
+      }
+    ]
+  },
+  "collapsed_geometry_integrity": {
+    "train_channel_mean_max_abs_error": 5.960464477539063e-08,
+    "eval_channel_mean_max_abs_error": 5.960464477539063e-08,
+    "outside_support_max_abs": 0.0,
+    "material_partition_max_abs_error": 1.1920928955078125e-07,
+    "frame_active_exactly_equal": true
+  },
+  "train_rows": [
+    {
+      "scene_id": "v7_t00",
+      "direction": "left",
+      "tick": 288,
+      "pair_id": "v7_t00_left_tick288",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.05011526867747307,
+        "learned_delta_mse": 0.00648420350626111,
+        "delta_mse_reduction_pct": 87.06142124470786,
+        "sparse_teacher_roi_mae": 5.39984733511853,
+        "learned_teacher_roi_mae": 2.0749965168279685,
+        "oracle_teacher_roi_mae": 0.11530375968066958,
+        "learned_roi_improvement_pct": 61.573052198476255,
+        "oracle_roi_improvement_pct": 97.86468482301754,
+        "retained_oracle_roi_gain_fraction": 0.629165181595664,
+        "sparse_teacher_boundary_mae": 2.2171574721847604,
+        "learned_teacher_boundary_mae": 2.155135985614745,
+        "oracle_teacher_boundary_mae": 0.23785120251741965,
+        "learned_boundary_improvement_pct": 2.7973424237160867,
+        "oracle_boundary_improvement_pct": 89.27224585978352,
+        "retained_oracle_boundary_gain_fraction": 0.03133496191089182,
+        "outside_worsening_vs_sparse": 0.183121337890625,
+        "learned_destroyed_roi_mae": 8.72107438016529,
+        "learned_intact_roi_mae": 66.3247743584167,
+        "maximum_delta_inside": 1.7379988431930542,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t00",
+      "direction": "left",
+      "tick": 294,
+      "pair_id": "v7_t00_left_tick294",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.03398256376385689,
+        "learned_delta_mse": 0.004928408656269312,
+        "delta_mse_reduction_pct": 85.49724296696219,
+        "sparse_teacher_roi_mae": 4.582789477082427,
+        "learned_teacher_roi_mae": 1.992424313220422,
+        "oracle_teacher_roi_mae": 0.12512687560318345,
+        "learned_roi_improvement_pct": 56.523765204923336,
+        "oracle_roi_improvement_pct": 97.2696350938895,
+        "retained_oracle_roi_gain_fraction": 0.581103909255584,
+        "sparse_teacher_boundary_mae": 1.9872780400089909,
+        "learned_teacher_boundary_mae": 1.9968981793661498,
+        "oracle_teacher_boundary_mae": 0.24592791656130591,
+        "learned_boundary_improvement_pct": -0.48408623068744633,
+        "oracle_boundary_improvement_pct": 87.62488632138292,
+        "retained_oracle_boundary_gain_fraction": -0.0055245290580116365,
+        "outside_worsening_vs_sparse": 0.1656560636821546,
+        "learned_destroyed_roi_mae": 9.051617211287516,
+        "learned_intact_roi_mae": 66.2208636907351,
+        "maximum_delta_inside": 1.5010075569152832,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t00",
+      "direction": "left",
+      "tick": 300,
+      "pair_id": "v7_t00_left_tick300",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.06926429271697998,
+        "learned_delta_mse": 0.00844564102590084,
+        "delta_mse_reduction_pct": 87.80664510585494,
+        "sparse_teacher_roi_mae": 5.782768153273162,
+        "learned_teacher_roi_mae": 2.2093664619807525,
+        "oracle_teacher_roi_mae": 0.12248079317349254,
+        "learned_roi_improvement_pct": 61.79396435372898,
+        "oracle_roi_improvement_pct": 97.88196950098775,
+        "retained_oracle_roi_gain_fraction": 0.6313110031271428,
+        "sparse_teacher_boundary_mae": 2.125826028320971,
+        "learned_teacher_boundary_mae": 2.2212779557203866,
+        "oracle_teacher_boundary_mae": 0.2407732074623511,
+        "learned_boundary_improvement_pct": -4.490110015014065,
+        "oracle_boundary_improvement_pct": 88.67389879253103,
+        "retained_oracle_boundary_gain_fraction": -0.05063620835618728,
+        "outside_worsening_vs_sparse": 0.19105629368832236,
+        "learned_destroyed_roi_mae": 8.937400602163985,
+        "learned_intact_roi_mae": 65.85515441496302,
+        "maximum_delta_inside": 1.8021901845932007,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t00",
+      "direction": "left",
+      "tick": 306,
+      "pair_id": "v7_t00_left_tick306",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.06079195439815521,
+        "learned_delta_mse": 0.009446886368095875,
+        "delta_mse_reduction_pct": 84.46030159480685,
+        "sparse_teacher_roi_mae": 5.501123535368639,
+        "learned_teacher_roi_mae": 2.1301289708161155,
+        "oracle_teacher_roi_mae": 0.11660867486118286,
+        "learned_roi_improvement_pct": 61.27829238662294,
+        "oracle_roi_improvement_pct": 97.88027529082984,
+        "retained_oracle_roi_gain_fraction": 0.6260535353476263,
+        "sparse_teacher_boundary_mae": 2.447036728759272,
+        "learned_teacher_boundary_mae": 2.2577958178804227,
+        "oracle_teacher_boundary_mae": 0.2519967180124747,
+        "learned_boundary_improvement_pct": 7.733472434424819,
+        "oracle_boundary_improvement_pct": 89.70196421447889,
+        "retained_oracle_boundary_gain_fraction": 0.08621296648459065,
+        "outside_worsening_vs_sparse": 0.17606907894736842,
+        "learned_destroyed_roi_mae": 8.644591568344932,
+        "learned_intact_roi_mae": 66.42323428664636,
+        "maximum_delta_inside": 1.809327244758606,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t00",
+      "direction": "left",
+      "tick": 312,
+      "pair_id": "v7_t00_left_tick312",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.059579040855169296,
+        "learned_delta_mse": 0.00512858247384429,
+        "delta_mse_reduction_pct": 91.39196871881278,
+        "sparse_teacher_roi_mae": 5.273451942420618,
+        "learned_teacher_roi_mae": 1.8619689012206395,
+        "oracle_teacher_roi_mae": 0.11418007829491084,
+        "learned_roi_improvement_pct": 64.69164938732789,
+        "oracle_roi_improvement_pct": 97.83481333400566,
+        "retained_oracle_roi_gain_fraction": 0.6612334319734651,
+        "sparse_teacher_boundary_mae": 2.1964635662508427,
+        "learned_teacher_boundary_mae": 1.8755826449763993,
+        "oracle_teacher_boundary_mae": 0.20527460085833896,
+        "learned_boundary_improvement_pct": 14.60897991684684,
+        "oracle_boundary_improvement_pct": 90.65431341487154,
+        "retained_oracle_boundary_gain_fraction": 0.16115041156387255,
+        "outside_worsening_vs_sparse": 0.16733917771724233,
+        "learned_destroyed_roi_mae": 8.714114832535886,
+        "learned_intact_roi_mae": 66.181607492388,
+        "maximum_delta_inside": 1.883042573928833,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t00",
+      "direction": "right",
+      "tick": 288,
+      "pair_id": "v7_t00_right_tick288",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.061024319380521774,
+        "learned_delta_mse": 0.006152504589408636,
+        "delta_mse_reduction_pct": 89.91794639929661,
+        "sparse_teacher_roi_mae": 5.567134923227703,
+        "learned_teacher_roi_mae": 2.134451483039312,
+        "oracle_teacher_roi_mae": 0.10864279081420831,
+        "learned_roi_improvement_pct": 61.65978528499892,
+        "oracle_roi_improvement_pct": 98.04849725554666,
+        "retained_oracle_roi_gain_fraction": 0.6288702734963211,
+        "sparse_teacher_boundary_mae": 2.6557647679028706,
+        "learned_teacher_boundary_mae": 2.1941088085156566,
+        "oracle_teacher_boundary_mae": 0.2585620870701177,
+        "learned_boundary_improvement_pct": 17.38316453952213,
+        "oracle_boundary_improvement_pct": 90.26411939057796,
+        "retained_oracle_boundary_gain_fraction": 0.19258111259363417,
+        "outside_worsening_vs_sparse": 0.17592105263157895,
+        "learned_destroyed_roi_mae": 9.731460307089186,
+        "learned_intact_roi_mae": 66.29492676685179,
+        "maximum_delta_inside": 1.8913750648498535,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t00",
+      "direction": "right",
+      "tick": 294,
+      "pair_id": "v7_t00_right_tick294",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.06854929029941559,
+        "learned_delta_mse": 0.005426106043159962,
+        "delta_mse_reduction_pct": 92.08437312850455,
+        "sparse_teacher_roi_mae": 5.7843837627953825,
+        "learned_teacher_roi_mae": 1.8022794327834042,
+        "oracle_teacher_roi_mae": 0.12406984362664025,
+        "learned_roi_improvement_pct": 68.84232605078007,
+        "oracle_roi_improvement_pct": 97.8550896912365,
+        "retained_oracle_roi_gain_fraction": 0.7035129830037375,
+        "sparse_teacher_boundary_mae": 2.4998876858798686,
+        "learned_teacher_boundary_mae": 2.085523517172829,
+        "oracle_teacher_boundary_mae": 0.23326894721657532,
+        "learned_boundary_improvement_pct": 16.575311404888133,
+        "oracle_boundary_improvement_pct": 90.66882290215878,
+        "retained_oracle_boundary_gain_fraction": 0.1828115869859107,
+        "outside_worsening_vs_sparse": 0.16022296035498904,
+        "learned_destroyed_roi_mae": 8.998584340629424,
+        "learned_intact_roi_mae": 66.01905695306544,
+        "maximum_delta_inside": 1.8907358646392822,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t00",
+      "direction": "right",
+      "tick": 300,
+      "pair_id": "v7_t00_right_tick300",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.050463806837797165,
+        "learned_delta_mse": 0.004822990391403437,
+        "delta_mse_reduction_pct": 90.44267427761507,
+        "sparse_teacher_roi_mae": 5.447856262931504,
+        "learned_teacher_roi_mae": 2.022832186513122,
+        "oracle_teacher_roi_mae": 0.1194598715016879,
+        "learned_roi_improvement_pct": 62.86920783360332,
+        "oracle_roi_improvement_pct": 97.8072132278063,
+        "retained_oracle_roi_gain_fraction": 0.6427870272427902,
+        "sparse_teacher_boundary_mae": 2.5312008625724425,
+        "learned_teacher_boundary_mae": 1.9641194994159665,
+        "oracle_teacher_boundary_mae": 0.35894096734747744,
+        "learned_boundary_improvement_pct": 22.403649253665115,
+        "oracle_boundary_improvement_pct": 85.81934082533901,
+        "retained_oracle_boundary_gain_fraction": 0.2610559465757422,
+        "outside_worsening_vs_sparse": 0.17921600877192984,
+        "learned_destroyed_roi_mae": 8.781988456931286,
+        "learned_intact_roi_mae": 66.14178373080692,
+        "maximum_delta_inside": 1.8833638429641724,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": true,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t00",
+      "direction": "right",
+      "tick": 306,
+      "pair_id": "v7_t00_right_tick306",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.053301941603422165,
+        "learned_delta_mse": 0.006139487028121948,
+        "delta_mse_reduction_pct": 88.4816821987442,
+        "sparse_teacher_roi_mae": 5.399941638081237,
+        "learned_teacher_roi_mae": 2.044647718610476,
+        "oracle_teacher_roi_mae": 0.09557515920850689,
+        "learned_roi_improvement_pct": 62.135744131171734,
+        "oracle_roi_improvement_pct": 98.23007051530898,
+        "retained_oracle_roi_gain_fraction": 0.6325531866689232,
+        "sparse_teacher_boundary_mae": 2.569207960824835,
+        "learned_teacher_boundary_mae": 2.0239302782020756,
+        "oracle_teacher_boundary_mae": 0.3688096493272384,
+        "learned_boundary_improvement_pct": 21.223571269322232,
+        "oracle_boundary_improvement_pct": 85.64500597262537,
+        "retained_oracle_boundary_gain_fraction": 0.2478086261807945,
+        "outside_worsening_vs_sparse": 0.1675255919339364,
+        "learned_destroyed_roi_mae": 8.75806687629315,
+        "learned_intact_roi_mae": 66.4004138081237,
+        "maximum_delta_inside": 1.6382547616958618,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": true,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t00",
+      "direction": "right",
+      "tick": 312,
+      "pair_id": "v7_t00_right_tick312",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.03077630326151848,
+        "learned_delta_mse": 0.004250438883900642,
+        "delta_mse_reduction_pct": 86.18924811150002,
+        "sparse_teacher_roi_mae": 4.86297114913427,
+        "learned_teacher_roi_mae": 1.7124759873883808,
+        "oracle_teacher_roi_mae": 0.13459653707938582,
+        "learned_roi_improvement_pct": 64.78539693386328,
+        "oracle_roi_improvement_pct": 97.23221600639462,
+        "retained_oracle_roi_gain_fraction": 0.6662955920865011,
+        "sparse_teacher_boundary_mae": 2.307426209623074,
+        "learned_teacher_boundary_mae": 1.8460398041241746,
+        "oracle_teacher_boundary_mae": 0.30679727248669075,
+        "learned_boundary_improvement_pct": 19.995716594303072,
+        "oracle_boundary_improvement_pct": 86.70391836552784,
+        "retained_oracle_boundary_gain_fraction": 0.23062067979447934,
+        "outside_worsening_vs_sparse": 0.1395522803591009,
+        "learned_destroyed_roi_mae": 8.667465527333116,
+        "learned_intact_roi_mae": 66.3768920831972,
+        "maximum_delta_inside": 1.6890500783920288,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "left",
+      "tick": 288,
+      "pair_id": "v7_t01_left_tick288",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.0550362654030323,
+        "learned_delta_mse": 0.0054726554080843925,
+        "delta_mse_reduction_pct": 90.05627404401812,
+        "sparse_teacher_roi_mae": 8.414252347201767,
+        "learned_teacher_roi_mae": 2.6867125655835786,
+        "oracle_teacher_roi_mae": 0.09245623147072134,
+        "learned_roi_improvement_pct": 68.06950332934728,
+        "oracle_roi_improvement_pct": 98.90119492908399,
+        "retained_oracle_roi_gain_fraction": 0.6882576431776762,
+        "sparse_teacher_boundary_mae": 1.6942152833841646,
+        "learned_teacher_boundary_mae": 1.7843558214851691,
+        "oracle_teacher_boundary_mae": 0.1363672704278047,
+        "learned_boundary_improvement_pct": -5.320489018429253,
+        "oracle_boundary_improvement_pct": 91.95100694904525,
+        "retained_oracle_boundary_gain_fraction": -0.05786221592306877,
+        "outside_worsening_vs_sparse": 0.12103997999621975,
+        "learned_destroyed_roi_mae": 9.784732449680904,
+        "learned_intact_roi_mae": 66.9461601006382,
+        "maximum_delta_inside": 1.8484693765640259,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "left",
+      "tick": 294,
+      "pair_id": "v7_t01_left_tick294",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.058828163892030716,
+        "learned_delta_mse": 0.0046081263571977615,
+        "delta_mse_reduction_pct": 92.16680234036335,
+        "sparse_teacher_roi_mae": 8.740713787125674,
+        "learned_teacher_roi_mae": 2.2043853744783997,
+        "oracle_teacher_roi_mae": 0.09278350515463918,
+        "learned_roi_improvement_pct": 74.78025904789068,
+        "oracle_roi_improvement_pct": 98.93849052360802,
+        "retained_oracle_roi_gain_fraction": 0.7558257524663481,
+        "sparse_teacher_boundary_mae": 1.5649443846429854,
+        "learned_teacher_boundary_mae": 1.5555555555555556,
+        "oracle_teacher_boundary_mae": 0.16114500347128782,
+        "learned_boundary_improvement_pct": 0.5999465015858484,
+        "oracle_boundary_improvement_pct": 89.70282873611191,
+        "retained_oracle_boundary_gain_fraction": 0.006688155881357689,
+        "outside_worsening_vs_sparse": 0.11017808483492944,
+        "learned_destroyed_roi_mae": 10.146129610027,
+        "learned_intact_roi_mae": 66.97356713303878,
+        "maximum_delta_inside": 1.8487257957458496,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "left",
+      "tick": 300,
+      "pair_id": "v7_t01_left_tick300",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.052902113646268845,
+        "learned_delta_mse": 0.005535429809242487,
+        "delta_mse_reduction_pct": 89.53646758567103,
+        "sparse_teacher_roi_mae": 8.317296997729505,
+        "learned_teacher_roi_mae": 3.015627636766691,
+        "oracle_teacher_roi_mae": 0.1071019572958855,
+        "learned_roi_improvement_pct": 63.7426962438649,
+        "oracle_roi_improvement_pct": 98.71229851086089,
+        "retained_oracle_roi_gain_fraction": 0.6457421942905277,
+        "sparse_teacher_boundary_mae": 1.6007654586771918,
+        "learned_teacher_boundary_mae": 1.789598493937627,
+        "oracle_teacher_boundary_mae": 0.1558027446533758,
+        "learned_boundary_improvement_pct": -11.796421158192612,
+        "oracle_boundary_improvement_pct": 90.26698484722895,
+        "retained_oracle_boundary_gain_fraction": -0.1306836733071044,
+        "outside_worsening_vs_sparse": 0.11319892144972278,
+        "learned_destroyed_roi_mae": 9.671248887763868,
+        "learned_intact_roi_mae": 66.27924797496318,
+        "maximum_delta_inside": 1.8737221956253052,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "left",
+      "tick": 306,
+      "pair_id": "v7_t01_left_tick306",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.05523335933685303,
+        "learned_delta_mse": 0.004920002073049545,
+        "delta_mse_reduction_pct": 91.0923359865841,
+        "sparse_teacher_roi_mae": 8.569710358370152,
+        "learned_teacher_roi_mae": 2.5846013784057438,
+        "oracle_teacher_roi_mae": 0.10047456407055412,
+        "learned_roi_improvement_pct": 69.84027148733998,
+        "oracle_roi_improvement_pct": 98.82756172765606,
+        "retained_oracle_roi_gain_fraction": 0.7066881977701952,
+        "sparse_teacher_boundary_mae": 1.5514292548738189,
+        "learned_teacher_boundary_mae": 1.4756606893239446,
+        "oracle_teacher_boundary_mae": 0.14107164214806842,
+        "learned_boundary_improvement_pct": 4.883791208129354,
+        "oracle_boundary_improvement_pct": 90.90698839764097,
+        "retained_oracle_boundary_gain_fraction": 0.05372294577361764,
+        "outside_worsening_vs_sparse": 0.09860887096774193,
+        "learned_destroyed_roi_mae": 10.013582704344625,
+        "learned_intact_roi_mae": 66.77622576092293,
+        "maximum_delta_inside": 1.8461898565292358,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "left",
+      "tick": 312,
+      "pair_id": "v7_t01_left_tick312",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.05772867053747177,
+        "learned_delta_mse": 0.00563312042504549,
+        "delta_mse_reduction_pct": 90.24207491251852,
+        "sparse_teacher_roi_mae": 8.187039764359351,
+        "learned_teacher_roi_mae": 2.788496314279578,
+        "oracle_teacher_roi_mae": 0.10693830547229764,
+        "learned_roi_improvement_pct": 65.9401151754662,
+        "oracle_roi_improvement_pct": 98.69380986839917,
+        "retained_oracle_roi_gain_fraction": 0.66812817605676,
+        "sparse_teacher_boundary_mae": 1.5075151279003707,
+        "learned_teacher_boundary_mae": 1.647071644016864,
+        "oracle_teacher_boundary_mae": 0.134812432489759,
+        "learned_boundary_improvement_pct": -9.257387440672927,
+        "oracle_boundary_improvement_pct": 91.05730814937013,
+        "retained_oracle_boundary_gain_fraction": -0.10166550745698673,
+        "outside_worsening_vs_sparse": 0.11143985871345766,
+        "learned_destroyed_roi_mae": 10.237767320201277,
+        "learned_intact_roi_mae": 66.36074036573392,
+        "maximum_delta_inside": 1.872782588005066,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "right",
+      "tick": 288,
+      "pair_id": "v7_t01_right_tick288",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.03211630508303642,
+        "learned_delta_mse": 0.006526199635118246,
+        "delta_mse_reduction_pct": 79.67948175157505,
+        "sparse_teacher_roi_mae": 6.354813064897934,
+        "learned_teacher_roi_mae": 2.4061323129303984,
+        "oracle_teacher_roi_mae": 0.0986227325424442,
+        "learned_roi_improvement_pct": 62.13685141705984,
+        "oracle_roi_improvement_pct": 98.44806241292594,
+        "retained_oracle_roi_gain_fraction": 0.6311637821416529,
+        "sparse_teacher_boundary_mae": 2.0787379038826037,
+        "learned_teacher_boundary_mae": 2.028588992995913,
+        "oracle_teacher_boundary_mae": 0.16231318462913877,
+        "learned_boundary_improvement_pct": 2.412469161842096,
+        "oracle_boundary_improvement_pct": 92.19174363800384,
+        "retained_oracle_boundary_gain_fraction": 0.026167952428742362,
+        "outside_worsening_vs_sparse": 0.07987735379126765,
+        "learned_destroyed_roi_mae": 9.25381210034432,
+        "learned_intact_roi_mae": 67.30971778160354,
+        "maximum_delta_inside": 1.2060904502868652,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "right",
+      "tick": 294,
+      "pair_id": "v7_t01_right_tick294",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.023780833929777145,
+        "learned_delta_mse": 0.004416747018694878,
+        "delta_mse_reduction_pct": 81.4272828625894,
+        "sparse_teacher_roi_mae": 6.013198244589277,
+        "learned_teacher_roi_mae": 2.3358745734444173,
+        "oracle_teacher_roi_mae": 0.08394819823498217,
+        "learned_roi_improvement_pct": 61.15420648992812,
+        "oracle_roi_improvement_pct": 98.60393429884805,
+        "retained_oracle_roi_gain_fraction": 0.6202004709526339,
+        "sparse_teacher_boundary_mae": 1.6058361684090505,
+        "learned_teacher_boundary_mae": 2.0173943001095775,
+        "oracle_teacher_boundary_mae": 0.14898616928826333,
+        "learned_boundary_improvement_pct": -25.62889912414103,
+        "oracle_boundary_improvement_pct": 90.722206149095,
+        "retained_oracle_boundary_gain_fraction": -0.28249863194488345,
+        "outside_worsening_vs_sparse": 0.08901209677419354,
+        "learned_destroyed_roi_mae": 9.46917559487211,
+        "learned_intact_roi_mae": 67.11501629365469,
+        "maximum_delta_inside": 1.1441066265106201,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "right",
+      "tick": 300,
+      "pair_id": "v7_t01_right_tick300",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.04691101238131523,
+        "learned_delta_mse": 0.007666884455829859,
+        "delta_mse_reduction_pct": 83.65653592484907,
+        "sparse_teacher_roi_mae": 7.608460403344811,
+        "learned_teacher_roi_mae": 2.1710934617867683,
+        "oracle_teacher_roi_mae": 0.0838662075750123,
+        "learned_roi_improvement_pct": 71.46474652306375,
+        "oracle_roi_improvement_pct": 98.89772433410913,
+        "retained_oracle_roi_gain_fraction": 0.7226126486149699,
+        "sparse_teacher_boundary_mae": 1.8444588074912633,
+        "learned_teacher_boundary_mae": 1.9446979765148373,
+        "oracle_teacher_boundary_mae": 0.14766334443763698,
+        "learned_boundary_improvement_pct": -5.43461142186819,
+        "oracle_boundary_improvement_pct": 91.99421836704063,
+        "retained_oracle_boundary_gain_fraction": -0.05907557581700464,
+        "outside_worsening_vs_sparse": 0.12289818548387096,
+        "learned_destroyed_roi_mae": 9.023692088354649,
+        "learned_intact_roi_mae": 67.03713723561239,
+        "maximum_delta_inside": 1.8539741039276123,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "right",
+      "tick": 306,
+      "pair_id": "v7_t01_right_tick306",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.04700822755694389,
+        "learned_delta_mse": 0.006608716212213039,
+        "delta_mse_reduction_pct": 85.94136270250245,
+        "sparse_teacher_roi_mae": 7.5781269214215445,
+        "learned_teacher_roi_mae": 2.9043285784554844,
+        "oracle_teacher_roi_mae": 0.0805050108272104,
+        "learned_roi_improvement_pct": 61.67484909436335,
+        "oracle_roi_improvement_pct": 98.93766610585998,
+        "retained_oracle_roi_gain_fraction": 0.6233707699186409,
+        "sparse_teacher_boundary_mae": 1.7673202611354617,
+        "learned_teacher_boundary_mae": 2.3100356590209086,
+        "oracle_teacher_boundary_mae": 0.15607415743647457,
+        "learned_boundary_improvement_pct": -30.708378657797144,
+        "oracle_boundary_improvement_pct": 91.16888088318522,
+        "retained_oracle_boundary_gain_fraction": -0.3368296107214897,
+        "outside_worsening_vs_sparse": 0.12815524193548386,
+        "learned_destroyed_roi_mae": 10.631087063453025,
+        "learned_intact_roi_mae": 65.72929476143631,
+        "maximum_delta_inside": 1.7773815393447876,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "right",
+      "tick": 312,
+      "pair_id": "v7_t01_right_tick312",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.04762851074337959,
+        "learned_delta_mse": 0.005991870071738958,
+        "delta_mse_reduction_pct": 87.41957290240944,
+        "sparse_teacher_roi_mae": 7.662076230478357,
+        "learned_teacher_roi_mae": 2.4342515967013036,
+        "oracle_teacher_roi_mae": 0.09370388588293163,
+        "learned_roi_improvement_pct": 68.22986977056833,
+        "oracle_roi_improvement_pct": 98.77704315300082,
+        "retained_oracle_roi_gain_fraction": 0.6907462259715913,
+        "sparse_teacher_boundary_mae": 1.7217714842593141,
+        "learned_teacher_boundary_mae": 2.112953858911331,
+        "oracle_teacher_boundary_mae": 0.1407135430934594,
+        "learned_boundary_improvement_pct": -22.71976149147916,
+        "oracle_boundary_improvement_pct": 91.82739728356039,
+        "retained_oracle_boundary_gain_fraction": -0.24741811445794532,
+        "outside_worsening_vs_sparse": 0.12555780226184476,
+        "learned_destroyed_roi_mae": 8.658059018384161,
+        "learned_intact_roi_mae": 67.23765678799803,
+        "maximum_delta_inside": 1.8920950889587402,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "left",
+      "tick": 288,
+      "pair_id": "v7_t02_left_tick288",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.08018013089895248,
+        "learned_delta_mse": 0.009874137118458748,
+        "delta_mse_reduction_pct": 87.68505737300093,
+        "sparse_teacher_roi_mae": 10.95632604591225,
+        "learned_teacher_roi_mae": 5.974147199412611,
+        "oracle_teacher_roi_mae": 0.2925757310053794,
+        "learned_roi_improvement_pct": 45.473079439420886,
+        "oracle_roi_improvement_pct": 97.32961825178123,
+        "retained_oracle_roi_gain_fraction": 0.4672070049816381,
+        "sparse_teacher_boundary_mae": 2.9280805635994294,
+        "learned_teacher_boundary_mae": 2.7070349642888014,
+        "oracle_teacher_boundary_mae": 0.3352350562343325,
+        "learned_boundary_improvement_pct": 7.549163846738599,
+        "oracle_boundary_improvement_pct": 88.55103030969083,
+        "retained_oracle_boundary_gain_fraction": 0.08525212886102845,
+        "outside_worsening_vs_sparse": 0.21385234631990133,
+        "learned_destroyed_roi_mae": 12.030807959721889,
+        "learned_intact_roi_mae": 48.657437514984416,
+        "maximum_delta_inside": 1.8943504095077515,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "left",
+      "tick": 294,
+      "pair_id": "v7_t02_left_tick294",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.07148036360740662,
+        "learned_delta_mse": 0.0069929431192576885,
+        "delta_mse_reduction_pct": 90.21697321285995,
+        "sparse_teacher_roi_mae": 11.095101407036681,
+        "learned_teacher_roi_mae": 5.749460561016543,
+        "oracle_teacher_roi_mae": 0.2869815391992328,
+        "learned_roi_improvement_pct": 48.18018916555239,
+        "oracle_roi_improvement_pct": 97.41343924069747,
+        "retained_oracle_roi_gain_fraction": 0.49459488897116805,
+        "sparse_teacher_boundary_mae": 2.4446270448848164,
+        "learned_teacher_boundary_mae": 2.4274393422872453,
+        "oracle_teacher_boundary_mae": 0.2402500974156654,
+        "learned_boundary_improvement_pct": 0.7030807678224352,
+        "oracle_boundary_improvement_pct": 90.17232105329239,
+        "retained_oracle_boundary_gain_fraction": 0.00779707963164118,
+        "outside_worsening_vs_sparse": 0.1931140350877193,
+        "learned_destroyed_roi_mae": 12.326381188563893,
+        "learned_intact_roi_mae": 48.81866608726924,
+        "maximum_delta_inside": 1.8792099952697754,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "left",
+      "tick": 300,
+      "pair_id": "v7_t02_left_tick300",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.06934646517038345,
+        "learned_delta_mse": 0.009501180611550808,
+        "delta_mse_reduction_pct": 86.298969113701,
+        "sparse_teacher_roi_mae": 10.751138815631743,
+        "learned_teacher_roi_mae": 6.091864304872932,
+        "oracle_teacher_roi_mae": 0.3733717031943029,
+        "learned_roi_improvement_pct": 43.33749745640345,
+        "oracle_roi_improvement_pct": 96.52714275578475,
+        "retained_oracle_roi_gain_fraction": 0.44896695602031883,
+        "sparse_teacher_boundary_mae": 2.630750225558629,
+        "learned_teacher_boundary_mae": 2.4525653242101395,
+        "oracle_teacher_boundary_mae": 0.2758640701987077,
+        "learned_boundary_improvement_pct": 6.773159215852682,
+        "oracle_boundary_improvement_pct": 89.51386309811572,
+        "retained_oracle_boundary_gain_fraction": 0.07566603631471758,
+        "outside_worsening_vs_sparse": 0.21689144736842106,
+        "learned_destroyed_roi_mae": 12.220091105250539,
+        "learned_intact_roi_mae": 48.45872542555742,
+        "maximum_delta_inside": 1.8570246696472168,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "left",
+      "tick": 306,
+      "pair_id": "v7_t02_left_tick306",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.07692892104387283,
+        "learned_delta_mse": 0.010496054776012897,
+        "delta_mse_reduction_pct": 86.3561653620139,
+        "sparse_teacher_roi_mae": 10.969910355730041,
+        "learned_teacher_roi_mae": 6.5023572359745865,
+        "oracle_teacher_roi_mae": 0.2642452045185507,
+        "learned_roi_improvement_pct": 40.72552076436856,
+        "oracle_roi_improvement_pct": 97.59118173303465,
+        "retained_oracle_roi_gain_fraction": 0.4173073841423006,
+        "sparse_teacher_boundary_mae": 2.7502701300946537,
+        "learned_teacher_boundary_mae": 2.6334010459437267,
+        "oracle_teacher_boundary_mae": 0.2986270258068786,
+        "learned_boundary_improvement_pct": 4.2493674665660865,
+        "oracle_boundary_improvement_pct": 89.14190200667302,
+        "retained_oracle_boundary_gain_fraction": 0.04766969708867089,
+        "outside_worsening_vs_sparse": 0.1982017543859649,
+        "learned_destroyed_roi_mae": 12.277192032785903,
+        "learned_intact_roi_mae": 48.839805352433466,
+        "maximum_delta_inside": 1.8619147539138794,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "left",
+      "tick": 312,
+      "pair_id": "v7_t02_left_tick312",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.07659944146871567,
+        "learned_delta_mse": 0.008512692525982857,
+        "delta_mse_reduction_pct": 88.88674334595564,
+        "sparse_teacher_roi_mae": 11.502677527871015,
+        "learned_teacher_roi_mae": 6.186445471709423,
+        "oracle_teacher_roi_mae": 0.28266602733157514,
+        "learned_roi_improvement_pct": 46.21734412079579,
+        "oracle_roi_improvement_pct": 97.5426066961655,
+        "retained_oracle_roi_gain_fraction": 0.47381698814711537,
+        "sparse_teacher_boundary_mae": 2.717537622368933,
+        "learned_teacher_boundary_mae": 2.476019538509746,
+        "oracle_teacher_boundary_mae": 0.27669965855556033,
+        "learned_boundary_improvement_pct": 8.887386944385726,
+        "oracle_boundary_improvement_pct": 89.81800081522493,
+        "retained_oracle_boundary_gain_fraction": 0.09894883947226797,
+        "outside_worsening_vs_sparse": 0.20424342105263157,
+        "learned_destroyed_roi_mae": 12.491409246883242,
+        "learned_intact_roi_mae": 48.16566770558619,
+        "maximum_delta_inside": 1.8805921077728271,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "right",
+      "tick": 288,
+      "pair_id": "v7_t02_right_tick288",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.0763486996293068,
+        "learned_delta_mse": 0.008053367026150227,
+        "delta_mse_reduction_pct": 89.45186091544262,
+        "sparse_teacher_roi_mae": 11.256004780559557,
+        "learned_teacher_roi_mae": 5.822806439871518,
+        "oracle_teacher_roi_mae": 0.21029459342260295,
+        "learned_roi_improvement_pct": 48.26933220632432,
+        "oracle_roi_improvement_pct": 98.1317119393392,
+        "retained_oracle_roi_gain_fraction": 0.49188311558410747,
+        "sparse_teacher_boundary_mae": 3.044088854586973,
+        "learned_teacher_boundary_mae": 2.4930015546712188,
+        "oracle_teacher_boundary_mae": 0.22042890115782823,
+        "learned_boundary_improvement_pct": 18.103522145398305,
+        "oracle_boundary_improvement_pct": 92.75878886302297,
+        "retained_oracle_boundary_gain_fraction": 0.1951677287651071,
+        "outside_worsening_vs_sparse": 0.18430736876370615,
+        "learned_destroyed_roi_mae": 12.13088376560999,
+        "learned_intact_roi_mae": 49.00643912103747,
+        "maximum_delta_inside": 1.899192452430725,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "right",
+      "tick": 294,
+      "pair_id": "v7_t02_right_tick294",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.0785810649394989,
+        "learned_delta_mse": 0.008099183440208435,
+        "delta_mse_reduction_pct": 89.69321242153673,
+        "sparse_teacher_roi_mae": 11.182756964457253,
+        "learned_teacher_roi_mae": 5.846902017291066,
+        "oracle_teacher_roi_mae": 0.21041465561396794,
+        "learned_roi_improvement_pct": 47.71502201224095,
+        "oracle_roi_improvement_pct": 98.11840088913011,
+        "retained_oracle_roi_gain_fraction": 0.48630044497114283,
+        "sparse_teacher_boundary_mae": 2.9085858172970336,
+        "learned_teacher_boundary_mae": 2.6092315878153682,
+        "oracle_teacher_boundary_mae": 0.2245377555092449,
+        "learned_boundary_improvement_pct": 10.29208860544665,
+        "oracle_boundary_improvement_pct": 92.28017429728413,
+        "retained_oracle_boundary_gain_fraction": 0.11153087522667969,
+        "outside_worsening_vs_sparse": 0.1921728943941886,
+        "learned_destroyed_roi_mae": 11.899375600384246,
+        "learned_intact_roi_mae": 49.1128347142171,
+        "maximum_delta_inside": 1.9012749195098877,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "right",
+      "tick": 300,
+      "pair_id": "v7_t02_right_tick300",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.0660938248038292,
+        "learned_delta_mse": 0.007546557113528252,
+        "delta_mse_reduction_pct": 88.58205416931622,
+        "sparse_teacher_roi_mae": 10.935637870737272,
+        "learned_teacher_roi_mae": 5.525415953710374,
+        "oracle_teacher_roi_mae": 0.2000080148951579,
+        "learned_roi_improvement_pct": 49.47330901934983,
+        "oracle_roi_improvement_pct": 98.17104390928708,
+        "retained_oracle_roi_gain_fraction": 0.5039501165441881,
+        "sparse_teacher_boundary_mae": 2.9788647158914556,
+        "learned_teacher_boundary_mae": 2.6614048713031524,
+        "oracle_teacher_boundary_mae": 0.21122099020917395,
+        "learned_boundary_improvement_pct": 10.657074921688752,
+        "oracle_boundary_improvement_pct": 92.90934599740747,
+        "retained_oracle_boundary_gain_fraction": 0.11470401397493558,
+        "outside_worsening_vs_sparse": 0.18534173262746712,
+        "learned_destroyed_roi_mae": 12.206932749459654,
+        "learned_intact_roi_mae": 49.4630576068684,
+        "maximum_delta_inside": 1.8943320512771606,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "right",
+      "tick": 306,
+      "pair_id": "v7_t02_right_tick306",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.07873010635375977,
+        "learned_delta_mse": 0.0089737419039011,
+        "delta_mse_reduction_pct": 88.6018928215603,
+        "sparse_teacher_roi_mae": 11.9398818368756,
+        "learned_teacher_roi_mae": 6.481467826909222,
+        "oracle_teacher_roi_mae": 0.19028177545347771,
+        "learned_roi_improvement_pct": 45.7158126398571,
+        "oracle_roi_improvement_pct": 98.40633451776881,
+        "retained_oracle_roi_gain_fraction": 0.4645616856260649,
+        "sparse_teacher_boundary_mae": 2.762529860218153,
+        "learned_teacher_boundary_mae": 2.592559748148805,
+        "oracle_teacher_boundary_mae": 0.1931598233536004,
+        "learned_boundary_improvement_pct": 6.152697732502536,
+        "oracle_boundary_improvement_pct": 93.00786477875945,
+        "retained_oracle_boundary_gain_fraction": 0.06615244578658094,
+        "outside_worsening_vs_sparse": 0.1968348024602522,
+        "learned_destroyed_roi_mae": 12.683156595220941,
+        "learned_intact_roi_mae": 48.38612587055716,
+        "maximum_delta_inside": 1.899074673652649,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "right",
+      "tick": 312,
+      "pair_id": "v7_t02_right_tick312",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.054130010306835175,
+        "learned_delta_mse": 0.009946020320057869,
+        "delta_mse_reduction_pct": 81.62568182847372,
+        "sparse_teacher_roi_mae": 10.165745452089338,
+        "learned_teacher_roi_mae": 6.081692126711095,
+        "oracle_teacher_roi_mae": 0.20637208790188222,
+        "learned_roi_improvement_pct": 40.174656591847466,
+        "oracle_roi_improvement_pct": 97.96992666327813,
+        "retained_oracle_roi_gain_fraction": 0.41007131433227917,
+        "sparse_teacher_boundary_mae": 2.9544035854431785,
+        "learned_teacher_boundary_mae": 2.6780025800336986,
+        "oracle_teacher_boundary_mae": 0.2655522763393451,
+        "learned_boundary_improvement_pct": 9.355560180449011,
+        "oracle_boundary_improvement_pct": 91.01164520488115,
+        "retained_oracle_boundary_gain_fraction": 0.10279519900325076,
+        "outside_worsening_vs_sparse": 0.18289109614857457,
+        "learned_destroyed_roi_mae": 11.560158501440922,
+        "learned_intact_roi_mae": 49.23046875,
+        "maximum_delta_inside": 1.7527977228164673,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "left",
+      "tick": 288,
+      "pair_id": "v7_t03_left_tick288",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.028701812028884888,
+        "learned_delta_mse": 0.0054356371983885765,
+        "delta_mse_reduction_pct": 81.0616932724726,
+        "sparse_teacher_roi_mae": 13.574288005443234,
+        "learned_teacher_roi_mae": 9.384240134136858,
+        "oracle_teacher_roi_mae": 0.16111977015090398,
+        "learned_roi_improvement_pct": 30.867533307280528,
+        "oracle_roi_improvement_pct": 98.8130517778443,
+        "retained_oracle_roi_gain_fraction": 0.3123831594299732,
+        "sparse_teacher_boundary_mae": 2.9991961876327724,
+        "learned_teacher_boundary_mae": 3.9128630612332778,
+        "oracle_teacher_boundary_mae": 0.16342271895813,
+        "learned_boundary_improvement_pct": -30.46372482627257,
+        "oracle_boundary_improvement_pct": 94.55111607463341,
+        "retained_oracle_boundary_gain_fraction": -0.3221931806941993,
+        "outside_worsening_vs_sparse": 0.13269825596963206,
+        "learned_destroyed_roi_mae": 14.341628596423018,
+        "learned_intact_roi_mae": 28.346291796267497,
+        "maximum_delta_inside": 1.1952241659164429,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": false,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": false,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "left",
+      "tick": 294,
+      "pair_id": "v7_t03_left_tick294",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.029582098126411438,
+        "learned_delta_mse": 0.005535554140806198,
+        "delta_mse_reduction_pct": 81.28748638060951,
+        "sparse_teacher_roi_mae": 13.136857260886469,
+        "learned_teacher_roi_mae": 9.350648206648522,
+        "oracle_teacher_roi_mae": 0.15728357294299183,
+        "learned_roi_improvement_pct": 28.821269646515557,
+        "oracle_roi_improvement_pct": 98.80273059363076,
+        "retained_oracle_roi_gain_fraction": 0.2917051935037664,
+        "sparse_teacher_boundary_mae": 2.8745478555434345,
+        "learned_teacher_boundary_mae": 3.8338405006602745,
+        "oracle_teacher_boundary_mae": 0.1999770479497402,
+        "learned_boundary_improvement_pct": -33.37194902728399,
+        "oracle_boundary_improvement_pct": 93.04318251080448,
+        "retained_oracle_boundary_gain_fraction": -0.3586716202813541,
+        "outside_worsening_vs_sparse": 0.15141465710055443,
+        "learned_destroyed_roi_mae": 15.072161741835147,
+        "learned_intact_roi_mae": 28.462830482115084,
+        "maximum_delta_inside": 1.202554702758789,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": false,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": false,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "left",
+      "tick": 300,
+      "pair_id": "v7_t03_left_tick300",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.03042171336710453,
+        "learned_delta_mse": 0.0060887811705470085,
+        "delta_mse_reduction_pct": 79.9854101014215,
+        "sparse_teacher_roi_mae": 14.179885546267496,
+        "learned_teacher_roi_mae": 10.696423017107309,
+        "oracle_teacher_roi_mae": 0.16402282240231336,
+        "learned_roi_improvement_pct": 24.56622458477546,
+        "oracle_roi_improvement_pct": 98.84327118249917,
+        "retained_oracle_roi_gain_fraction": 0.24853714664519386,
+        "sparse_teacher_boundary_mae": 2.8591415265975773,
+        "learned_teacher_boundary_mae": 3.778664523167021,
+        "oracle_teacher_boundary_mae": 0.16365236561710542,
+        "learned_boundary_improvement_pct": -32.16080729181987,
+        "oracle_boundary_improvement_pct": 94.27617121801403,
+        "retained_oracle_boundary_gain_fraction": -0.3411339989343423,
+        "outside_worsening_vs_sparse": 0.1368817138671875,
+        "learned_destroyed_roi_mae": 14.192639482892691,
+        "learned_intact_roi_mae": 27.06034457620529,
+        "maximum_delta_inside": 1.1534122228622437,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": false,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": false,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "left",
+      "tick": 306,
+      "pair_id": "v7_t03_left_tick306",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.030603235587477684,
+        "learned_delta_mse": 0.005542005877941847,
+        "delta_mse_reduction_pct": 81.89078451492384,
+        "sparse_teacher_roi_mae": 12.5594612655521,
+        "learned_teacher_roi_mae": 9.35095924863919,
+        "oracle_teacher_roi_mae": 0.18081907091392885,
+        "learned_roi_improvement_pct": 25.54649398627583,
+        "oracle_roi_improvement_pct": 98.56029596261524,
+        "retained_oracle_roi_gain_fraction": 0.2591966038329048,
+        "sparse_teacher_boundary_mae": 3.076764081070219,
+        "learned_teacher_boundary_mae": 3.6690399017482918,
+        "oracle_teacher_boundary_mae": 0.19951771257966355,
+        "learned_boundary_improvement_pct": -19.24995888771739,
+        "oracle_boundary_improvement_pct": 93.5153392550571,
+        "retained_oracle_boundary_gain_fraction": -0.20584814257278541,
+        "outside_worsening_vs_sparse": 0.13736895161290322,
+        "learned_destroyed_roi_mae": 15.589529062986003,
+        "learned_intact_roi_mae": 29.34847395023328,
+        "maximum_delta_inside": 1.158502459526062,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": false,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": false,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "left",
+      "tick": 312,
+      "pair_id": "v7_t03_left_tick312",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.033067405223846436,
+        "learned_delta_mse": 0.0073075927793979645,
+        "delta_mse_reduction_pct": 77.9009186540947,
+        "sparse_teacher_roi_mae": 14.319440124416797,
+        "learned_teacher_roi_mae": 10.2199066874028,
+        "oracle_teacher_roi_mae": 0.18175219688593508,
+        "learned_roi_improvement_pct": 28.62914612159785,
+        "oracle_roi_improvement_pct": 98.730731122818,
+        "retained_oracle_roi_gain_fraction": 0.2899719853789401,
+        "sparse_teacher_boundary_mae": 3.3403380587213642,
+        "learned_teacher_boundary_mae": 4.3025393652753054,
+        "oracle_teacher_boundary_mae": 0.23863659046298158,
+        "learned_boundary_improvement_pct": -28.805506797185032,
+        "oracle_boundary_improvement_pct": 92.85591499219906,
+        "retained_oracle_boundary_gain_fraction": -0.3102172521761809,
+        "outside_worsening_vs_sparse": 0.13611559467930948,
+        "learned_destroyed_roi_mae": 14.906687402799378,
+        "learned_intact_roi_mae": 29.086987266718506,
+        "maximum_delta_inside": 1.1990466117858887,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": false,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": false,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "right",
+      "tick": 288,
+      "pair_id": "v7_t03_right_tick288",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.02792249619960785,
+        "learned_delta_mse": 0.005481136962771416,
+        "delta_mse_reduction_pct": 80.37017563333613,
+        "sparse_teacher_roi_mae": 12.832911514301516,
+        "learned_teacher_roi_mae": 9.011062564198799,
+        "oracle_teacher_roi_mae": 0.14190897597977245,
+        "learned_roi_improvement_pct": 29.781620062162,
+        "oracle_roi_improvement_pct": 98.89417942435257,
+        "retained_oracle_roi_gain_fraction": 0.30114633879886676,
+        "sparse_teacher_boundary_mae": 2.837145313843508,
+        "learned_teacher_boundary_mae": 3.619967442318716,
+        "oracle_teacher_boundary_mae": 0.12976020338474492,
+        "learned_boundary_improvement_pct": -27.59189403008445,
+        "oracle_boundary_improvement_pct": 95.4263814845297,
+        "retained_oracle_boundary_gain_fraction": -0.2891432494960273,
+        "outside_worsening_vs_sparse": 0.14099127000378026,
+        "learned_destroyed_roi_mae": 16.704384284134008,
+        "learned_intact_roi_mae": 31.040877350663717,
+        "maximum_delta_inside": 1.1689928770065308,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": false,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": false,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "right",
+      "tick": 294,
+      "pair_id": "v7_t03_right_tick294",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.03293878585100174,
+        "learned_delta_mse": 0.006721659563481808,
+        "delta_mse_reduction_pct": 79.59348108977919,
+        "sparse_teacher_roi_mae": 14.338917805783819,
+        "learned_teacher_roi_mae": 9.947534148822692,
+        "oracle_teacher_roi_mae": 0.12557943852903267,
+        "learned_roi_improvement_pct": 30.625628212958972,
+        "oracle_roi_improvement_pct": 99.1242056044259,
+        "retained_oracle_roi_gain_fraction": 0.3089621553707719,
+        "sparse_teacher_boundary_mae": 2.8254704517770133,
+        "learned_teacher_boundary_mae": 3.9372886213814846,
+        "oracle_teacher_boundary_mae": 0.1152383705373137,
+        "learned_boundary_improvement_pct": -39.34984239191811,
+        "oracle_boundary_improvement_pct": 95.9214448530213,
+        "retained_oracle_boundary_gain_fraction": -0.41022987562596835,
+        "outside_worsening_vs_sparse": 0.1440591332220262,
+        "learned_destroyed_roi_mae": 14.541930457885588,
+        "learned_intact_roi_mae": 28.00632358170038,
+        "maximum_delta_inside": 1.2351235151290894,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": false,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": false,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "right",
+      "tick": 300,
+      "pair_id": "v7_t03_right_tick300",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.031796302646398544,
+        "learned_delta_mse": 0.00675057852640748,
+        "delta_mse_reduction_pct": 78.76929716804008,
+        "sparse_teacher_roi_mae": 14.836178245496207,
+        "learned_teacher_roi_mae": 10.280446897716498,
+        "oracle_teacher_roi_mae": 0.13737885177361528,
+        "learned_roi_improvement_pct": 30.70690626922526,
+        "oracle_roi_improvement_pct": 99.07402803134076,
+        "retained_oracle_roi_gain_fraction": 0.30993901105455746,
+        "sparse_teacher_boundary_mae": 3.210012494625967,
+        "learned_teacher_boundary_mae": 4.024228826311264,
+        "oracle_teacher_boundary_mae": 0.12242285744034824,
+        "learned_boundary_improvement_pct": -25.364896026056424,
+        "oracle_boundary_improvement_pct": 96.18621866284626,
+        "retained_oracle_boundary_gain_fraction": -0.2637061356467909,
+        "outside_worsening_vs_sparse": 0.13973790322580645,
+        "learned_destroyed_roi_mae": 15.154551201011378,
+        "learned_intact_roi_mae": 28.310472799462705,
+        "maximum_delta_inside": 1.2438441514968872,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": false,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": false,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "right",
+      "tick": 306,
+      "pair_id": "v7_t03_right_tick306",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.030992642045021057,
+        "learned_delta_mse": 0.0064180330373346806,
+        "delta_mse_reduction_pct": 79.29175244881799,
+        "sparse_teacher_roi_mae": 14.117256637168142,
+        "learned_teacher_roi_mae": 10.091866629464286,
+        "oracle_teacher_roi_mae": 0.14127686472819218,
+        "learned_roi_improvement_pct": 28.513967771229314,
+        "oracle_roi_improvement_pct": 98.99926119954328,
+        "retained_oracle_roi_gain_fraction": 0.28802202587912706,
+        "sparse_teacher_boundary_mae": 2.873488105474348,
+        "learned_teacher_boundary_mae": 3.962242942103755,
+        "oracle_teacher_boundary_mae": 0.1327792201830754,
+        "learned_boundary_improvement_pct": -37.88965872366742,
+        "oracle_boundary_improvement_pct": 95.37916235219087,
+        "retained_oracle_boundary_gain_fraction": -0.397253003583304,
+        "outside_worsening_vs_sparse": 0.1436878425844254,
+        "learned_destroyed_roi_mae": 15.012221229061314,
+        "learned_intact_roi_mae": 28.86514795353982,
+        "maximum_delta_inside": 1.3105789422988892,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": false,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": false,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "right",
+      "tick": 312,
+      "pair_id": "v7_t03_right_tick312",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.03049006499350071,
+        "learned_delta_mse": 0.00646140705794096,
+        "delta_mse_reduction_pct": 78.80815583922737,
+        "sparse_teacher_roi_mae": 12.830594184576485,
+        "learned_teacher_roi_mae": 10.027496222147597,
+        "oracle_teacher_roi_mae": 0.1302149178255373,
+        "learned_roi_improvement_pct": 21.84698480915608,
+        "oracle_roi_improvement_pct": 98.98512168686571,
+        "retained_oracle_roi_gain_fraction": 0.22070978382254133,
+        "sparse_teacher_boundary_mae": 2.7937137252794497,
+        "learned_teacher_boundary_mae": 3.9012897678417886,
+        "oracle_teacher_boundary_mae": 0.12173498125806105,
+        "learned_boundary_improvement_pct": -39.64529481099751,
+        "oracle_boundary_improvement_pct": 95.64253917083491,
+        "retained_oracle_boundary_gain_fraction": -0.4145152894799649,
+        "outside_worsening_vs_sparse": 0.14931283274004536,
+        "learned_destroyed_roi_mae": 16.168562588890644,
+        "learned_intact_roi_mae": 30.0389785477244,
+        "maximum_delta_inside": 1.3502910137176514,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": false,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": false,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "left",
+      "tick": 288,
+      "pair_id": "v7_t04_left_tick288",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.05226490646600723,
+        "learned_delta_mse": 0.005368209443986416,
+        "delta_mse_reduction_pct": 89.72884520997303,
+        "sparse_teacher_roi_mae": 5.853411799922333,
+        "learned_teacher_roi_mae": 1.7382348995188988,
+        "oracle_teacher_roi_mae": 0.22730412876601871,
+        "learned_roi_improvement_pct": 70.30390208421757,
+        "oracle_roi_improvement_pct": 96.11672411688112,
+        "retained_oracle_roi_gain_fraction": 0.7314429692664691,
+        "sparse_teacher_boundary_mae": 1.8840778756648937,
+        "learned_teacher_boundary_mae": 1.7988121259973404,
+        "oracle_teacher_boundary_mae": 0.3098936170212766,
+        "learned_boundary_improvement_pct": 4.525595824294837,
+        "oracle_boundary_improvement_pct": 83.55197409704124,
+        "retained_oracle_boundary_gain_fraction": 0.05416503766911114,
+        "outside_worsening_vs_sparse": 0.12067540322580646,
+        "learned_destroyed_roi_mae": 8.916522614989644,
+        "learned_intact_roi_mae": 71.85846889023128,
+        "maximum_delta_inside": 1.8390213251113892,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "left",
+      "tick": 294,
+      "pair_id": "v7_t04_left_tick294",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.060105375945568085,
+        "learned_delta_mse": 0.005096868611872196,
+        "delta_mse_reduction_pct": 91.52011191729677,
+        "sparse_teacher_roi_mae": 6.03589920607525,
+        "learned_teacher_roi_mae": 1.8321252993398343,
+        "oracle_teacher_roi_mae": 0.20342884847201848,
+        "learned_roi_improvement_pct": 69.64619128338386,
+        "oracle_roi_improvement_pct": 96.62968446744001,
+        "retained_oracle_roi_gain_fraction": 0.7207535827859562,
+        "sparse_teacher_boundary_mae": 2.0118617021276597,
+        "learned_teacher_boundary_mae": 1.804468085106383,
+        "oracle_teacher_boundary_mae": 0.4248936429936835,
+        "learned_boundary_improvement_pct": 10.30854242127806,
+        "oracle_boundary_improvement_pct": 78.88057402035467,
+        "retained_oracle_boundary_gain_fraction": 0.13068543870659463,
+        "outside_worsening_vs_sparse": 0.12753024193548387,
+        "learned_destroyed_roi_mae": 8.945806006213324,
+        "learned_intact_roi_mae": 71.70101074387297,
+        "maximum_delta_inside": 1.7855629920959473,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "left",
+      "tick": 300,
+      "pair_id": "v7_t04_left_tick300",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.061746545135974884,
+        "learned_delta_mse": 0.0067022740840911865,
+        "delta_mse_reduction_pct": 89.14550754324505,
+        "sparse_teacher_roi_mae": 5.610861923433725,
+        "learned_teacher_roi_mae": 2.0074214704867104,
+        "oracle_teacher_roi_mae": 0.2134392040122325,
+        "learned_roi_improvement_pct": 64.22258294928398,
+        "oracle_roi_improvement_pct": 96.19596406176376,
+        "retained_oracle_roi_gain_fraction": 0.6676224265297566,
+        "sparse_teacher_boundary_mae": 1.9735816988031916,
+        "learned_teacher_boundary_mae": 1.847109998337766,
+        "oracle_teacher_boundary_mae": 0.31530143575465425,
+        "learned_boundary_improvement_pct": 6.408232329176944,
+        "oracle_boundary_improvement_pct": 84.02389746794584,
+        "retained_oracle_boundary_gain_fraction": 0.0762667826926454,
+        "outside_worsening_vs_sparse": 0.12317707677041331,
+        "learned_destroyed_roi_mae": 9.60505075293407,
+        "learned_intact_roi_mae": 71.34944015360718,
+        "maximum_delta_inside": 1.7671581506729126,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "left",
+      "tick": 306,
+      "pair_id": "v7_t04_left_tick306",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.06559149920940399,
+        "learned_delta_mse": 0.005747396498918533,
+        "delta_mse_reduction_pct": 91.23758937027846,
+        "sparse_teacher_roi_mae": 6.021458755824991,
+        "learned_teacher_roi_mae": 2.105914388807387,
+        "oracle_teacher_roi_mae": 0.2329996548153262,
+        "learned_roi_improvement_pct": 65.0265081236306,
+        "oracle_roi_improvement_pct": 96.1305114879359,
+        "retained_oracle_roi_gain_fraction": 0.6764398432623677,
+        "sparse_teacher_boundary_mae": 1.8848048952792553,
+        "learned_teacher_boundary_mae": 1.8013829787234044,
+        "oracle_teacher_boundary_mae": 0.3422163293716755,
+        "learned_boundary_improvement_pct": 4.426023975467819,
+        "oracle_boundary_improvement_pct": 81.84340828969609,
+        "retained_oracle_boundary_gain_fraction": 0.054079174706425884,
+        "outside_worsening_vs_sparse": 0.11678763112714213,
+        "learned_destroyed_roi_mae": 8.912552991240938,
+        "learned_intact_roi_mae": 71.80779146530894,
+        "maximum_delta_inside": 1.8765482902526855,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "left",
+      "tick": 312,
+      "pair_id": "v7_t04_left_tick312",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.07766450196504593,
+        "learned_delta_mse": 0.00676013994961977,
+        "delta_mse_reduction_pct": 91.29571454322559,
+        "sparse_teacher_roi_mae": 6.0145557365377975,
+        "learned_teacher_roi_mae": 1.7385800841926993,
+        "oracle_teacher_roi_mae": 0.2645265146663035,
+        "learned_roi_improvement_pct": 71.09379045852036,
+        "oracle_roi_improvement_pct": 95.60189436670557,
+        "retained_oracle_roi_gain_fraction": 0.74364416029061,
+        "sparse_teacher_boundary_mae": 2.0008689328457447,
+        "learned_teacher_boundary_mae": 1.9486878740026596,
+        "oracle_teacher_boundary_mae": 0.33503547830784575,
+        "learned_boundary_improvement_pct": 2.6079198885291484,
+        "oracle_boundary_improvement_pct": 83.2555010071879,
+        "retained_oracle_boundary_gain_fraction": 0.03132429517545024,
+        "outside_worsening_vs_sparse": 0.1152503425844254,
+        "learned_destroyed_roi_mae": 8.801806691189162,
+        "learned_intact_roi_mae": 72.05292651881257,
+        "maximum_delta_inside": 1.9010368585586548,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "right",
+      "tick": 288,
+      "pair_id": "v7_t04_right_tick288",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.057227808982133865,
+        "learned_delta_mse": 0.004918390419334173,
+        "delta_mse_reduction_pct": 91.40559370205898,
+        "sparse_teacher_roi_mae": 14.41306206189092,
+        "learned_teacher_roi_mae": 1.4677722687638912,
+        "oracle_teacher_roi_mae": 0.11226990716562125,
+        "learned_roi_improvement_pct": 89.8163744632393,
+        "oracle_roi_improvement_pct": 99.22105443878944,
+        "retained_oracle_roi_gain_fraction": 0.9052148757262806,
+        "sparse_teacher_boundary_mae": 2.5015162605876817,
+        "learned_teacher_boundary_mae": 1.7351249607863641,
+        "oracle_teacher_boundary_mae": 0.20757084596883824,
+        "learned_boundary_improvement_pct": 30.637070479056934,
+        "oracle_boundary_improvement_pct": 91.70219881280829,
+        "retained_oracle_boundary_gain_fraction": 0.3340930847426722,
+        "outside_worsening_vs_sparse": 0.19401041666666666,
+        "learned_destroyed_roi_mae": 8.697098996623355,
+        "learned_intact_roi_mae": 71.51079778594631,
+        "maximum_delta_inside": 1.7098805904388428,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": true,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "right",
+      "tick": 294,
+      "pair_id": "v7_t04_right_tick294",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.05509371683001518,
+        "learned_delta_mse": 0.006317520514130592,
+        "delta_mse_reduction_pct": 88.53313793726693,
+        "sparse_teacher_roi_mae": 14.4879466575483,
+        "learned_teacher_roi_mae": 1.5376987519234058,
+        "oracle_teacher_roi_mae": 0.1321023571570728,
+        "learned_roi_improvement_pct": 89.38635827236253,
+        "oracle_roi_improvement_pct": 99.088191306335,
+        "retained_oracle_roi_gain_fraction": 0.902088907809621,
+        "sparse_teacher_boundary_mae": 2.842256614033253,
+        "learned_teacher_boundary_mae": 2.068719854517411,
+        "oracle_teacher_boundary_mae": 0.3358430145400894,
+        "learned_boundary_improvement_pct": 27.2155848172403,
+        "oracle_boundary_improvement_pct": 88.18393058241433,
+        "retained_oracle_boundary_gain_fraction": 0.308622950207525,
+        "outside_worsening_vs_sparse": 0.18306770833333333,
+        "learned_destroyed_roi_mae": 8.57719268250983,
+        "learned_intact_roi_mae": 71.48903124465721,
+        "maximum_delta_inside": 1.6825639009475708,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": true,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "right",
+      "tick": 300,
+      "pair_id": "v7_t04_right_tick300",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.07145009189844131,
+        "learned_delta_mse": 0.005692251026630402,
+        "delta_mse_reduction_pct": 92.03324883791426,
+        "sparse_teacher_roi_mae": 15.482360766797743,
+        "learned_teacher_roi_mae": 1.6027242236920842,
+        "oracle_teacher_roi_mae": 0.127657152848644,
+        "learned_roi_improvement_pct": 89.64806305812768,
+        "oracle_roi_improvement_pct": 99.17546713468654,
+        "retained_oracle_roi_gain_fraction": 0.9039338623571084,
+        "sparse_teacher_boundary_mae": 2.6664749555578795,
+        "learned_teacher_boundary_mae": 1.8086721772717766,
+        "oracle_teacher_boundary_mae": 0.23754750058003504,
+        "learned_boundary_improvement_pct": 32.16991693464578,
+        "oracle_boundary_improvement_pct": 91.09132826899793,
+        "retained_oracle_boundary_gain_fraction": 0.3531611355983982,
+        "outside_worsening_vs_sparse": 0.1971788330078125,
+        "learned_destroyed_roi_mae": 7.911039814498205,
+        "learned_intact_roi_mae": 71.6875267139682,
+        "maximum_delta_inside": 1.7491594552993774,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": true,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "right",
+      "tick": 306,
+      "pair_id": "v7_t04_right_tick306",
+      "passed": true,
+      "metrics": {
+        "zero_delta_mse": 0.07019123435020447,
+        "learned_delta_mse": 0.007315969094634056,
+        "delta_mse_reduction_pct": 89.57709012761828,
+        "sparse_teacher_roi_mae": 15.471761999914515,
+        "learned_teacher_roi_mae": 1.564313043629253,
+        "oracle_teacher_roi_mae": 0.11700006394656137,
+        "learned_roi_improvement_pct": 89.88923793141404,
+        "oracle_roi_improvement_pct": 99.24378319710964,
+        "retained_oracle_roi_gain_fraction": 0.905741750623146,
+        "sparse_teacher_boundary_mae": 3.3447137976445678,
+        "learned_teacher_boundary_mae": 2.032869809094949,
+        "oracle_teacher_boundary_mae": 0.2279096517829133,
+        "learned_boundary_improvement_pct": 39.22141229164219,
+        "oracle_boundary_improvement_pct": 93.1859744787906,
+        "retained_oracle_boundary_gain_fraction": 0.420893943654247,
+        "outside_worsening_vs_sparse": 0.1972256876627604,
+        "learned_destroyed_roi_mae": 7.658631550265002,
+        "learned_intact_roi_mae": 71.68837621815695,
+        "maximum_delta_inside": 1.7330808639526367,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": true,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": true,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "right",
+      "tick": 312,
+      "pair_id": "v7_t04_right_tick312",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.05776248872280121,
+        "learned_delta_mse": 0.007007136940956116,
+        "delta_mse_reduction_pct": 87.86905291670698,
+        "sparse_teacher_roi_mae": 14.720179197298684,
+        "learned_teacher_roi_mae": 1.5984499887801333,
+        "oracle_teacher_roi_mae": 0.14070781330141904,
+        "learned_roi_improvement_pct": 89.14109694348376,
+        "oracle_roi_improvement_pct": 99.04411616587356,
+        "retained_oracle_roi_gain_fraction": 0.9000140583232145,
+        "sparse_teacher_boundary_mae": 2.8341175379718706,
+        "learned_teacher_boundary_mae": 1.922217710838649,
+        "oracle_teacher_boundary_mae": 0.23695493046115235,
+        "learned_boundary_improvement_pct": 32.175794225732375,
+        "oracle_boundary_improvement_pct": 91.63919889396257,
+        "retained_oracle_boundary_gain_fraction": 0.3511138750019365,
+        "outside_worsening_vs_sparse": 0.18449479166666666,
+        "learned_destroyed_roi_mae": 8.426853815823218,
+        "learned_intact_roi_mae": 71.35590485553087,
+        "maximum_delta_inside": 1.7008346319198608,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": true,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "left",
+      "tick": 288,
+      "pair_id": "v7_t05_left_tick288",
+      "passed": true,
+      "metrics": {
+        "zero_delta_mse": 0.06812586635351181,
+        "learned_delta_mse": 0.005148654337972403,
+        "delta_mse_reduction_pct": 92.44243836657353,
+        "sparse_teacher_roi_mae": 16.160720952807647,
+        "learned_teacher_roi_mae": 1.9322409967571257,
+        "oracle_teacher_roi_mae": 0.2675655825306153,
+        "learned_roi_improvement_pct": 88.0435965548837,
+        "oracle_roi_improvement_pct": 98.34434624970038,
+        "retained_oracle_roi_gain_fraction": 0.8952583438943948,
+        "sparse_teacher_boundary_mae": 2.686552337132699,
+        "learned_teacher_boundary_mae": 1.6873889968171598,
+        "oracle_teacher_boundary_mae": 0.2489281606190526,
+        "learned_boundary_improvement_pct": 37.191285146595185,
+        "oracle_boundary_improvement_pct": 90.73428955101882,
+        "retained_oracle_boundary_gain_fraction": 0.4098922836187852,
+        "outside_worsening_vs_sparse": 0.1856319580078125,
+        "learned_destroyed_roi_mae": 7.456903908516812,
+        "learned_intact_roi_mae": 71.84610748421233,
+        "maximum_delta_inside": 1.7310765981674194,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": true,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": true,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "left",
+      "tick": 294,
+      "pair_id": "v7_t05_left_tick294",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.06658440828323364,
+        "learned_delta_mse": 0.004937995225191116,
+        "delta_mse_reduction_pct": 92.58385656265638,
+        "sparse_teacher_roi_mae": 16.315753541559992,
+        "learned_teacher_roi_mae": 2.3755475350422426,
+        "oracle_teacher_roi_mae": 0.13227513227513227,
+        "learned_roi_improvement_pct": 85.44016046214982,
+        "oracle_roi_improvement_pct": 99.18927966190347,
+        "retained_oracle_roi_gain_fraction": 0.8613850282347155,
+        "sparse_teacher_boundary_mae": 2.7571716021384503,
+        "learned_teacher_boundary_mae": 1.8784726533906724,
+        "oracle_teacher_boundary_mae": 0.23041932447976576,
+        "learned_boundary_improvement_pct": 31.86957779727104,
+        "oracle_boundary_improvement_pct": 91.64290955626217,
+        "retained_oracle_boundary_gain_fraction": 0.34775824940068506,
+        "outside_worsening_vs_sparse": 0.173828125,
+        "learned_destroyed_roi_mae": 7.342663263782216,
+        "learned_intact_roi_mae": 71.9499914661205,
+        "maximum_delta_inside": 1.6571271419525146,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": true,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "left",
+      "tick": 300,
+      "pair_id": "v7_t05_left_tick300",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.07987428456544876,
+        "learned_delta_mse": 0.005201347637921572,
+        "delta_mse_reduction_pct": 93.48808234562702,
+        "sparse_teacher_roi_mae": 16.55094726062468,
+        "learned_teacher_roi_mae": 1.7718610657748763,
+        "oracle_teacher_roi_mae": 0.1505945234661685,
+        "learned_roi_improvement_pct": 89.29450358415316,
+        "oracle_roi_improvement_pct": 99.09011538074054,
+        "retained_oracle_roi_gain_fraction": 0.901144410227508,
+        "sparse_teacher_boundary_mae": 2.7861723324924186,
+        "learned_teacher_boundary_mae": 2.1468852935794205,
+        "oracle_teacher_boundary_mae": 0.2223151730628464,
+        "learned_boundary_improvement_pct": 22.944992722008436,
+        "oracle_boundary_improvement_pct": 92.02076732762721,
+        "retained_oracle_boundary_gain_fraction": 0.2493458095205397,
+        "outside_worsening_vs_sparse": 0.18621354166666668,
+        "learned_destroyed_roi_mae": 8.02309881165728,
+        "learned_intact_roi_mae": 71.57655423280423,
+        "maximum_delta_inside": 1.7741974592208862,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": true,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "left",
+      "tick": 306,
+      "pair_id": "v7_t05_left_tick306",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.06438403576612473,
+        "learned_delta_mse": 0.0056206281296908855,
+        "delta_mse_reduction_pct": 91.27015251093013,
+        "sparse_teacher_roi_mae": 16.124309289127837,
+        "learned_teacher_roi_mae": 1.949251752112135,
+        "oracle_teacher_roi_mae": 0.15827502543496116,
+        "learned_roi_improvement_pct": 87.91109921572604,
+        "oracle_roi_improvement_pct": 99.01840740836148,
+        "retained_oracle_roi_gain_fraction": 0.8878258246789626,
+        "sparse_teacher_boundary_mae": 2.909268224537279,
+        "learned_teacher_boundary_mae": 2.005716612856844,
+        "oracle_teacher_boundary_mae": 0.22323888906135628,
+        "learned_boundary_improvement_pct": 31.057693617237558,
+        "oracle_boundary_improvement_pct": 92.32663089712663,
+        "retained_oracle_boundary_gain_fraction": 0.3363893311762135,
+        "outside_worsening_vs_sparse": 0.18708854166666666,
+        "learned_destroyed_roi_mae": 7.972065545528247,
+        "learned_intact_roi_mae": 71.64135304659499,
+        "maximum_delta_inside": 1.725374698638916,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": true,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "left",
+      "tick": 312,
+      "pair_id": "v7_t05_left_tick312",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.09256652742624283,
+        "learned_delta_mse": 0.007277605589479208,
+        "delta_mse_reduction_pct": 92.13797277284922,
+        "sparse_teacher_roi_mae": 16.33816830943847,
+        "learned_teacher_roi_mae": 2.005973715651135,
+        "oracle_teacher_roi_mae": 0.1608351892854476,
+        "learned_roi_improvement_pct": 87.7221627439577,
+        "oracle_roi_improvement_pct": 99.01558616462206,
+        "retained_oracle_roi_gain_fraction": 0.8859429726357619,
+        "sparse_teacher_boundary_mae": 3.313535076597302,
+        "learned_teacher_boundary_mae": 2.1754503849471925,
+        "oracle_teacher_boundary_mae": 0.27531459752104465,
+        "learned_boundary_improvement_pct": 34.346541241954164,
+        "oracle_boundary_improvement_pct": 91.69121222028024,
+        "retained_oracle_boundary_gain_fraction": 0.3745892371827254,
+        "outside_worsening_vs_sparse": 0.19173091634114584,
+        "learned_destroyed_roi_mae": 7.900836320191159,
+        "learned_intact_roi_mae": 71.54519755931047,
+        "maximum_delta_inside": 1.8755203485488892,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": true,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "right",
+      "tick": 288,
+      "pair_id": "v7_t05_right_tick288",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.02784958854317665,
+        "learned_delta_mse": 0.0041724941693246365,
+        "delta_mse_reduction_pct": 85.01775290914692,
+        "sparse_teacher_roi_mae": 5.569456427955133,
+        "learned_teacher_roi_mae": 1.6632153594154444,
+        "oracle_teacher_roi_mae": 0.11279839292695751,
+        "learned_roi_improvement_pct": 70.1368458317196,
+        "oracle_roi_improvement_pct": 97.97469655457252,
+        "retained_oracle_roi_gain_fraction": 0.7158669360374383,
+        "sparse_teacher_boundary_mae": 1.6140070229388297,
+        "learned_teacher_boundary_mae": 1.8479787234042553,
+        "oracle_teacher_boundary_mae": 0.1559219944730718,
+        "learned_boundary_improvement_pct": -14.496324807769627,
+        "oracle_boundary_improvement_pct": 90.33944758250402,
+        "retained_oracle_boundary_gain_fraction": -0.16046505923705826,
+        "outside_worsening_vs_sparse": 0.12542171355216733,
+        "learned_destroyed_roi_mae": 8.999539608498706,
+        "learned_intact_roi_mae": 71.67765854184641,
+        "maximum_delta_inside": 1.3809467554092407,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "right",
+      "tick": 294,
+      "pair_id": "v7_t05_right_tick294",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.0596017949283123,
+        "learned_delta_mse": 0.005597810726612806,
+        "delta_mse_reduction_pct": 90.60798297543602,
+        "sparse_teacher_roi_mae": 6.155708045729077,
+        "learned_teacher_roi_mae": 1.9127409809102676,
+        "oracle_teacher_roi_mae": 0.13643946281479186,
+        "learned_roi_improvement_pct": 68.92736031824388,
+        "oracle_roi_improvement_pct": 97.78352933892867,
+        "retained_oracle_roi_gain_fraction": 0.7048974483149808,
+        "sparse_teacher_boundary_mae": 1.74634765625,
+        "learned_teacher_boundary_mae": 1.6002305310837766,
+        "oracle_teacher_boundary_mae": 0.25953901574966753,
+        "learned_boundary_improvement_pct": 8.367012412636463,
+        "oracle_boundary_improvement_pct": 85.13818168903518,
+        "retained_oracle_boundary_gain_fraction": 0.09827567663115876,
+        "outside_worsening_vs_sparse": 0.12354167322958669,
+        "learned_destroyed_roi_mae": 8.93103294866264,
+        "learned_intact_roi_mae": 71.63710094909405,
+        "maximum_delta_inside": 1.8451799154281616,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "right",
+      "tick": 300,
+      "pair_id": "v7_t05_right_tick300",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.05090966820716858,
+        "learned_delta_mse": 0.004855277482420206,
+        "delta_mse_reduction_pct": 90.46295595040525,
+        "sparse_teacher_roi_mae": 6.1389128559102675,
+        "learned_teacher_roi_mae": 1.595053319132873,
+        "oracle_teacher_roi_mae": 0.10008629180934533,
+        "learned_roi_improvement_pct": 74.01733244026704,
+        "oracle_roi_improvement_pct": 98.36964143068121,
+        "retained_oracle_roi_gain_fraction": 0.7524408075882367,
+        "sparse_teacher_boundary_mae": 1.5906027676196808,
+        "learned_teacher_boundary_mae": 1.8534751080452128,
+        "oracle_teacher_boundary_mae": 0.1501950397897274,
+        "learned_boundary_improvement_pct": -16.52658638453883,
+        "oracle_boundary_improvement_pct": 90.55735078252802,
+        "retained_oracle_boundary_gain_fraction": -0.18249856297394515,
+        "outside_worsening_vs_sparse": 0.13706988919165827,
+        "learned_destroyed_roi_mae": 9.360310612597067,
+        "learned_intact_roi_mae": 71.44884059534081,
+        "maximum_delta_inside": 1.793140172958374,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "right",
+      "tick": 306,
+      "pair_id": "v7_t05_right_tick306",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.10738486051559448,
+        "learned_delta_mse": 0.014185523614287376,
+        "delta_mse_reduction_pct": 86.79001532788008,
+        "sparse_teacher_roi_mae": 5.620649536238136,
+        "learned_teacher_roi_mae": 1.9298821384275238,
+        "oracle_teacher_roi_mae": 0.19551337359792925,
+        "learned_roi_improvement_pct": 65.66442853294886,
+        "oracle_roi_improvement_pct": 96.52151637746861,
+        "retained_oracle_roi_gain_fraction": 0.6803087124756068,
+        "sparse_teacher_boundary_mae": 2.034769365026596,
+        "learned_teacher_boundary_mae": 1.7914183011968086,
+        "oracle_teacher_boundary_mae": 0.25446808510638297,
+        "learned_boundary_improvement_pct": 11.959638670233595,
+        "oracle_boundary_improvement_pct": 87.49400843750874,
+        "retained_oracle_boundary_gain_fraction": 0.13669094471509538,
+        "outside_worsening_vs_sparse": 0.19976983839465726,
+        "learned_destroyed_roi_mae": 8.990278526747195,
+        "learned_intact_roi_mae": 71.66034296807592,
+        "maximum_delta_inside": 1.9027577638626099,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "right",
+      "tick": 312,
+      "pair_id": "v7_t05_right_tick312",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.056264448910951614,
+        "learned_delta_mse": 0.004531892482191324,
+        "delta_mse_reduction_pct": 91.94537124256946,
+        "sparse_teacher_roi_mae": 6.248777232528042,
+        "learned_teacher_roi_mae": 1.3628990509059533,
+        "oracle_teacher_roi_mae": 0.09502444987260031,
+        "learned_roi_improvement_pct": 78.18934808859282,
+        "oracle_roi_improvement_pct": 98.4793112902481,
+        "retained_oracle_roi_gain_fraction": 0.7939672512345799,
+        "sparse_teacher_boundary_mae": 1.5699822348736703,
+        "learned_teacher_boundary_mae": 1.554166597406915,
+        "oracle_teacher_boundary_mae": 0.16627659574468084,
+        "learned_boundary_improvement_pct": 1.0073768425811462,
+        "oracle_boundary_improvement_pct": 89.40901418810893,
+        "retained_oracle_boundary_gain_fraction": 0.011267061288269115,
+        "outside_worsening_vs_sparse": 0.12831149193548388,
+        "learned_destroyed_roi_mae": 9.238193620578084,
+        "learned_intact_roi_mae": 71.61098468507333,
+        "maximum_delta_inside": 1.840687870979309,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    }
+  ],
+  "eval_rows": [
+    {
+      "scene_id": "v7_t00",
+      "direction": "left",
+      "tick": 318,
+      "pair_id": "v7_t00_left_tick318",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.06584496051073074,
+        "learned_delta_mse": 0.010353638790547848,
+        "delta_mse_reduction_pct": 84.2757308832154,
+        "sparse_teacher_roi_mae": 6.0238508080959114,
+        "learned_teacher_roi_mae": 2.547846889952153,
+        "oracle_teacher_roi_mae": 0.12476439473939077,
+        "learned_roi_improvement_pct": 57.70401739485467,
+        "oracle_roi_improvement_pct": 97.92882661416995,
+        "retained_oracle_roi_gain_fraction": 0.5892444481358169,
+        "sparse_teacher_boundary_mae": 2.4486403194538098,
+        "learned_teacher_boundary_mae": 2.5012660850752977,
+        "oracle_teacher_boundary_mae": 0.2524162733198472,
+        "learned_boundary_improvement_pct": -2.1491831692629537,
+        "oracle_boundary_improvement_pct": 89.69157408238091,
+        "retained_oracle_boundary_gain_fraction": -0.023961929437083446,
+        "outside_worsening_vs_sparse": 0.18943164490816886,
+        "learned_destroyed_roi_mae": 8.928411469660722,
+        "learned_intact_roi_mae": 65.59735890604611,
+        "maximum_delta_inside": 1.8584939241409302,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t00",
+      "direction": "right",
+      "tick": 318,
+      "pair_id": "v7_t00_right_tick318",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.04213966056704521,
+        "learned_delta_mse": 0.006521084811538458,
+        "delta_mse_reduction_pct": 84.52506564175272,
+        "sparse_teacher_roi_mae": 5.200805836872481,
+        "learned_teacher_roi_mae": 2.060147231977567,
+        "oracle_teacher_roi_mae": 0.13376166547135332,
+        "learned_roi_improvement_pct": 60.38792262976612,
+        "oracle_roi_improvement_pct": 97.42805884959184,
+        "retained_oracle_roi_gain_fraction": 0.6198206486181995,
+        "sparse_teacher_boundary_mae": 2.341045686576216,
+        "learned_teacher_boundary_mae": 1.7643349670358057,
+        "oracle_teacher_boundary_mae": 0.2685954671776023,
+        "learned_boundary_improvement_pct": 24.634748601760563,
+        "oracle_boundary_improvement_pct": 88.5266883633346,
+        "retained_oracle_boundary_gain_fraction": 0.27827482375319057,
+        "outside_worsening_vs_sparse": 0.17701938562225877,
+        "learned_destroyed_roi_mae": 8.517005778340412,
+        "learned_intact_roi_mae": 66.44102553631711,
+        "maximum_delta_inside": 1.8032761812210083,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": true,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "left",
+      "tick": 318,
+      "pair_id": "v7_t01_left_tick318",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.048010051250457764,
+        "learned_delta_mse": 0.008626142516732216,
+        "delta_mse_reduction_pct": 82.03263214252459,
+        "sparse_teacher_roi_mae": 7.450089362420226,
+        "learned_teacher_roi_mae": 2.502291110548601,
+        "oracle_teacher_roi_mae": 0.08443790636170302,
+        "learned_roi_improvement_pct": 66.41260273775146,
+        "oracle_roi_improvement_pct": 98.86661887859191,
+        "retained_oracle_roi_gain_fraction": 0.6717393948639637,
+        "sparse_teacher_boundary_mae": 1.6902284415739743,
+        "learned_teacher_boundary_mae": 1.8218514531754575,
+        "oracle_teacher_boundary_mae": 0.13830083147388172,
+        "learned_boundary_improvement_pct": -7.7872912538918815,
+        "oracle_boundary_improvement_pct": 91.81762488003733,
+        "retained_oracle_boundary_gain_fraction": -0.08481259740780953,
+        "outside_worsening_vs_sparse": 0.1388793748424899,
+        "learned_destroyed_roi_mae": 9.755604327749142,
+        "learned_intact_roi_mae": 67.14776632302406,
+        "maximum_delta_inside": 1.7228202819824219,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t01",
+      "direction": "right",
+      "tick": 318,
+      "pair_id": "v7_t01_right_tick318",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.04544956237077713,
+        "learned_delta_mse": 0.008702185936272144,
+        "delta_mse_reduction_pct": 80.85309190596867,
+        "sparse_teacher_roi_mae": 8.073782587309395,
+        "learned_teacher_roi_mae": 3.4208066896212492,
+        "oracle_teacher_roi_mae": 0.07484833829460388,
+        "learned_roi_improvement_pct": 57.630681125868165,
+        "oracle_roi_improvement_pct": 99.0729458282385,
+        "retained_oracle_roi_gain_fraction": 0.5816994805603312,
+        "sparse_teacher_boundary_mae": 1.5822622747364212,
+        "learned_teacher_boundary_mae": 1.8319413620579874,
+        "oracle_teacher_boundary_mae": 0.1297162826511876,
+        "learned_boundary_improvement_pct": -15.779879942037967,
+        "oracle_boundary_improvement_pct": 91.8018469679563,
+        "retained_oracle_boundary_gain_fraction": -0.17189065866557107,
+        "outside_worsening_vs_sparse": 0.1313978527438256,
+        "learned_destroyed_roi_mae": 9.656008861596163,
+        "learned_intact_roi_mae": 65.92261282587309,
+        "maximum_delta_inside": 1.747472882270813,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "left",
+      "tick": 318,
+      "pair_id": "v7_t02_left_tick318",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.08368971943855286,
+        "learned_delta_mse": 0.013965567573904991,
+        "delta_mse_reduction_pct": 83.31268444010155,
+        "sparse_teacher_roi_mae": 11.835251962958523,
+        "learned_teacher_roi_mae": 6.713017992537761,
+        "oracle_teacher_roi_mae": 0.30216572811151404,
+        "learned_roi_improvement_pct": 43.27946702319575,
+        "oracle_roi_improvement_pct": 97.44690075836813,
+        "retained_oracle_roi_gain_fraction": 0.4441338481406673,
+        "sparse_teacher_boundary_mae": 2.508334357576609,
+        "learned_teacher_boundary_mae": 2.6614945757876995,
+        "oracle_teacher_boundary_mae": 0.2864387348321952,
+        "learned_boundary_improvement_pct": -6.1060527177510835,
+        "oracle_boundary_improvement_pct": 88.58052021784953,
+        "retained_oracle_boundary_gain_fraction": -0.06893222914851065,
+        "outside_worsening_vs_sparse": 0.19700109649122807,
+        "learned_destroyed_roi_mae": 12.616279069767442,
+        "learned_intact_roi_mae": 48.613559398225846,
+        "maximum_delta_inside": 1.8944162130355835,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t02",
+      "direction": "right",
+      "tick": 318,
+      "pair_id": "v7_t02_right_tick318",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.07441529631614685,
+        "learned_delta_mse": 0.01239532046020031,
+        "delta_mse_reduction_pct": 83.3430476342661,
+        "sparse_teacher_roi_mae": 11.516090297790585,
+        "learned_teacher_roi_mae": 7.163424122688521,
+        "oracle_teacher_roi_mae": 0.2053714426060804,
+        "learned_roi_improvement_pct": 37.79638803229203,
+        "oracle_roi_improvement_pct": 98.21665654492583,
+        "retained_oracle_roi_gain_fraction": 0.38482666140242083,
+        "sparse_teacher_boundary_mae": 3.0802110583957787,
+        "learned_teacher_boundary_mae": 3.0659186832128764,
+        "oracle_teacher_boundary_mae": 0.2201037555979249,
+        "learned_boundary_improvement_pct": 0.46400635904300536,
+        "oracle_boundary_improvement_pct": 92.8542638337076,
+        "retained_oracle_boundary_gain_fraction": 0.004997146494790943,
+        "outside_worsening_vs_sparse": 0.1739546819318805,
+        "learned_destroyed_roi_mae": 12.742035527737752,
+        "learned_intact_roi_mae": 48.9547685518732,
+        "maximum_delta_inside": 1.8953007459640503,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": false,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": false,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "left",
+      "tick": 318,
+      "pair_id": "v7_t03_left_tick318",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.03157602623105049,
+        "learned_delta_mse": 0.006303749978542328,
+        "delta_mse_reduction_pct": 80.03627837012786,
+        "sparse_teacher_roi_mae": 13.352619556765163,
+        "learned_teacher_roi_mae": 9.92991227643857,
+        "oracle_teacher_roi_mae": 0.1600829508590105,
+        "learned_roi_improvement_pct": 25.63322699172136,
+        "oracle_roi_improvement_pct": 98.80111202016609,
+        "retained_oracle_roi_gain_fraction": 0.25944269722884716,
+        "sparse_teacher_boundary_mae": 3.0085739238244242,
+        "learned_teacher_boundary_mae": 3.8136303611414135,
+        "oracle_teacher_boundary_mae": 0.20122103393505628,
+        "learned_boundary_improvement_pct": -26.758738781250273,
+        "oracle_boundary_improvement_pct": 93.3117470592423,
+        "retained_oracle_boundary_gain_fraction": -0.2867670965828293,
+        "outside_worsening_vs_sparse": 0.15246471774193548,
+        "learned_destroyed_roi_mae": 14.468429237947122,
+        "learned_intact_roi_mae": 28.133230462674963,
+        "maximum_delta_inside": 1.1898388862609863,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": false,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": false,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t03",
+      "direction": "right",
+      "tick": 318,
+      "pair_id": "v7_t03_right_tick318",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.027533957734704018,
+        "learned_delta_mse": 0.011303027160465717,
+        "delta_mse_reduction_pct": 58.948774203211286,
+        "sparse_teacher_roi_mae": 13.425726927939317,
+        "learned_teacher_roi_mae": 11.103139074352086,
+        "oracle_teacher_roi_mae": 0.13600927418010725,
+        "learned_roi_improvement_pct": 17.299531459662422,
+        "oracle_roi_improvement_pct": 98.98695039076753,
+        "retained_oracle_roi_gain_fraction": 0.17476577863414955,
+        "sparse_teacher_boundary_mae": 3.190809508455145,
+        "learned_teacher_boundary_mae": 4.491258240183433,
+        "oracle_teacher_boundary_mae": 0.1359510890253296,
+        "learned_boundary_improvement_pct": -40.756075481231434,
+        "oracle_boundary_improvement_pct": 95.73929159151993,
+        "retained_oracle_boundary_gain_fraction": -0.42569852778022216,
+        "outside_worsening_vs_sparse": 0.15837029241746473,
+        "learned_destroyed_roi_mae": 16.810682680151707,
+        "learned_intact_roi_mae": 30.13579774415297,
+        "maximum_delta_inside": 1.1169085502624512,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": false,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": false,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "left",
+      "tick": 318,
+      "pair_id": "v7_t04_left_tick318",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.07887295633554459,
+        "learned_delta_mse": 0.006941551808267832,
+        "delta_mse_reduction_pct": 91.19907236805376,
+        "sparse_teacher_roi_mae": 6.3184908418191235,
+        "learned_teacher_roi_mae": 2.0944080082844323,
+        "oracle_teacher_roi_mae": 0.2225865978679453,
+        "learned_roi_improvement_pct": 66.85271751250268,
+        "oracle_roi_improvement_pct": 96.47721895243166,
+        "retained_oracle_roi_gain_fraction": 0.6929378586821059,
+        "sparse_teacher_boundary_mae": 1.771294256981383,
+        "learned_teacher_boundary_mae": 1.9125178690159574,
+        "oracle_teacher_boundary_mae": 0.29886523956948136,
+        "learned_boundary_improvement_pct": -7.9729052063458905,
+        "oracle_boundary_improvement_pct": 83.12729585208481,
+        "retained_oracle_boundary_gain_fraction": -0.09591200007916452,
+        "outside_worsening_vs_sparse": 0.1221807861328125,
+        "learned_destroyed_roi_mae": 9.440685542155679,
+        "learned_intact_roi_mae": 71.46225621332412,
+        "maximum_delta_inside": 1.8989012241363525,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t04",
+      "direction": "right",
+      "tick": 318,
+      "pair_id": "v7_t04_right_tick318",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.06559901684522629,
+        "learned_delta_mse": 0.010204720310866833,
+        "delta_mse_reduction_pct": 84.44379077365785,
+        "sparse_teacher_roi_mae": 15.548127885108565,
+        "learned_teacher_roi_mae": 2.2443152675671056,
+        "oracle_teacher_roi_mae": 0.12589047256341895,
+        "learned_roi_improvement_pct": 85.56536655633873,
+        "oracle_roi_improvement_pct": 99.19031748713623,
+        "retained_oracle_roi_gain_fraction": 0.8626382970034904,
+        "sparse_teacher_boundary_mae": 2.8840495676696642,
+        "learned_teacher_boundary_mae": 2.3169683121143994,
+        "oracle_teacher_boundary_mae": 0.2799853602426017,
+        "learned_boundary_improvement_pct": 19.66267369022618,
+        "oracle_boundary_improvement_pct": 90.29193660950729,
+        "retained_oracle_boundary_gain_fraction": 0.21776777006415207,
+        "outside_worsening_vs_sparse": 0.20739583333333333,
+        "learned_destroyed_roi_mae": 8.082178844674303,
+        "learned_intact_roi_mae": 71.56197640622328,
+        "maximum_delta_inside": 1.6789528131484985,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "left",
+      "tick": 318,
+      "pair_id": "v7_t05_left_tick318",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.07184634357690811,
+        "learned_delta_mse": 0.008321989327669144,
+        "delta_mse_reduction_pct": 88.41696193103989,
+        "sparse_teacher_roi_mae": 16.45542381379075,
+        "learned_teacher_roi_mae": 2.7272002074799455,
+        "oracle_teacher_roi_mae": 0.15571485116714137,
+        "learned_roi_improvement_pct": 83.42673978901492,
+        "oracle_roi_improvement_pct": 99.0537171638409,
+        "retained_oracle_roi_gain_fraction": 0.8422373453287169,
+        "sparse_teacher_boundary_mae": 3.3758059219125798,
+        "learned_teacher_boundary_mae": 2.594077801487504,
+        "oracle_teacher_boundary_mae": 0.23627522743908816,
+        "learned_boundary_improvement_pct": 23.156785031711298,
+        "oracle_boundary_improvement_pct": 93.00092384146227,
+        "retained_oracle_boundary_gain_fraction": 0.24899521504954547,
+        "outside_worsening_vs_sparse": 0.19637327067057292,
+        "learned_destroyed_roi_mae": 7.065482857569551,
+        "learned_intact_roi_mae": 72.12818420378905,
+        "maximum_delta_inside": 1.7736194133758545,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": true,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    },
+    {
+      "scene_id": "v7_t05",
+      "direction": "right",
+      "tick": 318,
+      "pair_id": "v7_t05_right_tick318",
+      "passed": false,
+      "metrics": {
+        "zero_delta_mse": 0.0478326790034771,
+        "learned_delta_mse": 0.006001560483127832,
+        "delta_mse_reduction_pct": 87.4530120240776,
+        "sparse_teacher_roi_mae": 5.754558752157032,
+        "learned_teacher_roi_mae": 1.6892723050582399,
+        "oracle_teacher_roi_mae": 0.11498418878747843,
+        "learned_roi_improvement_pct": 70.64462493453499,
+        "oracle_roi_improvement_pct": 98.00185915654475,
+        "retained_oracle_roi_gain_fraction": 0.720849844508457,
+        "sparse_teacher_boundary_mae": 1.611436170212766,
+        "learned_teacher_boundary_mae": 1.7412410654920212,
+        "oracle_teacher_boundary_mae": 0.1903546142578125,
+        "learned_boundary_improvement_pct": -8.055230339164872,
+        "oracle_boundary_improvement_pct": 88.18726935782513,
+        "retained_oracle_boundary_gain_fraction": -0.09134232636776962,
+        "outside_worsening_vs_sparse": 0.13088709677419355,
+        "learned_destroyed_roi_mae": 8.898993609792925,
+        "learned_intact_roi_mae": 71.83686906816222,
+        "maximum_delta_inside": 1.813194990158081,
+        "maximum_delta_outside": 0.0
+      },
+      "checks": {
+        "delta_mse_reduction_at_least_30pct": true,
+        "roi_improvement_at_least_40pct": true,
+        "boundary_improvement_at_least_20pct": false,
+        "retains_at_least_40pct_oracle_roi_gain": true,
+        "retains_at_least_40pct_oracle_boundary_gain": false,
+        "outside_worsening_at_most_1": true,
+        "learned_closer_to_destroyed_than_intact": true,
+        "delta_bounded": true,
+        "delta_zero_outside_support": true,
+        "all_metrics_finite": true
+      }
+    }
+  ],
+  "attribution_vs_stage5y": {
+    "v7_t00_left_tick318": {
+      "roi_improvement_change_vs_stage5y_pct_points": 1.862373472494042,
+      "boundary_improvement_change_vs_stage5y_pct_points": -5.485588003890607
+    },
+    "v7_t00_right_tick318": {
+      "roi_improvement_change_vs_stage5y_pct_points": 0.2582464823384072,
+      "boundary_improvement_change_vs_stage5y_pct_points": 6.567606122643273
+    },
+    "v7_t01_left_tick318": {
+      "roi_improvement_change_vs_stage5y_pct_points": 9.72269269111841,
+      "boundary_improvement_change_vs_stage5y_pct_points": 8.723704955951034
+    },
+    "v7_t01_right_tick318": {
+      "roi_improvement_change_vs_stage5y_pct_points": -9.428941780834961,
+      "boundary_improvement_change_vs_stage5y_pct_points": -15.65260268035327
+    },
+    "v7_t02_left_tick318": {
+      "roi_improvement_change_vs_stage5y_pct_points": 2.957234550973226,
+      "boundary_improvement_change_vs_stage5y_pct_points": 20.521981322665436
+    },
+    "v7_t02_right_tick318": {
+      "roi_improvement_change_vs_stage5y_pct_points": -7.723879697307787,
+      "boundary_improvement_change_vs_stage5y_pct_points": -2.9145276422237543
+    },
+    "v7_t03_left_tick318": {
+      "roi_improvement_change_vs_stage5y_pct_points": -3.3544060187047293,
+      "boundary_improvement_change_vs_stage5y_pct_points": -0.5305309894490868
+    },
+    "v7_t03_right_tick318": {
+      "roi_improvement_change_vs_stage5y_pct_points": 8.052609451140567,
+      "boundary_improvement_change_vs_stage5y_pct_points": 3.0971726117376406
+    },
+    "v7_t04_left_tick318": {
+      "roi_improvement_change_vs_stage5y_pct_points": 4.2657615938557285,
+      "boundary_improvement_change_vs_stage5y_pct_points": -10.50640565825815
+    },
+    "v7_t04_right_tick318": {
+      "roi_improvement_change_vs_stage5y_pct_points": 1.9510825528364535,
+      "boundary_improvement_change_vs_stage5y_pct_points": 10.07667633663089
+    },
+    "v7_t05_left_tick318": {
+      "roi_improvement_change_vs_stage5y_pct_points": -3.3360194146592903,
+      "boundary_improvement_change_vs_stage5y_pct_points": -2.4780912842485314
+    },
+    "v7_t05_right_tick318": {
+      "roi_improvement_change_vs_stage5y_pct_points": 7.20790129744595,
+      "boundary_improvement_change_vs_stage5y_pct_points": 1.235623143257973
+    }
+  },
+  "spatial_vs_collapsed_attribution": {
+    "macro": {
+      "all_pairs": {
+        "learned_roi_improvement_pct": {
+          "spatial": 60.414050762658455,
+          "collapsed": 56.0527738489586,
+          "spatial_minus_collapsed_pct_points": 4.361276913699854
+        },
+        "learned_boundary_improvement_pct": {
+          "spatial": 2.979215841832444,
+          "collapsed": -3.953928600682943,
+          "spatial_minus_collapsed_pct_points": 6.9331444425153865
+        }
+      },
+      "wall_pairs": {
+        "learned_roi_improvement_pct": {
+          "spatial": 36.95413576113869,
+          "collapsed": 31.002153376717892,
+          "spatial_minus_collapsed_pct_points": 5.951982384420795
+        },
+        "learned_boundary_improvement_pct": {
+          "spatial": -6.902918930439742,
+          "collapsed": -18.289215155297445,
+          "spatial_minus_collapsed_pct_points": 11.386296224857702
+        }
+      }
+    },
+    "boundary_pairwise_wins": 9,
+    "checks": {
+      "all_pair_boundary_advantage_at_least_5pp": true,
+      "wall_roi_advantage_at_least_5pp": true,
+      "wall_boundary_advantage_at_least_5pp": true,
+      "boundary_pairwise_wins_at_least_8_of_12": true
+    },
+    "spatial_signal": true
+  },
+  "eval_passed_pair_count": 0,
+  "wall_pair_ids": [
+    "v7_t02_left_tick318",
+    "v7_t02_right_tick318",
+    "v7_t03_left_tick318",
+    "v7_t03_right_tick318"
+  ],
+  "wall_pass": false,
+  "checks": {
+    "at_least_ten_of_twelve_eval_pairs_pass": false,
+    "wall_pair_set_exact": true,
+    "all_four_eval_wall_pairs_pass": false,
+    "train_delta_mse_reduction_at_least_70pct": true,
+    "positive_first_gradient": true,
+    "pre_train_zero_gate_neutral": true,
+    "pre_train_zero_support_neutral": true,
+    "pre_train_zero_geometry_neutral": true,
+    "post_train_zero_gate_neutral": true,
+    "post_train_zero_support_neutral": true,
+    "post_train_zero_geometry_neutral": true,
+    "oasis_frozen": true,
+    "vae_frozen": true,
+    "v7_frozen": true,
+    "v7_gate_zero": true,
+    "combined_parameters_below_one_million": true,
+    "dev_remained_sealed": true,
+    "test_remained_sealed": true
+  },
+  "runtime_seconds": 37.303030916984426,
+  "sealed_dev_accessed": false,
+  "sealed_test_accessed": false,
+  "artifacts": {
+    "report": "outputs/visual_coupler_v8_stage6c_collapsed_geometry_control/report.json",
+    "eval_contact": "outputs/visual_coupler_v8_stage6c_collapsed_geometry_control/blueprint_conditioned_eval_tick318.png"
+  },
+  "next_action": "compare spatial Stage 6B against the collapsed Stage 6C control",
+  "claim_boundary": "fixed Train scenes, blueprint-conditioned and intra-scene tick only; no unseen-scene or general-3D-memory claim"
+}
