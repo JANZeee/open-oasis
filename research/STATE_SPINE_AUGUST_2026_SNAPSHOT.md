@@ -1,5 +1,10 @@
 # State Spine–Visual Coupler: August 2026 Research Snapshot
 
+**Published:** 2026-08-12<br>
+**Repository branch:** `release/state-spine-visual-coupler`<br>
+**Snapshot status:** interaction contract PASS; fixed-scene visual routing
+demonstrated; H15 learned boundary repair NO-GO.
+
 This index is the curated August update for the `release/state-spine-visual-coupler`
 research-history branch. It separates what is verified, what is visually useful
 only under fixed reference conditions, and what was deliberately closed as a
@@ -31,6 +36,20 @@ cross-scene result, or real-time deployment claim.
 | H12 | Partial / strict NO-GO | Clean, world-reset R/E reference routing gave strong fixed-scene ROI signals (destroyed 11.24%, placed 31.84%) but placed-state locality exceeded the strict bound. |
 | H13-A | Partial / strict NO-GO | Two-stream DDIM outside locking restored latent locality and preserved ROI gains, but placed inner-boundary quality missed the fixed ring gate. |
 | H15 | NO-GO | A 238,914-parameter reference-conditioned boundary-residual Coupler was safe and local, but its placed inner-boundary improvement was only 0.71%, below the preregistered 5% gate. |
+
+### Quantitative summary
+
+| Evidence | Result | Interpretation |
+| --- | ---: | --- |
+| State Spine lifecycle | `0 → 1 → 2` | Initial/absent/re-placed object versions are deterministic and replayable. |
+| State Spine inventory | `0 → 1 → 0` | Destruction increments exactly once; placement consumes exactly once. |
+| H12 destroyed ROI reduction | **11.24%** | Correct-version local references provide a useful fixed-scene visual signal. |
+| H12 placed ROI reduction | **31.84%** | Re-placed state is visually recoverable under the fixed reference route. |
+| H12 placed outside change | `0.00466` | Exceeds `1/255`; H12 does not satisfy strict locality. |
+| H15 placed ROI reduction | **2.11%** | Small positive learned change over expanded-map control. |
+| H15 placed inner-boundary reduction | **0.71%** | Below the preregistered **5%** gate; no persuasive boundary repair. |
+
+![H15 quantitative result](../docs/figures/h15_boundary_result_summary.svg)
 
 ## Current visual presentation
 

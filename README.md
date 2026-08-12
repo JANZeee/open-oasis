@@ -1,5 +1,50 @@
 # StateSpine-OASIS — research history branch
 
+> **Latest research update / 最新进展：2026-08-12**<br>
+> Added the real Minecraft break–place State Spine contract, a fixed-scene
+> reference-conditioned visual demo, two-stream locality experiments, and the
+> H15 Visual Coupler negative ablation. See the [full August snapshot](research/STATE_SPINE_AUGUST_2026_SNAPSHOT.md).
+
+## 2026-08-12 at a glance
+
+| Component | What changed | Quantitative result | Decision |
+| --- | --- | --- | --- |
+| State Spine V2 | Added grounded placement, centre-ray/tool/slot receipts, inventory and object lifecycle replay | Six grounded Train scenes passed; lifecycle `0 → 1 → 2`, inventory `0 → 1 → 0` | **PASS** |
+| H12 visual routing | Added clean reference/evaluation separation and version-matched local map routing for intact/destroyed/placed states | Destroyed ROI MAE improved **11.24%**; placed ROI MAE improved **31.84%** | **Fixed-scene visual signal; strict locality NO-GO** |
+| H13 two-stream DDIM | Locked all latent cells outside the permitted local support to the paired frozen-OASIS branch | Latent locality restored while retaining endpoint ROI gains | **Partial; placed boundary gate missed** |
+| H15 Visual Coupler | Trained a **238,914-parameter** reference-conditioned boundary residual module with OASIS/VAE frozen | Placed inner-boundary MAE improved only **0.71%**, versus the preregistered **5%** gate | **NO-GO; retained as negative ablation** |
+
+### Latest interaction demo
+
+The current presentation shows one deterministic loop:
+`target present → destroy → inventory +1 → small turn → place → inventory -1 → small turn`.
+
+<p align="center">
+  <a href="media/h12_break_place_demo.mp4">
+    <img src="docs/figures/august_h12_break_place_contact.png" alt="State Spine break, inventory update, turn, place and return demo" width="900" />
+  </a>
+</p>
+
+**[▶ Open the 6.7-second MP4 demo](media/h12_break_place_demo.mp4)**
+
+The world layer above is produced by frozen OASIS under version-matched local
+reference conditioning. The HUD, crosshair, hand, tool, and exact count are a
+presentation-only traditional layer. No traditional proxy block is used. The
+video is a fixed-scene endpoint presentation, not a natural continuous rollout.
+
+### What the latest Coupler experiment actually showed
+
+<p align="center">
+  <img src="docs/figures/h15_boundary_result_summary.svg" alt="H15 ROI and inner-boundary reductions compared with the preregistered five-percent gate" width="820" />
+</p>
+
+H15 stayed local and did not introduce global drift, but its learned correction
+was too small to be visually persuasive. This is why the current best demo still
+uses version-matched visual routing rather than claiming that the new Coupler
+learned general background completion.
+
+---
+
 This branch preserves the active research implementation and detailed worklogs
 through August 2026. It contains the fixed-scene State Spine–Visual Coupler
 prototype, Minecraft collection tools, independent-GT evaluation, sparse-anchor
@@ -24,7 +69,7 @@ demo media, and curated evidence, use the repository default branch:
   transfer and six-Train/three-Dev v7 selection studies are retained as
   explicit NO-GO results.
 - August's real-Minecraft ground protocol verifies the deterministic interaction
-  loop `empty → place → destroy`: centre-ray receipts, tool/slot conditions,
+  loop `present → destroyed → placed`: centre-ray receipts, tool/slot conditions,
   lifecycle version `0 → 1 → 2`, and the State Spine inventory ledger
   `0 → 1 → 0` are all replayable from capture records.
 - Version-matched local reference routing remains the current fixed-scene visual
@@ -32,7 +77,7 @@ demo media, and curated evidence, use the repository default branch:
   Visual Coupler did **not** pass its independent Dev visual gate; it is
   published as a negative ablation rather than presented as a successful model.
 
-## August 2026 update
+## August 2026 detailed update
 
 The curated August snapshot, including the real-engine break/place contract,
 reference-conditioned routing result, two-stream locality control, and the H15
@@ -40,14 +85,8 @@ negative Coupler ablation, is indexed in:
 
 - [August 2026 State Spine research snapshot](research/STATE_SPINE_AUGUST_2026_SNAPSHOT.md)
 
-<p align="center">
-  <img src="docs/figures/august_h12_break_place_contact.png" alt="H12 fixed-scene break/place HUD contact sheet" width="900" />
-</p>
-
-This is a **fixed-scene, reference-conditioned** break/place presentation. Its
-traditional HUD is presentation-only; the target block is never drawn by a
-traditional proxy. See the [short H12 video](media/h12_break_place_demo.mp4) and
-the snapshot for the precise evidence boundary and known visual limitations.
+The snapshot includes the precise evidence boundary, individual experiment
+reports, and the distinction between PASS, partial evidence, and NO-GO results.
 
 ## Entry points and status
 
