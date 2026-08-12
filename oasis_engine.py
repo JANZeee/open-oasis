@@ -36,7 +36,10 @@ from torch.nn import functional as F
 from dit import DiT_models
 from utils import ACTION_KEYS, sigmoid_beta_schedule, load_prompt
 from vae import VAE_models
+from bridge_state import BRIDGE_STATE_SCHEMA_VERSION
+from bridge_state_v2 import STATE_SPINE_V2_DIM, STATE_SPINE_V2_SCHEMA_VERSION
 from state_condition_adapter import GatedStateConditionAdapter
+from temporal_action_coupler import LowRankTemporalActionCoupler
 from spatial_state_adapter import (
     GatedSpatialStateAdapter,
     GeometryBoundedSceneConditionedVisualCoupler,
@@ -101,6 +104,10 @@ CAM_DEG_PER_UNIT = 20.0
 WALK_M_PER_FRAME = 0.216
 SPRINT_M_PER_FRAME = 0.281
 DEFAULT_FOV_DEG = 70.0  # Minecraft 默认 FOV;光流像素位移→视觉角度的换算基准
+# H15 intentionally trains the reference-conditioned Visual Coupler only at
+# these two DDIM10 noise levels.  Keeping this fixed here prevents the runtime
+# path from silently becoming a different sampler-time conditioning protocol.
+H15_REFERENCE_VISUAL_COUPLER_TIMESTEPS = frozenset((299, 99))
 
 
 def make_action(forward=0, back=0, left=0, right=0, jump=0, attack=0, use=0,
@@ -269,6 +276,7 @@ class OasisEngine:
         # Optional structured-state adapter. It is installed explicitly and its
         # gate initializes to exactly zero, preserving the pretrained model.
         self.state_adapter = None
+        self.temporal_action_coupler = None
         self.state_dim = 0
         self.state_conditions = None   # [1,T,state_dim], aligned with latents/actions
         self._next_state_condition = None
@@ -277,10 +285,15 @@ class OasisEngine:
         # is injected into 9x16 patch tokens.
         self.spatial_state_adapter = None
         self.spatial_state_dim = 0
+        self.spatial_state_schema_version = None
         self.spatial_state_conditions = None  # [1,T,D]
         self.spatial_masks = None             # [1,T,9,16]
         self._next_spatial_state_condition = None
         self._next_spatial_mask = None
+        # H15 is deliberately separate from the historical spatial queue.
+        # It is an ephemeral current-DDIM-frame bundle and is never appended
+        # to autoregressive state/mask history.
+        self._next_reference_visual_coupler_condition = None
         # Optional fixed-scene de-occlusion reference used by the Visual
         # Coupler during DDIM sampling.  It is a latent-space constraint, not
         # an RGB overlay, and is consumed once by the next generated frame.
@@ -289,6 +302,19 @@ class OasisEngine:
         self._next_latent_reference_mask = None
         self._next_latent_reference_strength = 0.0
         self._next_latent_reference_scope = None
+        self._next_latent_reference_corrector = None
+        # A separate, noise-level-matched local map condition.  Unlike the
+        # historical clean-x0 reference above, this is inserted into x_t
+        # *before* the frozen OASIS forward pass.  It is intentionally queued
+        # per output frame, read-only, and never written from generated frames.
+        self._next_noisy_map_reference = None
+        self._next_noisy_map_mask = None
+        self._next_noisy_map_epsilon = None
+        self._next_noisy_map_strength = 0.0
+        # H13: opt-in paired DDIM diagnostic.  It is deliberately a separate
+        # flag from the map itself: ordinary noisy-map callers keep their
+        # historical one-stream behavior exactly.
+        self._next_noisy_map_outside_lock = False
 
     # ------------------------------------------------------------ public API
     @torch.no_grad()
@@ -300,8 +326,11 @@ class OasisEngine:
         lat = rearrange(lat, "(b t) (h w) c -> b t c h w", t=T, h=18, w=32)
         self.latents = lat
         self.actions = torch.zeros(1, T, len(ACTION_KEYS), device=self.device)
-        self.state_conditions = (torch.zeros(1, T, self.state_dim, device=self.device)
-                                 if self.state_adapter is not None else None)
+        self.state_conditions = (
+            torch.zeros(1, T, self.state_dim, device=self.device)
+            if (self.state_adapter is not None
+                or self.temporal_action_coupler is not None)
+            else None)
         self._next_state_condition = None
         self.spatial_state_conditions = (
             torch.zeros(1, T, self.spatial_state_dim, device=self.device)
@@ -311,10 +340,17 @@ class OasisEngine:
             if self.spatial_state_adapter is not None else None)
         self._next_spatial_state_condition = None
         self._next_spatial_mask = None
+        self._next_reference_visual_coupler_condition = None
         self._next_latent_reference = None
         self._next_latent_reference_mask = None
         self._next_latent_reference_strength = 0.0
         self._next_latent_reference_scope = None
+        self._next_latent_reference_corrector = None
+        self._next_noisy_map_reference = None
+        self._next_noisy_map_mask = None
+        self._next_noisy_map_epsilon = None
+        self._next_noisy_map_strength = 0.0
+        self._next_noisy_map_outside_lock = False
         self.pos_base = 0
         self.frames_generated = 0
         # 每次 reset 从 base_seed 确定性派生三条独立流(偏移量任意但固定)
@@ -376,6 +412,39 @@ class OasisEngine:
             # existing caches. Use set_state_adapter_gate() before activation.
         return self.state_adapter
 
+    def install_temporal_action_coupler(self, state_dim=29, rank=8):
+        """Install a zero-gated low-rank residual on temporal AdaLN only."""
+        if self.state_adapter is not None:
+            raise RuntimeError(
+                "global state adapter and temporal action coupler cannot "
+                "share one state stream")
+        hidden = self.model.x_embedder.proj.out_channels
+        self.temporal_action_coupler = LowRankTemporalActionCoupler(
+            state_dim=state_dim,
+            hidden_size=hidden,
+            num_layers=len(self.model.blocks),
+            rank=rank,
+        ).to(self.device).eval()
+        self.state_dim = int(state_dim)
+        if self.latents is not None:
+            self.state_conditions = torch.zeros(
+                self.latents.shape[0], self.latents.shape[1],
+                self.state_dim, device=self.device,
+                dtype=self.latents.dtype)
+        return self.temporal_action_coupler
+
+    @torch.no_grad()
+    def set_temporal_action_coupler_gate(self, value, recache=True):
+        if self.temporal_action_coupler is None:
+            raise RuntimeError(
+                "install_temporal_action_coupler() must be called first")
+        value = float(value)
+        if not torch.isfinite(torch.tensor(value)):
+            raise ValueError("temporal action coupler gate must be finite")
+        self.temporal_action_coupler.gate.fill_(value)
+        if recache and self.latents is not None:
+            self._prefill()
+
     @torch.no_grad()
     def set_state_adapter_gate(self, value, recache=True):
         """Set adapter strength; recache history because downstream K/V depend on it."""
@@ -390,8 +459,10 @@ class OasisEngine:
 
     def set_next_state_condition(self, state):
         """Queue state_(t+1) for the next generated/replayed frame."""
-        if self.state_adapter is None:
-            raise RuntimeError("install_state_adapter() must be called first")
+        if (self.state_adapter is None
+                and self.temporal_action_coupler is None):
+            raise RuntimeError(
+                "install a state-conditioning module first")
         state = torch.as_tensor(state, device=self.device, dtype=self.latents.dtype)
         if state.ndim == 1:
             state = state[None, None]
@@ -403,7 +474,8 @@ class OasisEngine:
         self._next_state_condition = state.clone()
 
     def _consume_next_state_condition(self):
-        if self.state_adapter is None:
+        if (self.state_adapter is None
+                and self.temporal_action_coupler is None):
             return None
         state = self._next_state_condition
         self._next_state_condition = None
@@ -416,7 +488,9 @@ class OasisEngine:
                                       bottleneck=128, *, architecture="v1",
                                       token_bottleneck=64,
                                       mixer_kernel_size=3,
-                                      pose_dim=6):
+                                      pose_dim=6,
+                                      state_feature_indices=None,
+                                      state_schema_version=BRIDGE_STATE_SCHEMA_VERSION):
         """Install the patch-local Visual Coupler, optionally from a checkpoint.
 
         Existing history receives an all-zero spatial mask, so installation is
@@ -425,7 +499,12 @@ class OasisEngine:
         if (state_dim < 1 or bottleneck < 1 or token_bottleneck < 1
                 or mixer_kernel_size not in {3, 5}):
             raise ValueError("state_dim and bottleneck must be positive")
+        if int(state_schema_version) < 1:
+            raise ValueError("state_schema_version must be positive")
         hidden = self.model.x_embedder.proj.out_channels
+        requested_state_feature_indices = (
+            None if state_feature_indices is None
+            else tuple(int(index) for index in state_feature_indices))
         payload = None
         if checkpoint_path is not None:
             path = Path(checkpoint_path)
@@ -481,28 +560,36 @@ class OasisEngine:
             adapter = GatedSpatialStateAdapter(
                 state_dim, hidden, bottleneck=bottleneck)
             if checkpoint_path is not None:
-                load_spatial_adapter_checkpoint(path, adapter)
+                load_spatial_adapter_checkpoint(
+                    path, adapter, expected_schema_version=state_schema_version)
         elif architecture == "token_aware_v2":
             adapter = TokenAwareSpatialStateAdapter(
                 state_dim, hidden, state_bottleneck=bottleneck,
                 token_bottleneck=token_bottleneck)
             if checkpoint_path is not None:
-                load_token_aware_spatial_adapter_checkpoint(path, adapter)
+                load_token_aware_spatial_adapter_checkpoint(
+                    path, adapter, expected_schema_version=state_schema_version)
         elif architecture == "token_aware_invariant_v3":
             feature_indices = (
                 tuple(payload["state_feature_indices"])
-                if payload is not None else OBJECT_VISUAL_STATE_INDICES)
+                if payload is not None else (
+                    requested_state_feature_indices
+                    if requested_state_feature_indices is not None
+                    else OBJECT_VISUAL_STATE_INDICES))
             adapter = TokenAwareSpatialStateAdapter(
                 state_dim, hidden, state_bottleneck=bottleneck,
                 token_bottleneck=token_bottleneck,
                 state_feature_indices=feature_indices)
             if checkpoint_path is not None:
                 load_token_aware_invariant_spatial_adapter_checkpoint(
-                    path, adapter)
+                    path, adapter, expected_schema_version=state_schema_version)
         elif architecture == "token_mixing_invariant_v4":
             feature_indices = (
                 tuple(payload["state_feature_indices"])
-                if payload is not None else OBJECT_VISUAL_STATE_INDICES)
+                if payload is not None else (
+                    requested_state_feature_indices
+                    if requested_state_feature_indices is not None
+                    else OBJECT_VISUAL_STATE_INDICES))
             mixer_kernel_size = (
                 int(payload["mixer_kernel_size"])
                 if payload is not None else mixer_kernel_size)
@@ -513,11 +600,14 @@ class OasisEngine:
                 mixer_kernel_size=mixer_kernel_size)
             if checkpoint_path is not None:
                 load_token_mixing_invariant_spatial_adapter_checkpoint(
-                    path, adapter)
+                    path, adapter, expected_schema_version=state_schema_version)
         elif architecture == "mask_aware_token_mixing_invariant_v5":
             feature_indices = (
                 tuple(payload["state_feature_indices"])
-                if payload is not None else OBJECT_VISUAL_STATE_INDICES)
+                if payload is not None else (
+                    requested_state_feature_indices
+                    if requested_state_feature_indices is not None
+                    else OBJECT_VISUAL_STATE_INDICES))
             mixer_kernel_size = (
                 int(payload["mixer_kernel_size"])
                 if payload is not None else mixer_kernel_size)
@@ -532,11 +622,14 @@ class OasisEngine:
                 context_kernel_size=context_kernel_size)
             if checkpoint_path is not None:
                 load_mask_aware_token_mixing_invariant_spatial_adapter_checkpoint(
-                    path, adapter)
+                    path, adapter, expected_schema_version=state_schema_version)
         elif architecture == "rowwise_scene_completion_v6":
             feature_indices = (
                 tuple(payload["state_feature_indices"])
-                if payload is not None else OBJECT_VISUAL_STATE_INDICES)
+                if payload is not None else (
+                    requested_state_feature_indices
+                    if requested_state_feature_indices is not None
+                    else OBJECT_VISUAL_STATE_INDICES))
             mixer_kernel_size = (
                 int(payload["mixer_kernel_size"])
                 if payload is not None else mixer_kernel_size)
@@ -555,11 +648,14 @@ class OasisEngine:
                 row_context_width=row_context_width)
             if checkpoint_path is not None:
                 load_rowwise_scene_completion_visual_coupler_checkpoint(
-                    path, adapter)
+                    path, adapter, expected_schema_version=state_schema_version)
         elif architecture == "geometry_bounded_scene_conditioned_v7":
             feature_indices = (
                 tuple(payload["state_feature_indices"])
-                if payload is not None else OBJECT_VISUAL_STATE_INDICES)
+                if payload is not None else (
+                    requested_state_feature_indices
+                    if requested_state_feature_indices is not None
+                    else OBJECT_VISUAL_STATE_INDICES))
             context_kernel_size = (
                 int(payload["context_kernel_size"])
                 if payload is not None else 5)
@@ -571,11 +667,12 @@ class OasisEngine:
                 context_kernel_size=context_kernel_size)
             if checkpoint_path is not None:
                 load_geometry_bounded_scene_conditioned_visual_coupler_checkpoint(
-                    path, adapter)
+                    path, adapter, expected_schema_version=state_schema_version)
         else:
             raise ValueError(f"unknown spatial Adapter architecture: {architecture}")
         self.spatial_state_adapter = adapter.to(self.device).eval()
         self.spatial_state_dim = int(state_dim)
+        self.spatial_state_schema_version = int(state_schema_version)
         if self.latents is not None:
             B, T = self.latents.shape[:2]
             self.spatial_state_conditions = torch.zeros(
@@ -598,6 +695,10 @@ class OasisEngine:
 
     def set_next_spatial_state_condition(self, state, patch_mask):
         """Queue authoritative state and a [9,16] target mask for the next frame."""
+        if self._next_reference_visual_coupler_condition is not None:
+            raise RuntimeError(
+                "legacy spatial state and H15 reference Visual Coupler "
+                "conditions cannot be queued for the same frame")
         if self.spatial_state_adapter is None:
             raise RuntimeError("install_spatial_state_adapter() must be called first")
         if self.latents is None:
@@ -642,8 +743,152 @@ class OasisEngine:
                 1, 1, 9, 16, device=self.device, dtype=self.latents.dtype)
         return state, mask
 
+    def _require_h15_reference_visual_coupler(self):
+        """Fail closed unless the installed module is the H15 v7 contract."""
+        adapter = self.spatial_state_adapter
+        if not isinstance(adapter, GeometryBoundedSceneConditionedVisualCoupler):
+            raise RuntimeError(
+                "H15 reference Visual Coupler conditioning requires the "
+                "geometry_bounded_scene_conditioned_v7 adapter")
+        if (self.spatial_state_dim != STATE_SPINE_V2_DIM
+                or adapter.state_dim != STATE_SPINE_V2_DIM
+                or self.spatial_state_schema_version
+                != STATE_SPINE_V2_SCHEMA_VERSION):
+            raise RuntimeError(
+                "H15 reference Visual Coupler conditioning requires the "
+                "72-D State Spine V2 schema")
+        if adapter.pose_dim != 6:
+            raise RuntimeError(
+                "H15 reference Visual Coupler conditioning requires pose_dim=6")
+        return adapter
+
+    def set_next_reference_visual_coupler_condition(
+            self, state72, target_patch_mask, reference_latent, pose6,
+            support_patch_mask):
+        """Queue one H15 v7 condition bundle for the next generated frame.
+
+        The bundle is intentionally *not* a historical spatial condition.  It
+        is read only by the current DDIM frame at the fixed H15 timesteps and
+        the generated frame subsequently receives all-zero spatial history.
+        This prevents reference RGB/latent, pose, and target state from being
+        smuggled into later autoregressive context frames.
+        """
+        if self.latents is None:
+            raise RuntimeError(
+                "reset() must be called before queuing an H15 Visual Coupler condition")
+        if (self._next_spatial_state_condition is not None
+                or self._next_spatial_mask is not None):
+            raise RuntimeError(
+                "legacy spatial state and H15 reference Visual Coupler "
+                "conditions cannot be queued for the same frame")
+        self._require_h15_reference_visual_coupler()
+
+        state = torch.as_tensor(
+            state72, device=self.device, dtype=self.latents.dtype)
+        if state.ndim == 1:
+            state = state[None, None]
+        elif state.ndim == 2:
+            state = state[:, None]
+        expected_state = (1, 1, STATE_SPINE_V2_DIM)
+        if tuple(state.shape) != expected_state or not torch.isfinite(state).all():
+            raise ValueError(
+                f"expected finite H15 State Spine V2 state {expected_state}, "
+                f"got {tuple(state.shape)}")
+        if not bool(torch.all(
+                state[..., 0] == float(STATE_SPINE_V2_SCHEMA_VERSION)).item()):
+            raise ValueError(
+                "H15 State Spine V2 state schema field must equal "
+                f"{STATE_SPINE_V2_SCHEMA_VERSION}")
+
+        target = torch.as_tensor(
+            target_patch_mask, device=self.device, dtype=self.latents.dtype)
+        support = torch.as_tensor(
+            support_patch_mask, device=self.device, dtype=self.latents.dtype)
+        if target.ndim == 2:
+            target = target[None, None]
+        elif target.ndim == 3:
+            target = target[:, None]
+        if support.ndim == 2:
+            support = support[None, None]
+        elif support.ndim == 3:
+            support = support[:, None]
+        expected_patch_mask = (1, 1, 9, 16)
+        for name, value in (("target patch mask", target),
+                            ("support patch mask", support)):
+            if (tuple(value.shape) != expected_patch_mask
+                    or not torch.isfinite(value).all()):
+                raise ValueError(
+                    f"expected finite H15 {name} {expected_patch_mask}, "
+                    f"got {tuple(value.shape)}")
+            if torch.any(value < 0) or torch.any(value > 1):
+                raise ValueError(f"H15 {name} values must be in [0,1]")
+        if torch.any(target > support + 1.0e-6):
+            raise ValueError(
+                "H15 support patch mask must contain target patch mask")
+
+        reference = torch.as_tensor(
+            reference_latent, device=self.device, dtype=self.latents.dtype)
+        if reference.ndim == 3:
+            reference = reference[None, None]
+        elif reference.ndim == 4:
+            reference = reference[:, None]
+        expected_reference = (1, 1, *self.latents.shape[-3:])
+        if (tuple(reference.shape) != expected_reference
+                or not torch.isfinite(reference).all()):
+            raise ValueError(
+                "expected finite H15 reference latent "
+                f"{expected_reference}, got {tuple(reference.shape)}")
+
+        pose = torch.as_tensor(
+            pose6, device=self.device, dtype=self.latents.dtype)
+        if pose.ndim == 1:
+            pose = pose[None, None]
+        elif pose.ndim == 2:
+            pose = pose[:, None]
+        expected_pose = (1, 1, 6)
+        if tuple(pose.shape) != expected_pose or not torch.isfinite(pose).all():
+            raise ValueError(
+                f"expected finite H15 pose {expected_pose}, got {tuple(pose.shape)}")
+
+        self._next_reference_visual_coupler_condition = (
+            state.clone(), target.clone(), reference.clone(), pose.clone(),
+            support.clone())
+
+    def _consume_next_reference_visual_coupler_condition(self):
+        condition = self._next_reference_visual_coupler_condition
+        self._next_reference_visual_coupler_condition = None
+        return condition
+
+    @staticmethod
+    def _upsample_reference_visual_coupler_support(
+            support_patch_mask, latent_like):
+        """Nearest-upsample H15's [9,16] token support to latent resolution.
+
+        The result is boolean because H13's outside lock is an exact branch
+        selector, not a blend.  H15's one-token support ring therefore remains
+        eligible for the candidate branch instead of being overwritten by the
+        paired frozen baseline after a DDIM transition.
+        """
+        if support_patch_mask.ndim != 4:
+            raise ValueError(
+                "H15 support patch mask must be [B,T,9,16] for upsampling")
+        if latent_like.ndim != 5:
+            raise ValueError("H15 latent tensor must be [B,T,C,H,W]")
+        batch, time, patch_h, patch_w = support_patch_mask.shape
+        if (patch_h, patch_w) != (9, 16):
+            raise ValueError("H15 support patch grid must be [9,16]")
+        if tuple(latent_like.shape[:2]) != (batch, time):
+            raise ValueError("H15 support and latent batch/time dimensions must match")
+        latent_h, latent_w = latent_like.shape[-2:]
+        if (latent_h, latent_w) != (18, 32):
+            raise ValueError("H15 support upsampling requires OASIS [18,32] latents")
+        support = F.interpolate(
+            support_patch_mask.reshape(batch * time, 1, patch_h, patch_w),
+            size=(latent_h, latent_w), mode="nearest")
+        return (support.reshape(batch, time, 1, latent_h, latent_w) > 0)
+
     def set_next_latent_reference(self, reference, latent_mask, strength=1.0,
-                                  adaptive_scope=None):
+                                  adaptive_scope=None, clean_corrector=None):
         """Queue one clean background latent for masked DDIM data consistency.
 
         This fixed-scene pilot follows the same principle as diffusion
@@ -685,27 +930,163 @@ class OasisEngine:
             raise ValueError("latent reference mask values must be in [0,1]")
         if not 0.0 <= strength <= 1.0:
             raise ValueError("latent reference strength must be in [0,1]")
+        if clean_corrector is not None and not callable(clean_corrector):
+            raise ValueError("clean_corrector must be callable")
         self._next_latent_reference = reference.clone()
         self._next_latent_reference_mask = latent_mask.clone()
         self._next_latent_reference_strength = strength
         self._next_latent_reference_scope = adaptive_scope
+        self._next_latent_reference_corrector = clean_corrector
 
     def _consume_next_latent_reference(self):
         reference = self._next_latent_reference
         mask = self._next_latent_reference_mask
         strength = self._next_latent_reference_strength
         adaptive_scope = self._next_latent_reference_scope
+        clean_corrector = self._next_latent_reference_corrector
         self._next_latent_reference = None
         self._next_latent_reference_mask = None
         self._next_latent_reference_strength = 0.0
         self._next_latent_reference_scope = None
-        if (reference is None or mask is None or strength == 0.0
-                or not bool(torch.count_nonzero(mask).item())):
+        self._next_latent_reference_corrector = None
+        if (reference is None or mask is None or strength == 0.0):
             return None
-        return reference, mask, strength, adaptive_scope
+        if (not bool(torch.count_nonzero(mask).item())
+                and clean_corrector is None):
+            return None
+        return (
+            reference, mask, strength, adaptive_scope,
+            clean_corrector)
+
+    def set_next_noisy_map_reference(
+            self, clean_map, latent_mask, epsilon, strength=1.0,
+            outside_lock=False):
+        """Queue one local, noise-matched map condition for the next frame.
+
+        At each DDIM noise level ``t`` the condition reconstructs
+        ``q_t(clean_map, epsilon)`` and replaces only the authoritative local
+        mask in the current noisy sample *before* the frozen OASIS forward
+        pass.  This is deliberately distinct from :meth:`set_next_latent_reference`,
+        whose historical API projects a clean x0 estimate after OASIS has
+        predicted it.  A zero-strength or zero-mask condition is consumed as
+        ``None`` and is exactly bitwise neutral.
+
+        ``epsilon`` is supplied by the caller rather than sampled internally:
+        this keeps paired OASIS/map experiments on the same engine sample RNG
+        stream and makes one fixed map-noise realization persist through all
+        DDIM steps of the output frame.  ``outside_lock=True`` is reserved for
+        the H13 paired DDIM diagnostic: it runs a same-noise frozen baseline
+        branch and copies that branch back outside the nonzero map support
+        after every transition.  It is not part of ordinary noisy-map routing.
+        """
+        if self.latents is None:
+            raise RuntimeError("reset() must be called before queuing a noisy map reference")
+        if self.sampler != "ddim":
+            raise RuntimeError(
+                "noise-matched map references are defined only for the DDIM "
+                "sampler")
+        clean_map = torch.as_tensor(
+            clean_map, device=self.device, dtype=self.latents.dtype)
+        epsilon = torch.as_tensor(
+            epsilon, device=self.device, dtype=self.latents.dtype)
+        if clean_map.ndim == 3:
+            clean_map = clean_map[None, None]
+        elif clean_map.ndim == 4:
+            clean_map = clean_map[:, None]
+        if epsilon.ndim == 3:
+            epsilon = epsilon[None, None]
+        elif epsilon.ndim == 4:
+            epsilon = epsilon[:, None]
+        expected_reference = (1, 1, *self.latents.shape[-3:])
+        if (tuple(clean_map.shape) != expected_reference
+                or tuple(epsilon.shape) != expected_reference
+                or not torch.isfinite(clean_map).all()
+                or not torch.isfinite(epsilon).all()):
+            raise ValueError(
+                "expected finite noisy-map clean/epsilon tensors of shape "
+                f"{expected_reference}, got {tuple(clean_map.shape)} and "
+                f"{tuple(epsilon.shape)}")
+        latent_mask = torch.as_tensor(
+            latent_mask, device=self.device, dtype=self.latents.dtype)
+        if latent_mask.ndim == 2:
+            latent_mask = latent_mask[None, None, None]
+        elif latent_mask.ndim == 3:
+            latent_mask = latent_mask[None, None]
+        elif latent_mask.ndim == 4:
+            latent_mask = latent_mask[:, None]
+        expected_mask = (1, 1, 1, *self.latents.shape[-2:])
+        strength = float(strength)
+        if (tuple(latent_mask.shape) != expected_mask
+                or not torch.isfinite(latent_mask).all()):
+            raise ValueError(
+                f"expected finite noisy-map mask {expected_mask}, "
+                f"got {tuple(latent_mask.shape)}")
+        if torch.any(latent_mask < 0) or torch.any(latent_mask > 1):
+            raise ValueError("noisy-map mask values must be in [0,1]")
+        if not 0.0 <= strength <= 1.0:
+            raise ValueError("noisy-map strength must be in [0,1]")
+        if not isinstance(outside_lock, bool):
+            raise ValueError("noisy-map outside_lock must be a bool")
+        self._next_noisy_map_reference = clean_map.clone()
+        self._next_noisy_map_mask = latent_mask.clone()
+        self._next_noisy_map_epsilon = epsilon.clone()
+        self._next_noisy_map_strength = strength
+        self._next_noisy_map_outside_lock = outside_lock
+
+    def _consume_next_noisy_map_reference(self):
+        reference = self._next_noisy_map_reference
+        mask = self._next_noisy_map_mask
+        epsilon = self._next_noisy_map_epsilon
+        strength = self._next_noisy_map_strength
+        outside_lock = self._next_noisy_map_outside_lock
+        self._next_noisy_map_reference = None
+        self._next_noisy_map_mask = None
+        self._next_noisy_map_epsilon = None
+        self._next_noisy_map_strength = 0.0
+        self._next_noisy_map_outside_lock = False
+        if (reference is None or mask is None or epsilon is None
+                or strength == 0.0 or not bool(torch.count_nonzero(mask).item())):
+            return None
+        return reference, mask, epsilon, strength, outside_lock
 
     @staticmethod
-    def _apply_latent_reference(x_start, latent_reference):
+    def _apply_noisy_map_reference(x_t, noisy_map_reference, alpha_t):
+        """Apply q_t(map) only to the requested local noisy-latent region.
+
+        ``None`` returns the original tensor object, which keeps the disabled
+        path bitwise-identical to ordinary OASIS sampling.
+        """
+        if noisy_map_reference is None:
+            return x_t
+        reference, mask, epsilon, strength = noisy_map_reference[:4]
+        if not torch.isfinite(alpha_t):
+            raise ValueError("noisy-map alpha must be finite")
+        map_xt = alpha_t.sqrt() * reference + (1.0 - alpha_t).sqrt() * epsilon
+        return x_t + mask * strength * (map_xt - x_t)
+
+    @staticmethod
+    def _apply_noisy_map_outside_lock(candidate, baseline, support_mask):
+        """Keep a conditioned DDIM stream only within a boolean map support.
+
+        This helper is used exclusively by the H13 paired sampler.  It does
+        not blend RGB or project clean ``x0`` estimates: after each transition
+        it selects candidate latent cells where the noisy-map condition has
+        support and the same-noise frozen-OASIS baseline everywhere else.
+        ``torch.where`` gives an exact latent equality outside the support.
+        """
+        if candidate.shape != baseline.shape:
+            raise ValueError("outside-lock candidate/baseline shapes must match")
+        if support_mask.dtype is not torch.bool:
+            raise ValueError("outside-lock support mask must be bool")
+        try:
+            support = support_mask.expand_as(candidate)
+        except RuntimeError as error:
+            raise ValueError("outside-lock support cannot broadcast to latent") from error
+        return torch.where(support, candidate, baseline)
+
+    @staticmethod
+    def _apply_latent_reference(
+            x_start, latent_reference, timestep=None):
         """Project a clean DDIM estimate; `None` is exactly bitwise neutral."""
         if latent_reference is None:
             return x_start
@@ -714,8 +1095,13 @@ class OasisEngine:
         if len(latent_reference) == 3:
             reference, mask, strength = latent_reference
             adaptive_scope = None
-        else:
+            clean_corrector = None
+        elif len(latent_reference) == 4:
             reference, mask, strength, adaptive_scope = latent_reference
+            clean_corrector = None
+        else:
+            (reference, mask, strength, adaptive_scope,
+             clean_corrector) = latent_reference
         if adaptive_scope is not None:
             mask = adaptive_scope(x_start, reference, mask)
             if (mask.shape != latent_reference[1].shape
@@ -723,7 +1109,15 @@ class OasisEngine:
                     or torch.any(mask < 0) or torch.any(mask > 1)):
                 raise ValueError("adaptive latent reference scope is invalid")
         weight = mask * strength
-        return x_start + weight * (reference - x_start)
+        projected = x_start + weight * (reference - x_start)
+        if clean_corrector is None:
+            return projected
+        corrected = clean_corrector(
+            projected, reference, mask, timestep)
+        if (corrected.shape != projected.shape
+                or not torch.isfinite(corrected).all()):
+            raise ValueError("latent clean corrector returned invalid output")
+        return corrected
 
     def _integrate_pose(self, action_vec):
         """把一帧动作积分进相机位姿(航位推算)。返回更新后的 (x,z,yaw,pitch)。
@@ -806,7 +1200,60 @@ class OasisEngine:
             self.spatial_state_conditions = torch.cat(
                 [self.spatial_state_conditions, spatial_state], dim=1)
             self.spatial_masks = torch.cat([self.spatial_masks, spatial_mask], dim=1)
+        h15_reference_visual_coupler = (
+            self._consume_next_reference_visual_coupler_condition())
+        if h15_reference_visual_coupler is not None:
+            # Revalidate at consumption time so an adapter replacement between
+            # queue and step cannot turn an H15 bundle into a generic adapter
+            # condition.  `spatial_state`/`spatial_mask` above remain zero and
+            # are the only values persisted into historical context.
+            self._require_h15_reference_visual_coupler()
+            if (bool(torch.count_nonzero(spatial_state).item())
+                    or bool(torch.count_nonzero(spatial_mask).item())):
+                raise RuntimeError(
+                    "H15 reference Visual Coupler condition must not append "
+                    "nonzero spatial history")
         latent_reference = self._consume_next_latent_reference()
+        noisy_map_reference = self._consume_next_noisy_map_reference()
+        if latent_reference is not None and noisy_map_reference is not None:
+            raise RuntimeError(
+                "clean-x0 latent reference and noisy-map reference cannot be "
+                "combined in one generated frame")
+        noisy_map_outside_lock = bool(
+            noisy_map_reference is not None
+            and len(noisy_map_reference) == 5
+            and noisy_map_reference[4])
+        outside_lock_support = None
+        outside_lock_trace = []
+        if noisy_map_outside_lock:
+            # This is intentionally a narrow H13 diagnostic: both streams
+            # must share the same immutable prompt cache and the same sampled
+            # initial noise.  Any extra generator-side intervention would
+            # break the meaning of the baseline lock.
+            h15_bundle_allowed = h15_reference_visual_coupler is not None
+            if (self.sampler != "ddim" or self.memory or self.anchor
+                    or self.state_adapter is not None
+                    or self.temporal_action_coupler is not None
+                    or (self.spatial_state_adapter is not None
+                        and not h15_bundle_allowed)):
+                raise RuntimeError(
+                    "noisy-map outside lock requires plain frozen DDIM OASIS "
+                    "or the explicit H15 v7 Visual Coupler bundle")
+            if (self.renorm_alpha != 0.0 or self.lowpass_alpha != 0.0
+                    or self.reproject_every != 0 or self.color_anchor != 0.0):
+                raise RuntimeError(
+                    "noisy-map outside lock forbids post-DDIM latent transforms")
+            outside_lock_support = noisy_map_reference[1] > 0
+            if h15_reference_visual_coupler is not None:
+                # The candidate's one-token H15 boundary ring is a legitimate
+                # local write region.  Do not let the H13 exact outside lock
+                # overwrite it merely because the noisy-map support is smaller.
+                outside_lock_support = (
+                    outside_lock_support
+                    | self._upsample_reference_visual_coupler_support(
+                        h15_reference_visual_coupler[4], self.latents[:, -1:]))
+            if not bool(torch.count_nonzero(outside_lock_support).item()):
+                raise RuntimeError("noisy-map outside lock requires nonempty support")
 
         # 记忆:积分位姿 + 近重访检索(只在真正回望时付代价,其余帧零开销)
         mem_kv = None
@@ -846,16 +1293,129 @@ class OasisEngine:
                                         generator=self._g_sample, device=self.device),
                             -NOISE_ABS_MAX, NOISE_ABS_MAX)
         x = chunk
+        x_baseline = chunk.clone() if noisy_map_outside_lock else None
         ac = self.alphas_cumprod
         prev_x0, h_prev = None, None  # dpm2m 多步状态
         for idx in reversed(range(1, self.ddim_steps + 1)):
             t_cur = int(self.noise_range[idx].item())
             t_next = int(self.noise_range[idx - 1].item())
             t_next = max(t_next, 0) if idx > 1 else t_next
+            if (h15_reference_visual_coupler is not None
+                    and t_cur in H15_REFERENCE_VISUAL_COUPLER_TIMESTEPS):
+                (ddim_spatial_state, ddim_spatial_mask,
+                 ddim_reference_latent, ddim_pose_features,
+                 ddim_support_mask) = h15_reference_visual_coupler
+            else:
+                # Outside H15's fixed timesteps use the ordinary queued state
+                # (which is all zero for H15) and no reference/pose/support.
+                ddim_spatial_state = spatial_state
+                ddim_spatial_mask = spatial_mask
+                ddim_reference_latent = None
+                ddim_pose_features = None
+                ddim_support_mask = None
+            if noisy_map_outside_lock:
+                # Paired baseline stream: it shares prompt cache, action,
+                # position, timesteps and initial noise with the map stream.
+                # `_forward_one` is cache read-only during DDIM, so executing
+                # the two forwards serially does not create a second context.
+                v_baseline = self._forward_one(
+                    x_baseline, t_cur, act, pos_new, mem_kv=None,
+                    mem_gain=1.0, state_cond=None, spatial_state=None,
+                    spatial_mask=None, apply_spatial_adapter=False)
+                if self.eps_scale != 1.0 and ac[t_cur] > 1e-2:
+                    eps_baseline = (
+                        (1 - ac[t_cur]).sqrt() * x_baseline
+                        + ac[t_cur].sqrt() * v_baseline) / self.eps_scale
+                    x_start_baseline = (
+                        x_baseline - (1 - ac[t_cur]).sqrt() * eps_baseline
+                    ) / ac[t_cur].sqrt()
+                else:
+                    x_start_baseline = (
+                        ac[t_cur].sqrt() * x_baseline
+                        - (1 - ac[t_cur]).sqrt() * v_baseline)
+                x_noise_baseline = (
+                    (1 / ac[t_cur]).sqrt() * x_baseline - x_start_baseline
+                ) / (1 / ac[t_cur] - 1).sqrt()
+                if idx == 1:
+                    x_baseline_next = x_start_baseline
+                else:
+                    x_baseline_next = (
+                        ac[t_next].sqrt() * x_start_baseline
+                        + x_noise_baseline * (1 - ac[t_next]).sqrt())
+
+                x_candidate_input = self._apply_noisy_map_reference(
+                    x, noisy_map_reference, ac[t_cur])
+                v_candidate = self._forward_one(
+                    x_candidate_input, t_cur, act, pos_new, mem_kv=None,
+                    mem_gain=1.0, state_cond=None,
+                    spatial_state=ddim_spatial_state,
+                    spatial_mask=ddim_spatial_mask,
+                    spatial_reference_latent=ddim_reference_latent,
+                    spatial_pose_features=ddim_pose_features,
+                    spatial_support_mask=ddim_support_mask)
+                if self.eps_scale != 1.0 and ac[t_cur] > 1e-2:
+                    eps_candidate = (
+                        (1 - ac[t_cur]).sqrt() * x_candidate_input
+                        + ac[t_cur].sqrt() * v_candidate) / self.eps_scale
+                    x_start_candidate = (
+                        x_candidate_input
+                        - (1 - ac[t_cur]).sqrt() * eps_candidate
+                    ) / ac[t_cur].sqrt()
+                else:
+                    x_start_candidate = (
+                        ac[t_cur].sqrt() * x_candidate_input
+                        - (1 - ac[t_cur]).sqrt() * v_candidate)
+                x_noise_candidate = (
+                    (1 / ac[t_cur]).sqrt() * x_candidate_input
+                    - x_start_candidate
+                ) / (1 / ac[t_cur] - 1).sqrt()
+                if idx == 1:
+                    x_candidate_next = x_start_candidate
+                else:
+                    x_candidate_next = (
+                        ac[t_next].sqrt() * x_start_candidate
+                        + x_noise_candidate * (1 - ac[t_next]).sqrt())
+
+                support = outside_lock_support.expand_as(x_candidate_next)
+                outside = ~support
+                pre_lock_delta = torch.abs(x_candidate_next - x_baseline_next)
+                # The post-lock invariant is intentionally mechanical.  These
+                # pre-lock diagnostics prove whether the map branch actually
+                # induced a DiT-side difference before the lock was applied.
+                pre_lock_outside = pre_lock_delta[outside]
+                pre_lock_inside = pre_lock_delta[support]
+                x = self._apply_noisy_map_outside_lock(
+                    x_candidate_next, x_baseline_next, outside_lock_support)
+                x_baseline = x_baseline_next
+                outside_equal = bool(torch.equal(x[outside], x_baseline[outside]))
+                if not outside_equal:
+                    raise RuntimeError(
+                        "noisy-map outside lock lost exact baseline equality")
+                outside_lock_trace.append({
+                    "ddim_index": int(idx),
+                    "timestep": t_cur,
+                    "outside_latent_bitwise_equal": outside_equal,
+                    "pre_lock_outside_mean_abs": float(pre_lock_outside.mean().item()),
+                    "pre_lock_outside_changed_fraction": float(
+                        (pre_lock_outside != 0).float().mean().item()),
+                    "pre_lock_inside_mean_abs": float(pre_lock_inside.mean().item()),
+                    "pre_lock_inside_changed_fraction": float(
+                        (pre_lock_inside != 0).float().mean().item()),
+                })
+                continue
+            # Noise-level-matched local map consistency is applied before the
+            # frozen OASIS forward pass.  The queued map/epsilon pair is
+            # immutable throughout this output frame and is never appended to
+            # the autoregressive context except through OASIS' ordinary x0.
+            x = self._apply_noisy_map_reference(
+                x, noisy_map_reference, ac[t_cur])
             v = self._forward_one(x, t_cur, act, pos_new, mem_kv=mem_kv,
                                   mem_gain=mem_gain, state_cond=state_cond,
-                                  spatial_state=spatial_state,
-                                  spatial_mask=spatial_mask)
+                                  spatial_state=ddim_spatial_state,
+                                  spatial_mask=ddim_spatial_mask,
+                                  spatial_reference_latent=ddim_reference_latent,
+                                  spatial_pose_features=ddim_pose_features,
+                                  spatial_support_mask=ddim_support_mask)
             if self.eps_scale != 1.0 and ac[t_cur] > 1e-2:
                 # v-param 关系:ε = √(1−ᾱ)·x_t + √ᾱ·v;缩 ε 后重算 x_start。
                 # 仅低噪声步应用:高噪声步 ᾱ→0,重算除以 √ᾱ 会把扰动放大数百倍
@@ -864,7 +1424,8 @@ class OasisEngine:
                 x_start = (x - (1 - ac[t_cur]).sqrt() * eps) / ac[t_cur].sqrt()
             else:
                 x_start = ac[t_cur].sqrt() * x - (1 - ac[t_cur]).sqrt() * v
-            x_start = self._apply_latent_reference(x_start, latent_reference)
+            x_start = self._apply_latent_reference(
+                x_start, latent_reference, t_cur)
             if self.sampler == "ddim":
                 x_noise = ((1 / ac[t_cur]).sqrt() * x - x_start) / (1 / ac[t_cur] - 1).sqrt()
                 if idx == 1:
@@ -891,6 +1452,15 @@ class OasisEngine:
                 prev_x0 = x_start
 
         tp = self._mark(f"denoise_{self.ddim_steps}step", tp)
+
+        paired_baseline_latent = None
+        paired_baseline_frame = None
+        if noisy_map_outside_lock:
+            if not torch.isfinite(x_baseline).all():
+                raise RuntimeError("noisy-map outside-lock baseline became non-finite")
+            baseline_final = torch.clamp(x_baseline, -NOISE_ABS_MAX, NOISE_ABS_MAX)
+            paired_baseline_latent = baseline_final.detach().float().cpu().clone()
+            paired_baseline_frame = self._decode(baseline_final)
 
         # 数值保险:NaN/发散的帧会永久污染自回归(也可能让 VAE decode 假死)
         if not torch.isfinite(x).all():
@@ -958,6 +1528,9 @@ class OasisEngine:
                  if self.context_noise else None)
         if self.context_noise:
             self._ctx_noise = torch.cat([self._ctx_noise, ctx_n], dim=1)
+        # H15's full state/reference/pose/support bundle is not carried here:
+        # only the all-zero ordinary spatial condition is appended alongside
+        # the finalized latent, keeping all later context frames independent.
         self._extend_cache(
             x, act, pos_new, noise=ctx_n, state_cond=state_cond,
             spatial_state=spatial_state, spatial_mask=spatial_mask)
@@ -1045,7 +1618,11 @@ class OasisEngine:
                 "reproj_img_min": self._reproj_img_min,
                 "reproj_img_max": self._reproj_img_max,
                 "reproj_clip_frac": self._reproj_clip_frac,
-                "timings": dict(self._timings) if self._timings else None}
+                "timings": dict(self._timings) if self._timings else None,
+                "noisy_map_outside_lock": noisy_map_outside_lock,
+                "outside_lock_step_trace": outside_lock_trace,
+                "paired_baseline_latent": paired_baseline_latent,
+                "paired_baseline_frame": paired_baseline_frame}
 
     # -------------------------------------------------------------- internals
     def _cond(self, t_scalar, act, T, state_cond=None):
@@ -1065,13 +1642,13 @@ class OasisEngine:
     def _embed(
             self, x, spatial_state=None, spatial_mask=None,
             spatial_reference_latent=None, spatial_pose_features=None,
-            spatial_support_mask=None):
+            spatial_support_mask=None, apply_spatial_adapter=True):
         """latent [1,T,16,18,32] -> patch 嵌入 [1,T,9,16,D]"""
         m = self.model
         T = x.shape[1]
         h = m.x_embedder(rearrange(x, "b t c h w -> (b t) c h w"))
         h = rearrange(h, "(b t) h w d -> b t h w d", t=T)
-        if self.spatial_state_adapter is not None:
+        if apply_spatial_adapter and self.spatial_state_adapter is not None:
             if spatial_state is None:
                 spatial_state = torch.zeros(
                     h.shape[0], T, self.spatial_state_dim,
@@ -1111,8 +1688,10 @@ class OasisEngine:
             h = h + residual
         return h
 
-    def _block_forward(self, blk, x, c, cache, pos_offset, update_cache,
-                       mem=None, record=None, mem_gain=1.0):
+    def _block_forward(
+            self, blk, x, c, cache, pos_offset, update_cache,
+            mem=None, record=None, mem_gain=1.0,
+            temporal_condition_residual=None):
         """单个 DiT block,时间注意力接缓存。x: [1,T,H,W,D], pos_offset: 窗口内首帧绝对位置。
         update_cache=True 时把本次的 K/V 追加进缓存(prefill/extend);
         False 时只读缓存(去噪 step,K/V 为 cat(cache, self) 但不落盘)。
@@ -1123,7 +1702,10 @@ class OasisEngine:
         x = x + _gate(blk.s_attn(_mod(blk.s_norm1(x), s[0], s[1])), s[2])
         x = x + _gate(blk.s_mlp(_mod(blk.s_norm2(x), s[3], s[4])), s[5])
 
-        t6 = blk.t_adaLN_modulation(c).chunk(6, dim=-1)
+        temporal_c = (
+            c if temporal_condition_residual is None
+            else c + temporal_condition_residual)
+        t6 = blk.t_adaLN_modulation(temporal_c).chunk(6, dim=-1)
         h_in = _mod(blk.t_norm1(x), t6[0], t6[1])
         attn = blk.t_attn
         q, k, v = attn.to_qkv(h_in).chunk(3, dim=-1)
@@ -1172,20 +1754,30 @@ class OasisEngine:
                    spatial_state=None, spatial_mask=None,
                    spatial_reference_latent=None,
                    spatial_pose_features=None,
-                   spatial_support_mask=None):
+                   spatial_support_mask=None, apply_spatial_adapter=True):
         m = self.model
         T = x_lat.shape[1]
         x = self._embed(
             x_lat, spatial_state=spatial_state, spatial_mask=spatial_mask,
             spatial_reference_latent=spatial_reference_latent,
             spatial_pose_features=spatial_pose_features,
-            spatial_support_mask=spatial_support_mask)
+            spatial_support_mask=spatial_support_mask,
+            apply_spatial_adapter=apply_spatial_adapter)
         c = self._cond(t_scalar, act, T, state_cond=state_cond)
+        temporal_residuals = (
+            self.temporal_action_coupler(state_cond)
+            if (self.temporal_action_coupler is not None
+                and state_cond is not None)
+            else None)
         for i, (blk, cache) in enumerate(zip(m.blocks, self.caches)):
             x = self._block_forward(blk, x, c, cache, pos_offset, update_cache,
                                     mem=(mem_kv[i] if mem_kv is not None else None),
                                     record=(records[i] if records is not None else None),
-                                    mem_gain=mem_gain)
+                                    mem_gain=mem_gain,
+                                    temporal_condition_residual=(
+                                        temporal_residuals[:, :, i]
+                                        if temporal_residuals is not None
+                                        else None))
         x = m.final_layer(x, c)
         x = rearrange(x, "b t h w d -> (b t) h w d")
         x = m.unpatchify(x)
@@ -1302,7 +1894,7 @@ class OasisEngine:
                      state_cond=None, spatial_state=None, spatial_mask=None,
                      spatial_reference_latent=None,
                      spatial_pose_features=None,
-                     spatial_support_mask=None):
+                     spatial_support_mask=None, apply_spatial_adapter=True):
         return self._run_stack(x_last, t_scalar, act, pos, update_cache=False,
                                mem_kv=mem_kv, mem_gain=mem_gain,
                                state_cond=state_cond,
@@ -1311,7 +1903,8 @@ class OasisEngine:
                                spatial_reference_latent=(
                                    spatial_reference_latent),
                                spatial_pose_features=spatial_pose_features,
-                               spatial_support_mask=spatial_support_mask)
+                               spatial_support_mask=spatial_support_mask,
+                               apply_spatial_adapter=apply_spatial_adapter)
 
     def _extend_cache(self, x_new, act, pos, noise=None, state_cond=None,
                       spatial_state=None, spatial_mask=None):
@@ -1372,6 +1965,10 @@ class OasisEngine:
         动作和新 RoPE 位置计算一次 K/V、维护 context noise/RNG/滑窗，因此回放
         结束后可继续正常生成。当前实验实现不与 anchor/raw-KV memory 叠加。
         """
+        if self._next_reference_visual_coupler_condition is not None:
+            raise RuntimeError(
+                "H15 reference Visual Coupler conditions are valid only for "
+                "the current DDIM OasisEngine.step() frame")
         if self.memory or self.anchor:
             raise RuntimeError("latent replay currently requires memory=False and anchor=False")
         expected = (1, 1, *self.latents.shape[-3:])

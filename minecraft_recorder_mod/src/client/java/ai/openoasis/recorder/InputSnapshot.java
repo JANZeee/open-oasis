@@ -10,6 +10,9 @@ record InputSnapshot(
         long monotonicTimeNs,
         float startYawDeg,
         float startPitchDeg,
+        String cameraCommandSource,
+        float commandedYawDeltaDeg,
+        float commandedPitchDeltaDeg,
         boolean inventory,
         boolean[] hotbar,
         boolean forward,
@@ -31,9 +34,26 @@ record InputSnapshot(
 
     InputSnapshot withAttack(boolean value) {
         return new InputSnapshot(
-                monotonicTimeNs, startYawDeg, startPitchDeg, inventory, hotbar,
+                monotonicTimeNs, startYawDeg, startPitchDeg,
+                cameraCommandSource, commandedYawDeltaDeg, commandedPitchDeltaDeg,
+                inventory, hotbar,
                 forward, back, left, right, jump, sneak, sprint, swapHands,
                 value, use, pickItem, drop, mouseGrabbed, selectedHotbarSlot,
+                selectedItemId, selectedItemCount);
+    }
+
+    /**
+     * Scripted placement is issued directly through the local game mode so
+     * creative-mode key handling cannot create an additional uncontrolled
+     * placement.  Preserve the deliberate use intent in the recorded action.
+     */
+    InputSnapshot withUse(boolean value) {
+        return new InputSnapshot(
+                monotonicTimeNs, startYawDeg, startPitchDeg,
+                cameraCommandSource, commandedYawDeltaDeg, commandedPitchDeltaDeg,
+                inventory, hotbar,
+                forward, back, left, right, jump, sneak, sprint, swapHands,
+                attack, value, pickItem, drop, mouseGrabbed, selectedHotbarSlot,
                 selectedItemId, selectedItemCount);
     }
 
@@ -44,12 +64,16 @@ record InputSnapshot(
         }
         Inventory inventory = client.player.getInventory();
         ItemStack selected = inventory.getSelectedItem();
+        ScenarioRunner.CameraCommand cameraCommand = ScenarioRunner.cameraCommand();
         String itemId = selected.isEmpty() ? "minecraft:air"
                 : BuiltInRegistries.ITEM.getKey(selected.getItem()).toString();
         return new InputSnapshot(
                 System.nanoTime(),
                 client.player.getYRot(),
                 client.player.getXRot(),
+                cameraCommand.source(),
+                cameraCommand.yawDeltaDeg(),
+                cameraCommand.pitchDeltaDeg(),
                 client.options.keyInventory.isDown(),
                 hotbar,
                 client.options.keyUp.isDown(),

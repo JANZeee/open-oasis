@@ -1,10 +1,14 @@
 package ai.openoasis.recorder;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Relative;
 import net.minecraft.world.item.ItemStack;
@@ -29,6 +33,9 @@ final class ScenarioRunner {
             "oasis.recorder.trajectory_direction", "legacy");
     static final String SCENARIO = System.getProperty("oasis.recorder.scenario", "");
     static final int VARIANT = Integer.getInteger("oasis.recorder.scenario_variant", 0);
+    /** H12/H15 capture role for reference, evaluation, or Train camera schedules. */
+    static final String CAPTURE_ROLE = System.getProperty(
+            "oasis.recorder.capture_role", "unspecified");
     static final int ARENA_VARIANT = Integer.getInteger("oasis.recorder.arena_variant", 0);
     static final int LAYOUT_VARIANT = Integer.getInteger(
             "oasis.recorder.layout_variant", -1);
@@ -51,6 +58,11 @@ final class ScenarioRunner {
             "oasis.recorder.revisit_yaw_offset_deg", "0"));
     static final float REVISIT_PITCH_OFFSET_DEG = Float.parseFloat(System.getProperty(
             "oasis.recorder.revisit_pitch_offset_deg", "0"));
+    /** Fixed P13-E trusted-reference views, held long enough for RGB readback. */
+    static final float[] MULTIVIEW_CALIBRATION_YAW_OFFSETS_DEG = {
+            0.0F, -30.0F, 30.0F, -60.0F, 60.0F, -90.0F, 90.0F, -105.0F, 105.0F
+    };
+    static final long MULTIVIEW_CALIBRATION_HOLD_TICKS = 14L;
     static final BlockPos TARGET = new BlockPos(
             Integer.getInteger("oasis.recorder.target_x", 5),
             Integer.getInteger("oasis.recorder.target_y", -60),
@@ -63,6 +75,19 @@ final class ScenarioRunner {
     private static volatile String arenaFingerprintSha256 = "unavailable";
     private static volatile String arenaContextFingerprintSha256 = "unavailable";
     private static boolean scriptedAttack;
+    private static boolean scriptedUse;
+    /**
+     * One-tick, pre-mutation evidence for a scripted interaction.  The regular
+     * tick record is intentionally post-tick, so without this receipt the
+     * observed ray at destroy/place already points at the successor surface.
+     */
+    private static volatile JsonObject interactionReceipt;
+    /**
+     * The deterministic controller changes camera rotation before the recorder
+     * samples keyboard input.  Preserve that command explicitly: observing the
+     * post-command pose alone would incorrectly label scripted turns as zero.
+     */
+    private static volatile CameraCommand cameraCommand = CameraCommand.none();
 
     private ScenarioRunner() {
     }
@@ -75,7 +100,25 @@ final class ScenarioRunner {
         return scriptedAttack;
     }
 
+    static boolean scriptedUse() {
+        return scriptedUse;
+    }
+
+    static CameraCommand cameraCommand() {
+        return cameraCommand;
+    }
+
+    static JsonObject interactionReceipt() {
+        return interactionReceipt == null ? null : interactionReceipt.deepCopy();
+    }
+
+    static String captureRole() {
+        return CAPTURE_ROLE;
+    }
+
     static void onStartTick(Minecraft client, long completedWorldTicks, long warmupTicks) {
+        cameraCommand = CameraCommand.none();
+        interactionReceipt = null;
         if (!enabled()) {
             return;
         }
@@ -108,10 +151,23 @@ final class ScenarioRunner {
             verifyClientSetup(client);
             setupVerified = true;
         }
+        // A paused integrated server can still expose client-side predicted
+        // block mutations to the recorder, but it cannot provide an
+        // authoritative capture.  Fail before injecting any scripted camera
+        // or interaction input so the Python collector can exclude the whole
+        // session rather than mistaking a prediction rollback for placement.
+        if (client.isPaused()) {
+            scriptedAttack = false;
+            scriptedUse = false;
+            client.options.keyAttack.setDown(false);
+            client.options.keyUse.setDown(false);
+            throw new IllegalStateException(
+                    "controlled collection paused before scripted action injection");
+        }
 
         long tick = completedWorldTicks - warmupTicks;
         if (isV7()) {
-            equipV7ClientTool(client);
+            equipV7ClientTool(client, completedWorldTicks - warmupTicks);
         }
         applyCamera(client, tick);
         if (isV7()) {
@@ -142,9 +198,13 @@ final class ScenarioRunner {
     }
 
     private static void applyV7Interaction(Minecraft client, long tick) {
+        if (isPlacementProtocol()) {
+            applyH9PlacementInteraction(client, tick);
+            return;
+        }
         long eventTick = 160L;
         scriptedAttack = !SCENARIO.equals("no_attack")
-                && !SCENARIO.equals("destroyed_calibration")
+                && !isCalibration()
                 && tick >= eventTick && tick < eventTick + 3L;
         client.options.keyAttack.setDown(false);
         if (!scriptedAttack || tick != eventTick) {
@@ -169,17 +229,101 @@ final class ScenarioRunner {
         client.gameMode.startDestroyBlock(blockHit.getBlockPos(), blockHit.getDirection());
     }
 
+    /**
+     * H9/H10/H11 record a real Minecraft break-then-place transition at the
+     * same authoritative target cell. This is State Spine/data capture only:
+     * no OASIS or Visual Coupler code is involved here.
+     */
+    private static void applyH9PlacementInteraction(Minecraft client, long tick) {
+        long breakTick = placementBreakTick();
+        long placeTick = placementUseTick();
+        boolean validBreak = SCENARIO.equals("correct_tool_break_place")
+                || SCENARIO.equals("correct_tool_break_no_place")
+                || SCENARIO.equals("correct_tool_break_no_inventory");
+        boolean placeIntent = SCENARIO.equals("correct_tool_break_place")
+                || SCENARIO.equals("correct_tool_break_no_inventory");
+        scriptedAttack = validBreak || SCENARIO.equals("wrong_tool_attack_no_place");
+        scriptedAttack = scriptedAttack && tick >= breakTick && tick < breakTick + 3L;
+        scriptedUse = placeIntent && tick == placeTick;
+        client.options.keyAttack.setDown(false);
+        // The scripted use intent is recorded separately through
+        // OasisRecorderClient.pendingInput.  Do not also press the vanilla
+        // use key here: the explicit useItemOn call below is the sole
+        // authoritative mutation path.  Setting both could process the same
+        // interaction twice and place a second block on the new target face.
+        client.options.keyUse.setDown(false);
+        if (scriptedAttack && tick == breakTick) {
+            if (client.player == null || client.gameMode == null || client.hitResult == null
+                    || client.hitResult.getType() != HitResult.Type.BLOCK
+                    || !(client.hitResult instanceof BlockHitResult blockHit)
+                    || !blockHit.getBlockPos().equals(TARGET)) {
+                throw new IllegalStateException("H9 target is not under the center ray at break tick");
+            }
+            recordInteractionReceipt("attack", client, blockHit);
+            client.player.swing(InteractionHand.MAIN_HAND);
+            if (validBreak) {
+                client.gameMode.startDestroyBlock(blockHit.getBlockPos(), blockHit.getDirection());
+            }
+            return;
+        }
+        if (!scriptedUse) {
+            return;
+        }
+        if (client.player == null || client.gameMode == null || client.hitResult == null
+                || client.hitResult.getType() != HitResult.Type.BLOCK
+                || !(client.hitResult instanceof BlockHitResult blockHit)
+                || !blockHit.getBlockPos().equals(TARGET.below())
+                || blockHit.getDirection() != Direction.UP) {
+            throw new IllegalStateException(
+                    "H9 placement support is not under the center ray at place tick");
+        }
+        recordInteractionReceipt("use", client, blockHit);
+        client.player.swing(InteractionHand.MAIN_HAND);
+        client.gameMode.useItemOn(client.player, InteractionHand.MAIN_HAND, blockHit);
+    }
+
+    private static void recordInteractionReceipt(
+            String kind, Minecraft client, BlockHitResult blockHit) {
+        JsonObject receipt = new JsonObject();
+        receipt.addProperty("semantics", "pre_mutation_scripted_interaction_evidence");
+        receipt.addProperty("kind", kind);
+        JsonObject hit = new JsonObject();
+        JsonArray position = new JsonArray();
+        position.add(blockHit.getBlockPos().getX());
+        position.add(blockHit.getBlockPos().getY());
+        position.add(blockHit.getBlockPos().getZ());
+        hit.add("block_pos", position);
+        hit.addProperty("face", blockHit.getDirection().getName());
+        hit.addProperty("block_id", BuiltInRegistries.BLOCK.getKey(
+                client.level.getBlockState(blockHit.getBlockPos()).getBlock()).toString());
+        receipt.add("pre_center_hit", hit);
+        receipt.addProperty("target_present_before",
+                !client.level.getBlockState(TARGET).isAir());
+        receipt.addProperty("selected_hotbar_slot", client.player.getInventory().getSelectedSlot() + 1);
+        ItemStack held = client.player.getMainHandItem();
+        receipt.addProperty("selected_item_id",
+                BuiltInRegistries.ITEM.getKey(held.getItem()).toString());
+        receipt.addProperty("selected_item_count", held.getCount());
+        interactionReceipt = receipt;
+    }
+
     private static void validateConfiguration() {
         if (isV7()) {
             if (!SCENARIO.equals("correct_tool_attack")
                     && !SCENARIO.equals("wrong_tool_attack")
                     && !SCENARIO.equals("no_attack")
-                    && !SCENARIO.equals("destroyed_calibration")) {
+                    && !SCENARIO.equals("correct_tool_break_place")
+                    && !SCENARIO.equals("correct_tool_break_no_place")
+                    && !SCENARIO.equals("correct_tool_break_no_inventory")
+                    && !SCENARIO.equals("wrong_tool_attack_no_place")
+                    && !SCENARIO.equals("destroyed_calibration")
+                    && !SCENARIO.equals("intact_multiview_calibration")
+                    && !SCENARIO.equals("destroyed_multiview_calibration")) {
                 throw new IllegalArgumentException("unknown v7 scenario: " + SCENARIO);
             }
             if (!TRAJECTORY_DIRECTION.equals("right")
                     && !TRAJECTORY_DIRECTION.equals("left")
-                    && !(SCENARIO.equals("destroyed_calibration")
+                    && !(isCalibration()
                     && TRAJECTORY_DIRECTION.equals("calibration"))) {
                 throw new IllegalArgumentException(
                         "v7 trajectory direction must be right, left or calibration");
@@ -187,7 +331,10 @@ final class ScenarioRunner {
             if (!LAYOUT_CLASS.equals("open")
                     && !LAYOUT_CLASS.equals("side_pillars")
                     && !LAYOUT_CLASS.equals("low_wall")
-                    && !LAYOUT_CLASS.equals("stripe")) {
+                    && !LAYOUT_CLASS.equals("stripe")
+                    && !(isPoseP4() && LAYOUT_CLASS.equals("natural_grove"))
+                    && !(isPoseP4() && LAYOUT_CLASS.equals("natural_ridge"))
+                    && !(isPoseP4() && LAYOUT_CLASS.equals("surface_backdrop"))) {
                 throw new IllegalArgumentException(
                         "unknown v7 layout class: " + LAYOUT_CLASS);
             }
@@ -195,6 +342,19 @@ final class ScenarioRunner {
                     || Math.abs(TARGET_LATERAL_OFFSET_M) > 0.75) {
                 throw new IllegalArgumentException(
                         "v7 target lateral offset must be in [-0.75, 0.75]");
+            }
+            if (isH12ReferenceEvaluationPlacement()
+                    && !CAPTURE_ROLE.equals("reference")
+                    && !CAPTURE_ROLE.equals("evaluation")) {
+                throw new IllegalArgumentException(
+                        "H12 capture role must be reference or evaluation");
+            }
+            if (isH15BoundaryResidualPlacement()
+                    && !CAPTURE_ROLE.equals("train")
+                    && !CAPTURE_ROLE.equals("reference")
+                    && !CAPTURE_ROLE.equals("evaluation")) {
+                throw new IllegalArgumentException(
+                        "H15 capture role must be train, reference or evaluation");
             }
         } else if (!SCENARIO.equals("break_revisit")
                 && !SCENARIO.equals("no_attack_revisit")
@@ -207,8 +367,14 @@ final class ScenarioRunner {
         if (ARENA_VARIANT < 0 || ARENA_VARIANT > 3) {
             throw new IllegalArgumentException("arena variant must be in [0, 3]");
         }
-        if (LAYOUT_VARIANT < -1 || LAYOUT_VARIANT > 5) {
-            throw new IllegalArgumentException("layout variant must be in [-1, 5]");
+        // 10 is the H6-2 Train-only surface-backed positive control; 11 is
+        // the separately declared H7 Dev configuration. Existing P4 variants
+        // 0..9 remain byte-for-byte unchanged.
+        int maximumLayoutVariant = isPoseP4() ? 11 : 5;
+        if (LAYOUT_VARIANT < -1 || LAYOUT_VARIANT > maximumLayoutVariant) {
+            throw new IllegalArgumentException(
+                    "layout variant must be in [-1, "
+                            + maximumLayoutVariant + "]");
         }
         if (LAYOUT_VARIANT >= 0) {
             if (SCENE_ID.isBlank() || SCENE_ID.equals("legacy")) {
@@ -239,7 +405,100 @@ final class ScenarioRunner {
     }
 
     private static boolean isV7() {
-        return PROTOCOL.equals("state_spine_visual_coupler_multiscene_v7_20260725");
+        return PROTOCOL.equals("state_spine_visual_coupler_multiscene_v7_20260725")
+                || PROTOCOL.equals("state_spine_pose_trajectory_p4_20260730")
+                || isPlacementProtocol();
+    }
+
+    private static boolean isH9Placement() {
+        return PROTOCOL.equals("state_spine_placement_h9_20260809");
+    }
+
+    /**
+     * A separate protocol for a target resting on visible grass.  It must not
+     * be mixed with H9's suspended-target support-anchor data.
+     */
+    private static boolean isH10GroundPlacement() {
+        return PROTOCOL.equals("state_spine_ground_placement_h10_20260809");
+    }
+
+    /**
+     * H11 is deliberately a new capture family.  It preserves H10 geometry
+     * but gives every lifecycle version a short, visible small-turn window.
+     */
+    private static boolean isH11GroundPlacement() {
+        return PROTOCOL.equals("state_spine_ground_placement_h11_20260810");
+    }
+
+    /**
+     * H12 keeps the H11 ground interaction contract but uses two independent
+     * camera schedules: a reference-only multi-view session and an
+     * evaluation-only interleaved-view session.  The role is intentionally a
+     * capture metadata boundary, not a gameplay/state transition input.
+     */
+    private static boolean isH12ReferenceEvaluationPlacement() {
+        return PROTOCOL.equals("state_spine_ground_reference_eval_h12_20260810");
+    }
+
+    /**
+     * H15 is an isolated successor to H12. It records clean, settled
+     * reference/query views for a reference-conditioned boundary-residual
+     * Coupler without changing the real break/place State Spine contract.
+     */
+    private static boolean isH15BoundaryResidualPlacement() {
+        return PROTOCOL.equals("state_spine_boundary_residual_h15_20260811");
+    }
+
+    private static boolean isGroundPlacement() {
+        return isH10GroundPlacement() || isH11GroundPlacement()
+                || isH12ReferenceEvaluationPlacement()
+                || isH15BoundaryResidualPlacement();
+    }
+
+    private static boolean isPlacementProtocol() {
+        return isH9Placement() || isH10GroundPlacement() || isH11GroundPlacement()
+                || isH12ReferenceEvaluationPlacement()
+                || isH15BoundaryResidualPlacement();
+    }
+
+    private static long placementBreakTick() {
+        if (isH15BoundaryResidualPlacement() && CAPTURE_ROLE.equals("train")) {
+            return 180L;
+        }
+        return (isH12ReferenceEvaluationPlacement()
+                || isH15BoundaryResidualPlacement()) ? 120L : 160L;
+    }
+
+    private static long placementUseTick() {
+        if (isH15BoundaryResidualPlacement() && CAPTURE_ROLE.equals("train")) {
+            return 410L;
+        }
+        if (isH12ReferenceEvaluationPlacement()
+                || isH15BoundaryResidualPlacement()) {
+            return 296L;
+        }
+        return isH11GroundPlacement() ? 230L : 170L;
+    }
+
+    private static boolean isPoseP4() {
+        // H9-A deliberately reuses the already-validated P4 Dev geometry for
+        // a state/data semantics pilot; it does not reuse any OASIS result.
+        return PROTOCOL.equals("state_spine_pose_trajectory_p4_20260730")
+                || isPlacementProtocol();
+    }
+
+    private static boolean isMultiviewCalibration() {
+        return SCENARIO.equals("intact_multiview_calibration")
+                || SCENARIO.equals("destroyed_multiview_calibration");
+    }
+
+    private static boolean isCalibration() {
+        return SCENARIO.equals("destroyed_calibration") || isMultiviewCalibration();
+    }
+
+    private static boolean isDestroyedCalibration() {
+        return SCENARIO.equals("destroyed_calibration")
+                || SCENARIO.equals("destroyed_multiview_calibration");
     }
 
     private static Block targetBlock() {
@@ -262,7 +521,7 @@ final class ScenarioRunner {
             } else {
                 applyV4Arena(level);
             }
-            if (isV7() && SCENARIO.equals("destroyed_calibration")) {
+            if (isV7() && isDestroyedCalibration()) {
                 level.setBlockAndUpdate(TARGET, Blocks.AIR.defaultBlockState());
             }
             if (isV7()) {
@@ -319,6 +578,24 @@ final class ScenarioRunner {
             }
         }
         level.setBlockAndUpdate(TARGET, targetBlock().defaultBlockState());
+        if (isH9Placement()) {
+            // P4's target is intentionally suspended above the flat-world
+            // floor. H9-A needs one real adjacent face to test normal
+            // Minecraft placement, so add a fixed support only in this new
+            // Dev-only semantic pilot. It is never part of P4/OASIS data.
+            level.setBlockAndUpdate(TARGET.below(), Blocks.STONE.defaultBlockState());
+        }
+        if (isGroundPlacement()) {
+            // H10/H11 targets are physically grounded.  After removal, rays
+            // through its aperture see the grass top surface that a visual
+            // model must reconstruct; this is engine geometry, not an overlay.
+            for (int dx = -12; dx <= 12; dx++) {
+                for (int dz = -10; dz <= 14; dz++) {
+                    level.setBlockAndUpdate(TARGET.offset(dx, -1, dz),
+                            Blocks.GRASS_BLOCK.defaultBlockState());
+                }
+            }
+        }
         int parity = Math.floorMod((int) SCENE_SEED, 2);
         switch (LAYOUT_CLASS) {
             case "open" -> {
@@ -355,12 +632,100 @@ final class ScenarioRunner {
                     level.setBlockAndUpdate(TARGET.offset(dx, 0, 4),
                             block.defaultBlockState());
                     level.setBlockAndUpdate(TARGET.offset(dx, 1, 4),
-                            block.defaultBlockState());
+                        block.defaultBlockState());
+                }
+            }
+            case "natural_grove" -> {
+                // Compact tree-and-bush context. Everything remains behind or
+                // beside the target so the initial center ray stays exact.
+                int phase = Math.max(0, LAYOUT_VARIANT / 2);
+                int inset = phase % 2;
+                addTree(level, -4 + inset, 3 + inset,
+                        3 + inset, Blocks.OAK_LOG);
+                addTree(level, 4 - inset, 5 - inset,
+                        2 + inset, Blocks.OAK_LOG);
+                for (int dx = -5; dx <= 5; dx++) {
+                    if (Math.floorMod(dx + parity + phase, 3) == 0) {
+                        level.setBlockAndUpdate(TARGET.offset(dx, 0, 6),
+                                Blocks.OAK_LEAVES.defaultBlockState());
+                    }
+                }
+                level.setBlockAndUpdate(TARGET.offset(-2 + inset, 0, 4),
+                        Blocks.DIRT.defaultBlockState());
+                level.setBlockAndUpdate(TARGET.offset(2 - inset, 0, 3),
+                        Blocks.GRASS_BLOCK.defaultBlockState());
+            }
+            case "natural_ridge" -> {
+                // Irregular stepped terrain produces depth and parallax without
+                // introducing entities or nondeterministic vegetation ticks.
+                int phase = Math.max(0, (LAYOUT_VARIANT - 1) / 2);
+                for (int dx = -5; dx <= 5; dx++) {
+                    int height = 1 + Math.floorMod(
+                            dx * dx + parity + phase, 3);
+                    int z = 4 + Math.floorMod(dx + parity + phase, 2);
+                    for (int dy = 0; dy < height; dy++) {
+                        Block block = dy == height - 1
+                                ? Blocks.GRASS_BLOCK : Blocks.DIRT;
+                        level.setBlockAndUpdate(TARGET.offset(dx, dy, z),
+                                block.defaultBlockState());
+                    }
+                }
+                for (int dy = 0; dy < 3; dy++) {
+                    level.setBlockAndUpdate(TARGET.offset(
+                                    parity == 0 ? -4 : 4, dy, 2),
+                            Blocks.OAK_LOG.defaultBlockState());
+                }
+                level.setBlockAndUpdate(TARGET.offset(
+                                parity == 0 ? 4 : -4, 0, 3),
+                        Blocks.STONE.defaultBlockState());
+            }
+            case "surface_backdrop" -> {
+                // H6-2's deliberately surface-supported positive control.
+                // This is real Minecraft geometry, not a final-frame overlay:
+                // after the target is removed, rays through its canonical
+                // aperture encounter this fixed opaque, mildly textured plane.
+                // Variant 10 is the 11 x 5 H6-2 Train positive control.
+                // Variant 11 is a separately declared 13 x 6 H7 Dev scene
+                // with a different target/camera/seed/backdrop variation.
+                boolean h7DevBackdrop = LAYOUT_VARIANT == 11;
+                int halfWidth = h7DevBackdrop ? 6 : 5;
+                int maxHeight = h7DevBackdrop ? 5 : 4;
+                int backdropZ = h7DevBackdrop ? 5 : 4;
+                for (int dx = -halfWidth; dx <= halfWidth; dx++) {
+                    for (int dy = 0; dy <= maxHeight; dy++) {
+                        Block block = Math.floorMod(
+                                dx * (h7DevBackdrop ? 5 : 3) + dy + parity, 3) == 0
+                                ? Blocks.STONE
+                                : (dy == maxHeight ? Blocks.GRASS_BLOCK : Blocks.DIRT);
+                        level.setBlockAndUpdate(TARGET.offset(dx, dy, backdropZ),
+                                block.defaultBlockState());
+                    }
                 }
             }
             default -> throw new IllegalStateException(
                     "unreachable v7 layout class");
         }
+    }
+
+    private static void addTree(
+            net.minecraft.server.level.ServerLevel level,
+            int dx, int dz, int height, Block log) {
+        for (int dy = 0; dy < height; dy++) {
+            level.setBlockAndUpdate(TARGET.offset(dx, dy, dz),
+                    log.defaultBlockState());
+        }
+        int crownY = height - 1;
+        for (int ox = -1; ox <= 1; ox++) {
+            for (int oz = -1; oz <= 1; oz++) {
+                if (Math.abs(ox) + Math.abs(oz) <= 1) {
+                    level.setBlockAndUpdate(
+                            TARGET.offset(dx + ox, crownY, dz + oz),
+                            Blocks.OAK_LEAVES.defaultBlockState());
+                }
+            }
+        }
+        level.setBlockAndUpdate(TARGET.offset(dx, crownY + 1, dz),
+                Blocks.OAK_LEAVES.defaultBlockState());
     }
 
     private static void equipV7Tool(MinecraftServer server) {
@@ -372,16 +737,26 @@ final class ScenarioRunner {
         player.getInventory().clearContent();
         player.getInventory().setSelectedSlot(0);
         player.getInventory().setSelectedItem(new ItemStack(selectedV7Tool()));
+        if (isPlacementProtocol() && !SCENARIO.equals("correct_tool_break_no_inventory")) {
+            player.getInventory().setItem(1, new ItemStack(targetBlock().asItem(), 1));
+        }
         player.getInventory().setChanged();
         player.inventoryMenu.broadcastChanges();
     }
 
-    private static void equipV7ClientTool(Minecraft client) {
+    private static void equipV7ClientTool(Minecraft client, long tick) {
         if (client.player == null) {
             throw new IllegalStateException("v7 tool sync requires a client player");
         }
-        client.player.getInventory().setSelectedSlot(0);
-        client.player.getInventory().setSelectedItem(new ItemStack(selectedV7Tool()));
+        boolean usePlacementStack = isPlacementProtocol()
+                && (SCENARIO.equals("correct_tool_break_place")
+                || SCENARIO.equals("correct_tool_break_no_inventory"))
+                && tick >= placementUseTick() - 2L && tick <= placementUseTick();
+        client.player.getInventory().setItem(0, new ItemStack(selectedV7Tool()));
+        if (isPlacementProtocol() && !SCENARIO.equals("correct_tool_break_no_inventory")) {
+            client.player.getInventory().setItem(1, new ItemStack(targetBlock().asItem(), 1));
+        }
+        client.player.getInventory().setSelectedSlot(usePlacementStack ? 1 : 0);
     }
 
     private static net.minecraft.world.item.Item selectedV7Tool() {
@@ -493,7 +868,9 @@ final class ScenarioRunner {
                     "controlled collection requires exactly one integrated-server player");
         }
         ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
-        double footY = TARGET.getY() - 1.0;
+        // In H10 the player's feet stand on the grass top, producing a
+        // downward first-person view that includes both target and ground.
+        double footY = isGroundPlacement() ? TARGET.getY() : TARGET.getY() - 1.0;
         double eyeY = footY + player.getEyeHeight();
         double faceY = TARGET.getY() + 0.5;
         double vertical = faceY - eyeY;
@@ -531,7 +908,7 @@ final class ScenarioRunner {
                 || client.player.position().distanceTo(expectedPlayerPosition) > 1.0e-4) {
             throw new IllegalStateException("controlled teleport did not synchronize to client");
         }
-        if (isV7() && SCENARIO.equals("destroyed_calibration")) {
+        if (isV7() && isCalibration()) {
             return;
         }
         if (!(client.hitResult instanceof BlockHitResult blockHit)
@@ -631,15 +1008,50 @@ final class ScenarioRunner {
             yaw = revisitYaw;
             pitch = revisitPitch;
         }
-        client.player.setYRot(yaw);
-        client.player.setXRot(pitch);
+        setCamera(client, yaw, pitch, "scenario_runner_legacy_direct_camera");
     }
 
     private static void applyV7Camera(
             Minecraft client, long tick, float aimYaw, float aimPitch) {
+        if (isMultiviewCalibration()) {
+            int anchorIndex = (int) Math.min(
+                    MULTIVIEW_CALIBRATION_YAW_OFFSETS_DEG.length - 1,
+                    tick / MULTIVIEW_CALIBRATION_HOLD_TICKS);
+            setCamera(client, aimYaw + MULTIVIEW_CALIBRATION_YAW_OFFSETS_DEG[anchorIndex],
+                    aimPitch, "scenario_runner_p13e_multiview_calibration");
+            return;
+        }
         if (SCENARIO.equals("destroyed_calibration")) {
-            client.player.setYRot(aimYaw);
-            client.player.setXRot(aimPitch);
+            setCamera(client, aimYaw, aimPitch, "scenario_runner_v7_direct_camera");
+            return;
+        }
+        if (isH12ReferenceEvaluationPlacement()) {
+            applyH12ReferenceEvaluationCamera(client, tick, aimYaw, aimPitch);
+            return;
+        }
+        if (isH15BoundaryResidualPlacement()) {
+            applyH15BoundaryResidualCamera(client, tick, aimYaw, aimPitch);
+            return;
+        }
+        if (isH11GroundPlacement()) {
+            applyH11GroundCamera(client, tick, aimYaw, aimPitch);
+            return;
+        }
+        if (isPlacementProtocol()
+                && (SCENARIO.equals("correct_tool_break_place")
+                || SCENARIO.equals("correct_tool_break_no_inventory"))
+                && tick >= placementUseTick() - 2L && tick <= placementUseTick()) {
+            // The center ray targets the top face of TARGET.below(), so normal
+            // Minecraft placement restores exactly TARGET rather than relying
+            // on a synthetic click or a proxy object.
+            Vec3 eye = client.player.getEyePosition();
+            double dx = TARGET.getX() + 0.5 - eye.x;
+            double dy = TARGET.getY() - eye.y;
+            double dz = TARGET.getZ() + 0.5 - eye.z;
+            setCamera(client,
+                    (float) Math.toDegrees(Math.atan2(-dx, dz)),
+                    (float) Math.toDegrees(Math.atan2(-dy, Math.sqrt(dx * dx + dz * dz))),
+                    "scenario_runner_h9_center_ray_place");
             return;
         }
         float direction = TRAJECTORY_DIRECTION.equals("right") ? 1.0F : -1.0F;
@@ -681,8 +1093,176 @@ final class ScenarioRunner {
             yaw = revisitYaw;
             pitch = revisitPitch;
         }
+        setCamera(client, yaw, pitch, "scenario_runner_v7_direct_camera");
+    }
+
+    /**
+     * H12 records two independent but world-identical camera schedules.  The
+     * reference role supplies immutable yaw anchors; the evaluation role uses
+     * interleaved yaw positions and is never eligible for the reference bank.
+     * Both schedules return to the exact centre before the real break/place
+     * ticks and leave at least 48 stationary ticks after either event.
+     */
+    private static void applyH12ReferenceEvaluationCamera(
+            Minecraft client, long tick, float aimYaw, float aimPitch) {
+        if (SCENARIO.equals("correct_tool_break_place")
+                && tick >= placementUseTick() - 2L && tick <= placementUseTick()) {
+            Vec3 eye = client.player.getEyePosition();
+            double dx = TARGET.getX() + 0.5 - eye.x;
+            double dy = TARGET.getY() - eye.y;
+            double dz = TARGET.getZ() + 0.5 - eye.z;
+            setCamera(client,
+                    (float) Math.toDegrees(Math.atan2(-dx, dz)),
+                    (float) Math.toDegrees(Math.atan2(-dy, Math.sqrt(dx * dx + dz * dz))),
+                    "scenario_runner_h12_center_ray_place");
+            return;
+        }
+        float[] offsets = CAPTURE_ROLE.equals("reference")
+                ? new float[] {-12.0F, -6.0F, 0.0F, 6.0F, 12.0F}
+                : new float[] {-9.0F, -3.0F, 3.0F, 9.0F};
+        // These starts produce hold midpoints at 28/42/... (v0),
+        // 182/196/... (v1), and 364/378/... (v2), all aligned with the
+        // two-tick RGB cadence and the opt-in 14-tick surface-ROI schedule.
+        float yaw = h12AnchorSweepYaw(tick, 22L, aimYaw, offsets);
+        if (tick >= 176L) {
+            yaw = h12AnchorSweepYaw(tick, 176L, aimYaw, offsets);
+        }
+        if (tick >= 358L) {
+            yaw = h12AnchorSweepYaw(tick, 358L, aimYaw, offsets);
+        }
+        setCamera(client, yaw, aimPitch,
+                "scenario_runner_h12_" + CAPTURE_ROLE + "_interleaved_multiview");
+    }
+
+    /**
+     * H15 Train records source and interleaved query yaws in one Train-only
+     * session. H15 Dev retains H12's separated reference/evaluation schedule.
+     * Every post-event sweep begins at least 48 ticks after the authoritative
+     * interaction and returns to the centre before the next interaction.
+     */
+    private static void applyH15BoundaryResidualCamera(
+            Minecraft client, long tick, float aimYaw, float aimPitch) {
+        if (SCENARIO.equals("correct_tool_break_place")
+                && tick >= placementUseTick() - 2L && tick <= placementUseTick()) {
+            Vec3 eye = client.player.getEyePosition();
+            double dx = TARGET.getX() + 0.5 - eye.x;
+            double dy = TARGET.getY() - eye.y;
+            double dz = TARGET.getZ() + 0.5 - eye.z;
+            setCamera(client,
+                    (float) Math.toDegrees(Math.atan2(-dx, dz)),
+                    (float) Math.toDegrees(Math.atan2(-dy, Math.sqrt(dx * dx + dz * dz))),
+                    "scenario_runner_h15_center_ray_place");
+            return;
+        }
+        final float[] offsets;
+        final long firstStart;
+        final long secondStart;
+        final long thirdStart;
+        if (CAPTURE_ROLE.equals("train")) {
+            offsets = new float[] {
+                    -12.0F, -9.0F, -6.0F, -3.0F, 0.0F,
+                    3.0F, 6.0F, 9.0F, 12.0F};
+            firstStart = 22L;
+            // Keep H15's v1 hold midpoints on the 14-tick CPU surface-ROI
+            // cadence: 246 + 6 + 14k = 252 + 14k.  The prior 240 start
+            // yielded 246 + 14k and therefore omitted every v1 anchor label.
+            secondStart = 246L;
+            thirdStart = 470L;
+        } else {
+            offsets = CAPTURE_ROLE.equals("reference")
+                    ? new float[] {-12.0F, -6.0F, 0.0F, 6.0F, 12.0F}
+                    : new float[] {-9.0F, -3.0F, 3.0F, 9.0F};
+            firstStart = 22L;
+            secondStart = 176L;
+            thirdStart = 358L;
+        }
+        float yaw = h12AnchorSweepYaw(tick, firstStart, aimYaw, offsets);
+        if (tick >= secondStart) {
+            yaw = h12AnchorSweepYaw(tick, secondStart, aimYaw, offsets);
+        }
+        if (tick >= thirdStart) {
+            yaw = h12AnchorSweepYaw(tick, thirdStart, aimYaw, offsets);
+        }
+        setCamera(client, yaw, aimPitch,
+                "scenario_runner_h15_" + CAPTURE_ROLE + "_boundary_residual");
+    }
+
+    private static float h12AnchorSweepYaw(
+            long tick, long start, float aimYaw, float[] offsets) {
+        if (tick < start) {
+            return aimYaw;
+        }
+        long relative = tick - start;
+        int index = (int) (relative / 14L);
+        int within = (int) (relative % 14L);
+        if (index >= offsets.length) {
+            long after = relative - (long) offsets.length * 14L;
+            if (after < 12L) {
+                return lerp(aimYaw + offsets[offsets.length - 1], aimYaw,
+                        smoothStep((float) after / 12.0F));
+            }
+            return aimYaw;
+        }
+        if (within < 12) {
+            return aimYaw + offsets[index];
+        }
+        float next = index + 1 < offsets.length ? offsets[index + 1] : 0.0F;
+        return lerp(aimYaw + offsets[index], aimYaw + next,
+                smoothStep((float) (within - 12) / 2.0F));
+    }
+
+    /**
+     * H11 keeps the target in overlapping views.  It is not a substitute for
+     * the historical 105 degree revisit experiment: it isolates short causal
+     * rollout quality before a frozen OASIS is asked to solve off-screen memory.
+     */
+    private static void applyH11GroundCamera(
+            Minecraft client, long tick, float aimYaw, float aimPitch) {
+        if ((SCENARIO.equals("correct_tool_break_place")
+                || SCENARIO.equals("correct_tool_break_no_inventory"))
+                && tick >= placementUseTick() - 2L && tick <= placementUseTick()) {
+            Vec3 eye = client.player.getEyePosition();
+            double dx = TARGET.getX() + 0.5 - eye.x;
+            double dy = TARGET.getY() - eye.y;
+            double dz = TARGET.getZ() + 0.5 - eye.z;
+            setCamera(client,
+                    (float) Math.toDegrees(Math.atan2(-dx, dz)),
+                    (float) Math.toDegrees(Math.atan2(-dy, Math.sqrt(dx * dx + dz * dz))),
+                    "scenario_runner_h11_center_ray_place");
+            return;
+        }
+        float direction = TRAJECTORY_DIRECTION.equals("right") ? 1.0F : -1.0F;
+        float turnedYaw = aimYaw + direction * 12.0F;
+        float yaw = aimYaw;
+        if ((tick >= 40L && tick < 56L)
+                || (tick >= 176L && tick < 192L)
+                || (tick >= 244L && tick < 260L)) {
+            float start = tick >= 244L ? 244.0F : (tick >= 176L ? 176.0F : 40.0F);
+            yaw = lerp(aimYaw, turnedYaw, smoothStep((tick - start) / 16.0F));
+        } else if ((tick >= 56L && tick < 72L)
+                || (tick >= 192L && tick < 208L)
+                || (tick >= 260L && tick < 276L)) {
+            float start = tick >= 260L ? 260.0F : (tick >= 192L ? 192.0F : 56.0F);
+            yaw = lerp(turnedYaw, aimYaw, smoothStep((tick - start) / 16.0F));
+        }
+        setCamera(client, yaw, aimPitch, "scenario_runner_h11_small_turn");
+    }
+
+    private static void setCamera(Minecraft client, float yaw, float pitch, String source) {
+        float priorYaw = client.player.getYRot();
+        float priorPitch = client.player.getXRot();
         client.player.setYRot(yaw);
         client.player.setXRot(pitch);
+        cameraCommand = new CameraCommand(
+                source,
+                Mth.wrapDegrees(yaw - priorYaw),
+                pitch - priorPitch);
+    }
+
+    record CameraCommand(String source, float yawDeltaDeg, float pitchDeltaDeg) {
+        static CameraCommand none() {
+            return new CameraCommand("none", 0.0F, 0.0F);
+        }
     }
 
     private static float smoothStep(float value) {

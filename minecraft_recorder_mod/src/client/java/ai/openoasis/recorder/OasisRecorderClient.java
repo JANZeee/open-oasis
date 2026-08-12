@@ -83,6 +83,9 @@ public final class OasisRecorderClient implements ClientModInitializer {
             // vanilla creative-mode key path destroy the authoritative target.
             pendingInput = pendingInput.withAttack(true);
         }
+        if (ScenarioRunner.scriptedUse()) {
+            pendingInput = pendingInput.withUse(true);
+        }
     }
 
     private static void onEndTick(Minecraft client) {

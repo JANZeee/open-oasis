@@ -28,6 +28,10 @@ loom {
 			vmArg "-Doasis.recorder.trajectory_direction=${project.findProperty('recorderTrajectoryDirection') ?: 'legacy'}"
 			vmArg "-Doasis.recorder.scenario=${recorderScenario}"
 			vmArg "-Doasis.recorder.scenario_variant=${project.findProperty('recorderScenarioVariant') ?: '0'}"
+			// H12 uses this only to select a reference versus evaluation camera
+			// schedule. It is persisted in the manifest; historical protocols
+			// receive the inert "unspecified" default.
+			vmArg "-Doasis.recorder.capture_role=${project.findProperty('recorderCaptureRole') ?: 'unspecified'}"
 			vmArg "-Doasis.recorder.group_id=${project.findProperty('recorderGroupId') ?: 'legacy'}"
 			vmArg "-Doasis.recorder.arena_variant=${project.findProperty('recorderArenaVariant') ?: '0'}"
 			vmArg "-Doasis.recorder.layout_variant=${project.findProperty('recorderLayoutVariant') ?: '-1'}"
@@ -54,6 +58,23 @@ loom {
 			vmArg "-Doasis.recorder.capture_rgb=true"
 			vmArg "-Doasis.recorder.rgb_interval_ticks=${project.findProperty('recorderRgbIntervalTicks') ?: '3'}"
 			vmArg "-Doasis.recorder.rgb_downscale=${project.findProperty('recorderRgbDownscale') ?: '2'}"
+			vmArg "-Doasis.recorder.capture_depth=${project.findProperty('recorderCaptureDepth') ?: 'false'}"
+			vmArg "-Doasis.recorder.depth_interval_ticks=${project.findProperty('recorderDepthIntervalTicks') ?: '4'}"
+			vmArg "-Doasis.recorder.depth_downscale=${project.findProperty('recorderDepthDownscale') ?: '4'}"
+			// H6-1 uses a small, target-projected CPU raycast grid rather than
+			// expensive full-frame depth. It is opt-in and never feeds OASIS.
+			vmArg "-Doasis.recorder.capture_surface_roi=${project.findProperty('recorderCaptureSurfaceRoi') ?: 'false'}"
+			vmArg "-Doasis.recorder.surface_roi_interval_ticks=${project.findProperty('recorderSurfaceRoiIntervalTicks') ?: '14'}"
+			vmArg "-Doasis.recorder.surface_roi_phase_ticks=${project.findProperty('recorderSurfaceRoiPhaseTicks') ?: '0'}"
+			vmArg "-Doasis.recorder.surface_roi_minimum_stride=${project.findProperty('recorderSurfaceRoiMinimumStride') ?: '4'}"
+			vmArg "-Doasis.recorder.surface_roi_maximum_grid_side=${project.findProperty('recorderSurfaceRoiMaximumGridSide') ?: '96'}"
+			// Sparse geometry sidecars are opt-in and are written only at the
+			// initial authoritative state plus lifecycle-version changes.
+			vmArg "-Doasis.recorder.capture_scene_voxels=${project.findProperty('recorderCaptureSceneVoxels') ?: 'false'}"
+			vmArg "-Doasis.recorder.scene_voxel_radius_xz=${project.findProperty('recorderSceneVoxelRadiusXZ') ?: '16'}"
+			vmArg "-Doasis.recorder.scene_voxel_half_height=${project.findProperty('recorderSceneVoxelHalfHeight') ?: '8'}"
+			vmArg "-Doasis.recorder.scene_voxel_warmup_ticks=${project.findProperty('recorderSceneVoxelWarmupTicks') ?: '6'}"
+			vmArg "-Doasis.recorder.scene_voxel_anchor_ticks=${project.findProperty('recorderSceneVoxelAnchorTicks') ?: ''}"
 			vmArg "-Doasis.recorder.max_ticks=${project.findProperty('recorderMaxTicks') ?: '0'}"
 			vmArg "-Doasis.recorder.warmup_ticks=${project.findProperty('recorderWarmupTicks') ?: '40'}"
 			programArg "--width"
