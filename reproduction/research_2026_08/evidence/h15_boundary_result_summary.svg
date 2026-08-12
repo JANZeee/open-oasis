@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="370" viewBox="0 0 960 370" role="img" aria-labelledby="title desc">
+  <title id="title">H15 boundary residual Visual Coupler result</title>
+  <desc id="desc">ROI and inner-boundary MAE reduction for intact, destroyed, and placed states. All inner-boundary reductions are below the preregistered five percent gate.</desc>
+  <rect width="960" height="370" rx="18" fill="#f8fafc"/>
+  <text x="48" y="48" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">H15 Visual Coupler — independent Dev result</text>
+  <text x="48" y="78" font-family="Arial, sans-serif" font-size="15" fill="#475569">MAE reduction versus expanded-support map-only · higher is better</text>
+
+  <line x1="220" y1="105" x2="220" y2="305" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="350" y1="105" x2="350" y2="305" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="480" y1="105" x2="480" y2="305" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="610" y1="105" x2="610" y2="305" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="740" y1="105" x2="740" y2="305" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="870" y1="105" x2="870" y2="305" stroke="#ef4444" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="870" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#dc2626">5% preregistered gate</text>
+
+  <text x="48" y="145" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">v0 intact</text>
+  <rect x="220" y="121" width="304" height="18" rx="5" fill="#2563eb"/>
+  <rect x="220" y="145" width="104" height="18" rx="5" fill="#93c5fd"/>
+  <text x="535" y="136" font-family="Arial, sans-serif" font-size="14" fill="#1e3a8a">ROI 2.34%</text>
+  <text x="335" y="160" font-family="Arial, sans-serif" font-size="14" fill="#1e3a8a">boundary 0.80%</text>
+
+  <text x="48" y="216" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">v1 destroyed</text>
+  <rect x="220" y="192" width="207" height="18" rx="5" fill="#16a34a"/>
+  <rect x="220" y="216" width="161" height="18" rx="5" fill="#86efac"/>
+  <text x="438" y="207" font-family="Arial, sans-serif" font-size="14" fill="#14532d">ROI 1.59%</text>
+  <text x="392" y="231" font-family="Arial, sans-serif" font-size="14" fill="#14532d">boundary 1.24%</text>
+
+  <text x="48" y="287" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">v2 placed</text>
+  <rect x="220" y="263" width="274" height="18" rx="5" fill="#7c3aed"/>
+  <rect x="220" y="287" width="92" height="18" rx="5" fill="#c4b5fd"/>
+  <text x="505" y="278" font-family="Arial, sans-serif" font-size="14" fill="#4c1d95">ROI 2.11%</text>
+  <text x="323" y="302" font-family="Arial, sans-serif" font-size="14" fill="#4c1d95">boundary 0.71%</text>
+
+  <rect x="48" y="326" width="14" height="14" rx="3" fill="#2563eb"/>
+  <text x="70" y="338" font-family="Arial, sans-serif" font-size="13" fill="#475569">target ROI</text>
+  <rect x="160" y="326" width="14" height="14" rx="3" fill="#93c5fd"/>
+  <text x="182" y="338" font-family="Arial, sans-serif" font-size="13" fill="#475569">0–5 px inner boundary</text>
+  <text x="910" y="338" text-anchor="end" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#b91c1c">Decision: NO-GO</text>
+</svg>

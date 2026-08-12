@@ -16,8 +16,47 @@ facts to the generated visual world.
 · [Reproduce the result](#reproduction)
 · [Read the result boundary](docs/RESULTS_AND_LIMITATIONS.md)
 · [July 2026 research update](reproduction/research_2026_07/README.md)
+· [August 2026 research update](#august-2026-research-update)
 
 ![Fixed-f02 closed-loop stages](reproduction/fixed_f02/evidence/large_angle_closed_loop_contact.png)
+
+## August 2026 research update
+
+**Published: 2026-08-12.** The compact fixed-f02 release above is unchanged.
+The latest research branch extends the interaction contract from destruction
+to a grounded **destroy → place** loop and tests whether a new
+reference-conditioned Visual Coupler can repair local generation boundaries.
+
+| Update | Result | Evidence boundary |
+|---|---:|---|
+| State Spine V2 grounded interaction | Lifecycle `0 → 1 → 2`; inventory `0 → 1 → 0`; six grounded Train scenes passed | Deterministic real-Minecraft capture/replay |
+| H12 version-matched visual routing | Destroyed ROI MAE **−11.24%**; placed ROI MAE **−31.84%** | Useful fixed-scene signal, but strict locality did not pass |
+| H13 two-stream DDIM locality | Latent cells outside the allowed support were restored to the paired frozen-OASIS branch | Partial result; placed boundary gate missed |
+| H15 boundary-residual Visual Coupler | **238,914** trainable parameters; placed inner-boundary MAE **−0.71%** versus a preregistered **−5%** target | **NO-GO**; safe and local, but not visibly effective |
+
+### New break–place presentation
+
+![Destroy, inventory increment, turn, place, inventory decrement, and second turn](reproduction/research_2026_08/evidence/break_place_hud_contact.png)
+
+**[▶ Watch the 6.7-second break–place demo](reproduction/research_2026_08/evidence/break_place_hud_demo.mp4)**
+
+The presentation shows
+`target present → destroy → inventory +1 → small turn → place → inventory -1 → small turn`.
+The world layer is frozen OASIS under version-matched local reference
+conditioning. HUD, hand, tool, crosshair, and exact inventory count are a
+presentation-only layer; no traditional proxy block is used. This is a
+fixed-scene endpoint presentation, not a natural continuous rollout, and it
+does not use H15 as a successful visual model.
+
+### Latest learned-module result
+
+![H15 independent-Dev quantitative summary](reproduction/research_2026_08/evidence/h15_boundary_result_summary.svg)
+
+H15 preserved locality and did not introduce global drift, but its learned
+boundary correction remained too small to support a visual-success claim. The
+full code, protocols, positive results, and retained negative ablations are on
+the [`release/state-spine-visual-coupler`](https://github.com/JANZeee/statespine-oasis/tree/release/state-spine-visual-coupler)
+research branch.
 
 ## Why I built this
 
@@ -323,6 +362,7 @@ configs/          Canonical fixed-f02 configuration
 docs/             Method, reproducibility, data, results, and limitations
 reproduction/     Checkpoints, fixed-f02 inputs, reports, and demo
   research_2026_07/  Curated follow-up evidence and machine-readable reports
+  research_2026_08/  Break/place presentation and H15 result visualization
 scripts/          User-facing commands
 tests/            Lightweight contracts and tiny fixtures
 src/open_oasis/   Installable source package

@@ -11,8 +11,44 @@
 · [复现结果](#复现)
 · [阅读结果边界](docs/RESULTS_AND_LIMITATIONS.md)
 · [2026 年 7 月研究更新](reproduction/research_2026_07/README.md)
+· [2026 年 8 月研究更新](#2026-年-8-月研究更新)
 
 ![Fixed-f02 闭环阶段](reproduction/fixed_f02/evidence/large_angle_closed_loop_contact.png)
+
+## 2026 年 8 月研究更新
+
+**发布日期：2026-08-12。** 上面的 fixed-f02 紧凑可复现版本保持不变。
+最新研究分支将交互契约从单次破坏扩展到落地的**破坏—放置**闭环，并进一步
+检验新的 reference-conditioned Visual Coupler 能否修复局部生成边界。
+
+| 更新内容 | 结果 | 证据边界 |
+|---|---:|---|
+| State Spine V2 落地交互 | 对象生命周期 `0 → 1 → 2`；物品栏 `0 → 1 → 0`；6 个地面 Train 场景通过 | 真实 Minecraft 采集与确定性重放 |
+| H12 版本匹配视觉路由 | destroyed ROI MAE 改善 **11.24%**；placed ROI MAE 改善 **31.84%** | 固定场景存在有效视觉信号，但未通过严格局部性门槛 |
+| H13 双流 DDIM 局部锁定 | 允许区域外的 latent 恢复为成对冻结 OASIS 分支 | 部分成立；placed 边界门槛未通过 |
+| H15 边界残差 Visual Coupler | **238,914** 个可训练参数；placed 内边界 MAE 仅改善 **0.71%**，预注册目标为 **5%** | **NO-GO**；安全且局部，但视觉作用不足 |
+
+### 新的破坏—放置演示
+
+![破坏、物品栏增加、转向、放置、物品栏减少及再次转向](reproduction/research_2026_08/evidence/break_place_hud_contact.png)
+
+**[▶ 观看 6.7 秒破坏—放置 Demo](reproduction/research_2026_08/evidence/break_place_hud_demo.mp4)**
+
+演示过程为：
+`目标存在 → 破坏 → 物品栏 +1 → 小幅转向 → 放置 → 物品栏 -1 → 再次转向`。
+世界画面来自冻结 OASIS 与版本匹配的局部视觉参考条件；HUD、手部、工具、
+十字准星和精确数量只属于最终展示层，目标方块没有使用传统代理渲染。
+它仍是固定场景下的 endpoint 展示，不是自然连续 rollout，也不代表 H15
+已经成为有效的视觉模型。
+
+### 最新学习模块结果
+
+![H15 独立 Dev 定量结果](reproduction/research_2026_08/evidence/h15_boundary_result_summary.svg)
+
+H15 保持了局部性，也没有引入新的全局漂移，但学到的边界修复幅度太小，
+不足以支持视觉成功结论。完整代码、实验协议、正结果与保留的负结果均位于
+[`release/state-spine-visual-coupler`](https://github.com/JANZeee/statespine-oasis/tree/release/state-spine-visual-coupler)
+研究分支。
 
 ## 项目缘起
 
@@ -194,6 +230,7 @@ configs/          固定 f02 配置
 docs/             方法、复现、数据、结果与局限
 reproduction/     Checkpoint、固定 f02 输入、报告和 Demo
   research_2026_07/  后续研究的精选证据与机器可读报告
+  research_2026_08/  破坏—放置演示与 H15 结果图
 scripts/          用户入口命令
 tests/            轻量契约测试与小型 fixture
 src/open_oasis/   可安装源码包
