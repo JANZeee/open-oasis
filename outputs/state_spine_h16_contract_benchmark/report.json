@@ -1,0 +1,2318 @@
+{
+  "protocol": "state_spine_contract_h16_20260813",
+  "status": "PASS_H16_STATE_SPINE_CONTRACT_48_TRIALS",
+  "trial_count_passed": 48,
+  "preregistered_trial_count": 48,
+  "family_counts_passed": {
+    "valid_break_place": 18,
+    "center_ray_miss": 9,
+    "wrong_tool": 9,
+    "no_attack": 6,
+    "invalid_placement": 3,
+    "no_inventory_placement": 3
+  },
+  "oasis_or_vae_called": false,
+  "visual_coupler_training_performed": false,
+  "test_accessed": false,
+  "reports": {
+    "h16_p4_t00_valid_break_place_01": {
+      "episode": "h16_p4_t00_valid_break_place_01",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t00_valid_break_place_02": {
+      "episode": "h16_p4_t00_valid_break_place_02",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t00_valid_break_place_03": {
+      "episode": "h16_p4_t00_valid_break_place_03",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t00_valid_break_place_04": {
+      "episode": "h16_p4_t00_valid_break_place_04",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t00_valid_break_place_05": {
+      "episode": "h16_p4_t00_valid_break_place_05",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t00_valid_break_place_06": {
+      "episode": "h16_p4_t00_valid_break_place_06",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t00_center_ray_miss_01": {
+      "episode": "h16_p4_t00_center_ray_miss_01",
+      "family": "center_ray_miss",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_miss": true,
+        "miss_reason": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t00_center_ray_miss_02": {
+      "episode": "h16_p4_t00_center_ray_miss_02",
+      "family": "center_ray_miss",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_miss": true,
+        "miss_reason": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t00_center_ray_miss_03": {
+      "episode": "h16_p4_t00_center_ray_miss_03",
+      "family": "center_ray_miss",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_miss": true,
+        "miss_reason": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t00_wrong_tool_01": {
+      "episode": "h16_p4_t00_wrong_tool_01",
+      "family": "wrong_tool",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_target": true,
+        "wrong_tool_receipt": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t00_wrong_tool_02": {
+      "episode": "h16_p4_t00_wrong_tool_02",
+      "family": "wrong_tool",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_target": true,
+        "wrong_tool_receipt": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t00_wrong_tool_03": {
+      "episode": "h16_p4_t00_wrong_tool_03",
+      "family": "wrong_tool",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_target": true,
+        "wrong_tool_receipt": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t00_no_attack_01": {
+      "episode": "h16_p4_t00_no_attack_01",
+      "family": "no_attack",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "no_break_receipt": true,
+        "no_place_receipt": true
+      },
+      "events": [],
+      "attacks": [],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t00_no_attack_02": {
+      "episode": "h16_p4_t00_no_attack_02",
+      "family": "no_attack",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "no_break_receipt": true,
+        "no_place_receipt": true
+      },
+      "events": [],
+      "attacks": [],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t00_invalid_placement_01": {
+      "episode": "h16_p4_t00_invalid_placement_01",
+      "family": "invalid_placement",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "invalid_place_reason": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": false,
+        "inventory": 1,
+        "lifecycle": 1,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ]
+        ]
+      },
+      "replay_sha256": "19c5c56fb3bfd876a16ca3a893b6b35c82b5607f8263640387ed2637ac271515"
+    },
+    "h16_p4_t00_no_inventory_placement_01": {
+      "episode": "h16_p4_t00_no_inventory_placement_01",
+      "family": "no_inventory_placement",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "no_break_receipt": true,
+        "place_receipt_kind": true,
+        "no_inventory_receipt": true,
+        "initial_target_absent": true
+      },
+      "events": [],
+      "attacks": [],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": false,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "61c381a7fef3be906a747d8612c20d729346399fde357fea50a014a59914a751"
+    },
+    "h16_p4_t01_valid_break_place_01": {
+      "episode": "h16_p4_t01_valid_break_place_01",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t01_valid_break_place_02": {
+      "episode": "h16_p4_t01_valid_break_place_02",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t01_valid_break_place_03": {
+      "episode": "h16_p4_t01_valid_break_place_03",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t01_valid_break_place_04": {
+      "episode": "h16_p4_t01_valid_break_place_04",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t01_valid_break_place_05": {
+      "episode": "h16_p4_t01_valid_break_place_05",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t01_valid_break_place_06": {
+      "episode": "h16_p4_t01_valid_break_place_06",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t01_center_ray_miss_01": {
+      "episode": "h16_p4_t01_center_ray_miss_01",
+      "family": "center_ray_miss",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_miss": true,
+        "miss_reason": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t01_center_ray_miss_02": {
+      "episode": "h16_p4_t01_center_ray_miss_02",
+      "family": "center_ray_miss",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_miss": true,
+        "miss_reason": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t01_center_ray_miss_03": {
+      "episode": "h16_p4_t01_center_ray_miss_03",
+      "family": "center_ray_miss",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_miss": true,
+        "miss_reason": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t01_wrong_tool_01": {
+      "episode": "h16_p4_t01_wrong_tool_01",
+      "family": "wrong_tool",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_target": true,
+        "wrong_tool_receipt": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t01_wrong_tool_02": {
+      "episode": "h16_p4_t01_wrong_tool_02",
+      "family": "wrong_tool",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_target": true,
+        "wrong_tool_receipt": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t01_wrong_tool_03": {
+      "episode": "h16_p4_t01_wrong_tool_03",
+      "family": "wrong_tool",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_target": true,
+        "wrong_tool_receipt": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t01_no_attack_01": {
+      "episode": "h16_p4_t01_no_attack_01",
+      "family": "no_attack",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "no_break_receipt": true,
+        "no_place_receipt": true
+      },
+      "events": [],
+      "attacks": [],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t01_no_attack_02": {
+      "episode": "h16_p4_t01_no_attack_02",
+      "family": "no_attack",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "no_break_receipt": true,
+        "no_place_receipt": true
+      },
+      "events": [],
+      "attacks": [],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t01_invalid_placement_01": {
+      "episode": "h16_p4_t01_invalid_placement_01",
+      "family": "invalid_placement",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "invalid_place_reason": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": false,
+        "inventory": 1,
+        "lifecycle": 1,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ]
+        ]
+      },
+      "replay_sha256": "19c5c56fb3bfd876a16ca3a893b6b35c82b5607f8263640387ed2637ac271515"
+    },
+    "h16_p4_t01_no_inventory_placement_01": {
+      "episode": "h16_p4_t01_no_inventory_placement_01",
+      "family": "no_inventory_placement",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "no_break_receipt": true,
+        "place_receipt_kind": true,
+        "no_inventory_receipt": true,
+        "initial_target_absent": true
+      },
+      "events": [],
+      "attacks": [],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": false,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "61c381a7fef3be906a747d8612c20d729346399fde357fea50a014a59914a751"
+    },
+    "h16_p4_t02_valid_break_place_01": {
+      "episode": "h16_p4_t02_valid_break_place_01",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t02_valid_break_place_02": {
+      "episode": "h16_p4_t02_valid_break_place_02",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t02_valid_break_place_03": {
+      "episode": "h16_p4_t02_valid_break_place_03",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t02_valid_break_place_04": {
+      "episode": "h16_p4_t02_valid_break_place_04",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t02_valid_break_place_05": {
+      "episode": "h16_p4_t02_valid_break_place_05",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t02_valid_break_place_06": {
+      "episode": "h16_p4_t02_valid_break_place_06",
+      "family": "valid_break_place",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "valid_place_receipt": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ],
+        [
+          170,
+          "block_placed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 2,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ],
+          [
+            170,
+            "block_placed"
+          ]
+        ]
+      },
+      "replay_sha256": "034682520e7c7d02470c699080c636916099ddda35d9100161a95c536acbd14f"
+    },
+    "h16_p4_t02_center_ray_miss_01": {
+      "episode": "h16_p4_t02_center_ray_miss_01",
+      "family": "center_ray_miss",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_miss": true,
+        "miss_reason": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t02_center_ray_miss_02": {
+      "episode": "h16_p4_t02_center_ray_miss_02",
+      "family": "center_ray_miss",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_miss": true,
+        "miss_reason": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t02_center_ray_miss_03": {
+      "episode": "h16_p4_t02_center_ray_miss_03",
+      "family": "center_ray_miss",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_miss": true,
+        "miss_reason": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t02_wrong_tool_01": {
+      "episode": "h16_p4_t02_wrong_tool_01",
+      "family": "wrong_tool",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_target": true,
+        "wrong_tool_receipt": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t02_wrong_tool_02": {
+      "episode": "h16_p4_t02_wrong_tool_02",
+      "family": "wrong_tool",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_target": true,
+        "wrong_tool_receipt": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t02_wrong_tool_03": {
+      "episode": "h16_p4_t02_wrong_tool_03",
+      "family": "wrong_tool",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "no_place_receipt": true,
+        "pre_break_center_ray_target": true,
+        "wrong_tool_receipt": true
+      },
+      "events": [],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t02_no_attack_01": {
+      "episode": "h16_p4_t02_no_attack_01",
+      "family": "no_attack",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "no_break_receipt": true,
+        "no_place_receipt": true
+      },
+      "events": [],
+      "attacks": [],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t02_no_attack_02": {
+      "episode": "h16_p4_t02_no_attack_02",
+      "family": "no_attack",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "no_break_receipt": true,
+        "no_place_receipt": true
+      },
+      "events": [],
+      "attacks": [],
+      "uses": [],
+      "state_spine": {
+        "present": true,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "243338ce40e76be3eff1dfda95944e0bba43694d33256814430dc19aa38bd8d4"
+    },
+    "h16_p4_t02_invalid_placement_01": {
+      "episode": "h16_p4_t02_invalid_placement_01",
+      "family": "invalid_placement",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "break_receipt_kind": true,
+        "place_receipt_kind": true,
+        "pre_break_center_ray_target": true,
+        "correct_tool_receipt": true,
+        "invalid_place_reason": true
+      },
+      "events": [
+        [
+          160,
+          "block_destroyed"
+        ]
+      ],
+      "attacks": [
+        160,
+        161,
+        162
+      ],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": false,
+        "inventory": 1,
+        "lifecycle": 1,
+        "events": [
+          [
+            160,
+            "block_destroyed"
+          ]
+        ]
+      },
+      "replay_sha256": "19c5c56fb3bfd876a16ca3a893b6b35c82b5607f8263640387ed2637ac271515"
+    },
+    "h16_p4_t02_no_inventory_placement_01": {
+      "episode": "h16_p4_t02_no_inventory_placement_01",
+      "family": "no_inventory_placement",
+      "pass": true,
+      "checks": {
+        "manifest_complete": true,
+        "protocol": true,
+        "scene": true,
+        "ticks_exact": true,
+        "rgb_integrity": true,
+        "no_paused_ticks": true,
+        "raw_recorder_schema_v3": true,
+        "engine_events": true,
+        "attack_pattern": true,
+        "use_pattern": true,
+        "state_spine_final": true,
+        "state_spine_event_trace": true,
+        "engine_spine_final_presence": true,
+        "replay_20x_identical": true,
+        "no_unexpected_replace_event": true,
+        "no_break_receipt": true,
+        "place_receipt_kind": true,
+        "no_inventory_receipt": true,
+        "initial_target_absent": true
+      },
+      "events": [],
+      "attacks": [],
+      "uses": [
+        170
+      ],
+      "state_spine": {
+        "present": false,
+        "inventory": 0,
+        "lifecycle": 0,
+        "events": []
+      },
+      "replay_sha256": "61c381a7fef3be906a747d8612c20d729346399fde357fea50a014a59914a751"
+    }
+  },
+  "artifacts": {
+    "contact": "h16_contract_contact.png",
+    "plan": "plan.json"
+  }
+}

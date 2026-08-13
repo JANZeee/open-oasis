@@ -1,15 +1,17 @@
 # StateSpine-OASIS — research history branch
 
-> **Latest research update / 最新进展：2026-08-12**<br>
-> Added the real Minecraft break–place State Spine contract, a fixed-scene
-> reference-conditioned visual demo, two-stream locality experiments, and the
-> H15 Visual Coupler negative ablation. See the [full August snapshot](research/STATE_SPINE_AUGUST_2026_SNAPSHOT.md).
+> **Latest research update / 最新进展：2026-08-13**<br>
+> The project is now in evidence-convergence mode: H16 completed a 48-trial
+> real-Minecraft State Spine contract benchmark; H12/H13/H15 were consolidated
+> as fixed-scene visual evidence with their NO-GO boundaries retained. See the
+> [current project status](research/STATE_SPINE_PROJECT_STATUS_AND_CONVERGENCE_PLAN_2026-08-13.md).
 
-## 2026-08-12 at a glance
+## 2026-08-13 at a glance
 
 | Component | What changed | Quantitative result | Decision |
 | --- | --- | --- | --- |
 | State Spine V2 | Added grounded placement, centre-ray/tool/slot receipts, inventory and object lifecycle replay | Six grounded Train scenes passed; lifecycle `0 → 1 → 2`, inventory `0 → 1 → 0` | **PASS** |
+| H16 real-Minecraft contract | Repeated valid and rejected interactions over dirt, oak log, and stone | **48/48** pre-registered trials passed; no erroneous destroy/place, inventory, or lifecycle transition | **PASS** |
 | H12 visual routing | Added clean reference/evaluation separation and version-matched local map routing for intact/destroyed/placed states | Destroyed ROI MAE improved **11.24%**; placed ROI MAE improved **31.84%** | **Fixed-scene visual signal; strict locality NO-GO** |
 | H13 two-stream DDIM | Locked all latent cells outside the permitted local support to the paired frozen-OASIS branch | Latent locality restored while retaining endpoint ROI gains | **Partial; placed boundary gate missed** |
 | H15 Visual Coupler | Trained a **238,914-parameter** reference-conditioned boundary residual module with OASIS/VAE frozen | Placed inner-boundary MAE improved only **0.71%**, versus the preregistered **5%** gate | **NO-GO; retained as negative ablation** |
@@ -43,6 +45,24 @@ was too small to be visually persuasive. This is why the current best demo still
 uses version-matched visual routing rather than claiming that the new Coupler
 learned general background completion.
 
+### Current conclusion
+
+![August 13 evidence summary](docs/figures/august_13_evidence_summary.svg)
+
+The strongest supported claim is now deliberately narrow: **in controlled
+single-target Minecraft scenes, State Spine deterministically enforces
+ray/tool-gated destroy–place–inventory transitions, while version-matched local
+reference routing can improve frozen-OASIS endpoints.** The visual route remains
+fixed-scene and reference-conditioned. H12/H13/H15 do **not** establish a
+general learned Visual Coupler, continuous rollout consistency, off-screen
+memory, or cross-scene generalization.
+
+- [H16 48-trial real-Minecraft contract result](research/STATE_SPINE_H16_REAL_MINECRAFT_CONTRACT_RESULT_2026-08-13.md)
+- [Unified H12/H13/H15 visual evidence register](research/STATE_SPINE_VISUAL_EVIDENCE_REGISTER_2026-08-13.md)
+- [Current scope, limitations, and next publication steps](research/STATE_SPINE_PROJECT_STATUS_AND_CONVERGENCE_PLAN_2026-08-13.md)
+
+![H16 representative real-Minecraft contract trials](docs/figures/h16_contract_benchmark_contact.png)
+
 ---
 
 This branch preserves the active research implementation and detailed worklogs
@@ -72,6 +92,9 @@ demo media, and curated evidence, use the repository default branch:
   loop `present → destroyed → placed`: centre-ray receipts, tool/slot conditions,
   lifecycle version `0 → 1 → 2`, and the State Spine inventory ledger
   `0 → 1 → 0` are all replayable from capture records.
+- The H16 benchmark extends this to **48/48** real-Minecraft trials across
+  dirt, oak log, and stone, including centre-ray misses, wrong tools, no attack,
+  invalid placement, and empty-inventory placement rejection.
 - Version-matched local reference routing remains the current fixed-scene visual
   demo mechanism. The new 238,914-parameter reference-conditioned boundary
   Visual Coupler did **not** pass its independent Dev visual gate; it is
@@ -84,6 +107,9 @@ reference-conditioned routing result, two-stream locality control, and the H15
 negative Coupler ablation, is indexed in:
 
 - [August 2026 State Spine research snapshot](research/STATE_SPINE_AUGUST_2026_SNAPSHOT.md)
+- [August 13 project conclusion and convergence plan](research/STATE_SPINE_PROJECT_STATUS_AND_CONVERGENCE_PLAN_2026-08-13.md)
+- [H16 48-trial interaction contract result](research/STATE_SPINE_H16_REAL_MINECRAFT_CONTRACT_RESULT_2026-08-13.md)
+- [H12/H13/H15 unified visual evidence register](research/STATE_SPINE_VISUAL_EVIDENCE_REGISTER_2026-08-13.md)
 
 The snapshot includes the precise evidence boundary, individual experiment
 reports, and the distinction between PASS, partial evidence, and NO-GO results.

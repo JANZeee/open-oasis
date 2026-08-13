@@ -1,0 +1,103 @@
+{
+  "register_version": "2026-08-13",
+  "read_only_inputs": [
+    "outputs/state_spine_h12_multianchor_map_r2/report.json",
+    "outputs/state_spine_h13_twostream_outside_lock_dev_r1/report.json",
+    "outputs/state_spine_h15_reference_boundary_dev_r1/report_status_fixed.json"
+  ],
+  "test_accessed": false,
+  "new_oasis_or_vae_calls": false,
+  "new_training": false,
+  "scope_warning": "Rows use different fixed-scene development protocols and must not be pooled as a generalization study.",
+  "rows": [
+    {
+      "experiment": "H12",
+      "state": "destroyed",
+      "comparison": "noisy-map vs Frozen OASIS",
+      "frames": 4,
+      "baseline_roi_mae": 0.050248404033482075,
+      "candidate_roi_mae": 0.044597974978387356,
+      "roi_reduction": 0.11244992082394621,
+      "inner_boundary_reduction": null,
+      "outside_change": 0.0033132589887827635,
+      "decision": "partial: ROI/locality pass"
+    },
+    {
+      "experiment": "H12",
+      "state": "placed",
+      "comparison": "noisy-map vs Frozen OASIS",
+      "frames": 4,
+      "baseline_roi_mae": 0.0802370123565197,
+      "candidate_roi_mae": 0.05468597915023565,
+      "roi_reduction": 0.31844447413809873,
+      "inner_boundary_reduction": null,
+      "outside_change": 0.004659043624997139,
+      "decision": "partial: ROI passes; placed locality fails"
+    },
+    {
+      "experiment": "H13",
+      "state": "destroyed",
+      "comparison": "outside-lock vs Frozen OASIS",
+      "frames": 4,
+      "baseline_roi_mae": 0.050449312664568424,
+      "candidate_roi_mae": 0.04421298485249281,
+      "roi_reduction": 0.1236157141236042,
+      "inner_boundary_reduction": -0.011497939513133684,
+      "outside_change": 0.001372306956909597,
+      "decision": "partial: ROI/locality/boundary pass"
+    },
+    {
+      "experiment": "H13",
+      "state": "placed",
+      "comparison": "outside-lock vs Frozen OASIS",
+      "frames": 4,
+      "baseline_roi_mae": 0.08057966828346252,
+      "candidate_roi_mae": 0.05456066969782114,
+      "roi_reduction": 0.32289781206484935,
+      "inner_boundary_reduction": -0.029964806138081997,
+      "outside_change": 0.0014377035549841821,
+      "decision": "partial: locality passes; placed inner boundary fails"
+    },
+    {
+      "experiment": "H15",
+      "state": "intact",
+      "comparison": "full Coupler vs expanded map-only",
+      "frames": 12,
+      "baseline_roi_mae": 0.03730214821795622,
+      "candidate_roi_mae": 0.036428635474294424,
+      "roi_reduction": 0.02341722354857069,
+      "inner_boundary_reduction": 0.008001163339447951,
+      "outside_change": 0.0004152707503332446,
+      "decision": "NO-GO: <5% placed inner-boundary improvement"
+    },
+    {
+      "experiment": "H15",
+      "state": "destroyed",
+      "comparison": "full Coupler vs expanded map-only",
+      "frames": 12,
+      "baseline_roi_mae": 0.045094018802046776,
+      "candidate_roi_mae": 0.04437676661958297,
+      "roi_reduction": 0.015905705490840995,
+      "inner_boundary_reduction": 0.012389362661452288,
+      "outside_change": 0.00034094285607958835,
+      "decision": "NO-GO: <5% placed inner-boundary improvement"
+    },
+    {
+      "experiment": "H15",
+      "state": "placed",
+      "comparison": "full Coupler vs expanded map-only",
+      "frames": 12,
+      "baseline_roi_mae": 0.0371863612284263,
+      "candidate_roi_mae": 0.03640341944992542,
+      "roi_reduction": 0.021054541305923057,
+      "inner_boundary_reduction": 0.007054924626912755,
+      "outside_change": 0.0003836195731613164,
+      "decision": "NO-GO: <5% placed inner-boundary improvement"
+    }
+  ],
+  "canonical_status": {
+    "H12": "NO_GO_H12_MULTIANCHOR_MAP_ROUTING_TRAIN_GATE",
+    "H13": "NO_GO_H13_A_TWOSTREAM_OUTSIDE_LOCK_DEV_GATE",
+    "H15": "NO_GO_H15_REFERENCE_CONDITIONED_BOUNDARY_DEV_GATE"
+  }
+}

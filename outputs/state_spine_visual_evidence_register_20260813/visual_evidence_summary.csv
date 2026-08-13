@@ -1,0 +1,8 @@
+experiment,state,comparison,frames,baseline_roi_mae,candidate_roi_mae,roi_reduction,inner_boundary_reduction,outside_change,decision
+H12,destroyed,noisy-map vs Frozen OASIS,4,0.050248404033482075,0.044597974978387356,0.11244992082394621,,0.0033132589887827635,partial: ROI/locality pass
+H12,placed,noisy-map vs Frozen OASIS,4,0.0802370123565197,0.05468597915023565,0.31844447413809873,,0.004659043624997139,partial: ROI passes; placed locality fails
+H13,destroyed,outside-lock vs Frozen OASIS,4,0.050449312664568424,0.04421298485249281,0.1236157141236042,-0.011497939513133684,0.001372306956909597,partial: ROI/locality/boundary pass
+H13,placed,outside-lock vs Frozen OASIS,4,0.08057966828346252,0.05456066969782114,0.32289781206484935,-0.029964806138081997,0.0014377035549841821,partial: locality passes; placed inner boundary fails
+H15,intact,full Coupler vs expanded map-only,12,0.03730214821795622,0.036428635474294424,0.02341722354857069,0.008001163339447951,0.0004152707503332446,NO-GO: <5% placed inner-boundary improvement
+H15,destroyed,full Coupler vs expanded map-only,12,0.045094018802046776,0.04437676661958297,0.015905705490840995,0.012389362661452288,0.00034094285607958835,NO-GO: <5% placed inner-boundary improvement
+H15,placed,full Coupler vs expanded map-only,12,0.0371863612284263,0.03640341944992542,0.021054541305923057,0.007054924626912755,0.0003836195731613164,NO-GO: <5% placed inner-boundary improvement

@@ -239,10 +239,17 @@ final class ScenarioRunner {
         long placeTick = placementUseTick();
         boolean validBreak = SCENARIO.equals("correct_tool_break_place")
                 || SCENARIO.equals("correct_tool_break_no_place")
-                || SCENARIO.equals("correct_tool_break_no_inventory");
+                || SCENARIO.equals("correct_tool_break_no_inventory")
+                || SCENARIO.equals("correct_tool_break_invalid_place");
         boolean placeIntent = SCENARIO.equals("correct_tool_break_place")
-                || SCENARIO.equals("correct_tool_break_no_inventory");
-        scriptedAttack = validBreak || SCENARIO.equals("wrong_tool_attack_no_place");
+                || SCENARIO.equals("correct_tool_break_no_inventory")
+                || SCENARIO.equals("correct_tool_break_invalid_place")
+                || SCENARIO.equals("no_inventory_place");
+        boolean missAttack = SCENARIO.equals("attack_miss_no_place");
+        boolean rejectedPlacement = SCENARIO.equals("correct_tool_break_invalid_place")
+                || SCENARIO.equals("no_inventory_place");
+        scriptedAttack = validBreak || SCENARIO.equals("wrong_tool_attack_no_place")
+                || missAttack;
         scriptedAttack = scriptedAttack && tick >= breakTick && tick < breakTick + 3L;
         scriptedUse = placeIntent && tick == placeTick;
         client.options.keyAttack.setDown(false);
@@ -253,6 +260,15 @@ final class ScenarioRunner {
         // interaction twice and place a second block on the new target face.
         client.options.keyUse.setDown(false);
         if (scriptedAttack && tick == breakTick) {
+            if (missAttack) {
+                recordRejectedInteractionReceipt(
+                        "attack_rejected_miss", client, "center_ray_miss");
+                if (client.player == null) {
+                    throw new IllegalStateException("H16 miss attack requires a player");
+                }
+                client.player.swing(InteractionHand.MAIN_HAND);
+                return;
+            }
             if (client.player == null || client.gameMode == null || client.hitResult == null
                     || client.hitResult.getType() != HitResult.Type.BLOCK
                     || !(client.hitResult instanceof BlockHitResult blockHit)
@@ -267,6 +283,21 @@ final class ScenarioRunner {
             return;
         }
         if (!scriptedUse) {
+            return;
+        }
+        if (rejectedPlacement) {
+            recordRejectedInteractionReceipt(
+                    SCENARIO.equals("no_inventory_place")
+                            ? "use_rejected_no_inventory"
+                            : "use_rejected_invalid_support",
+                    client,
+                    SCENARIO.equals("no_inventory_place")
+                            ? "inventory_empty"
+                            : "center_ray_not_grass_top_face");
+            if (client.player == null) {
+                throw new IllegalStateException("H16 rejected placement requires a player");
+            }
+            client.player.swing(InteractionHand.MAIN_HAND);
             return;
         }
         if (client.player == null || client.gameMode == null || client.hitResult == null
@@ -307,6 +338,35 @@ final class ScenarioRunner {
         interactionReceipt = receipt;
     }
 
+    /** Record a State-Spine fail-closed interaction without mutating Minecraft. */
+    private static void recordRejectedInteractionReceipt(
+            String kind, Minecraft client, String rejectionReason) {
+        JsonObject receipt = new JsonObject();
+        receipt.addProperty("semantics", "pre_mutation_scripted_interaction_evidence");
+        receipt.addProperty("kind", kind);
+        receipt.addProperty("rejection_reason", rejectionReason);
+        receipt.addProperty("target_present_before",
+                !client.level.getBlockState(TARGET).isAir());
+        receipt.addProperty("selected_hotbar_slot", client.player.getInventory().getSelectedSlot() + 1);
+        ItemStack held = client.player.getMainHandItem();
+        receipt.addProperty("selected_item_id",
+                BuiltInRegistries.ITEM.getKey(held.getItem()).toString());
+        receipt.addProperty("selected_item_count", held.getCount());
+        if (client.hitResult instanceof BlockHitResult blockHit) {
+            JsonObject hit = new JsonObject();
+            JsonArray position = new JsonArray();
+            position.add(blockHit.getBlockPos().getX());
+            position.add(blockHit.getBlockPos().getY());
+            position.add(blockHit.getBlockPos().getZ());
+            hit.add("block_pos", position);
+            hit.addProperty("face", blockHit.getDirection().getName());
+            hit.addProperty("block_id", BuiltInRegistries.BLOCK.getKey(
+                    client.level.getBlockState(blockHit.getBlockPos()).getBlock()).toString());
+            receipt.add("pre_center_hit", hit);
+        }
+        interactionReceipt = receipt;
+    }
+
     private static void validateConfiguration() {
         if (isV7()) {
             if (!SCENARIO.equals("correct_tool_attack")
@@ -316,6 +376,9 @@ final class ScenarioRunner {
                     && !SCENARIO.equals("correct_tool_break_no_place")
                     && !SCENARIO.equals("correct_tool_break_no_inventory")
                     && !SCENARIO.equals("wrong_tool_attack_no_place")
+                    && !SCENARIO.equals("attack_miss_no_place")
+                    && !SCENARIO.equals("correct_tool_break_invalid_place")
+                    && !SCENARIO.equals("no_inventory_place")
                     && !SCENARIO.equals("destroyed_calibration")
                     && !SCENARIO.equals("intact_multiview_calibration")
                     && !SCENARIO.equals("destroyed_multiview_calibration")) {
@@ -449,16 +512,28 @@ final class ScenarioRunner {
         return PROTOCOL.equals("state_spine_boundary_residual_h15_20260811");
     }
 
+    /**
+     * H16 is a State-Spine-only contract benchmark.  It deliberately reuses
+     * the grounded single-target arena but adds explicit no-op and rejected
+     * interaction cases.  It is not visual-model data and never changes an
+     * earlier H9--H15 protocol.
+     */
+    private static boolean isH16ContractBenchmark() {
+        return PROTOCOL.equals("state_spine_contract_h16_20260813");
+    }
+
     private static boolean isGroundPlacement() {
         return isH10GroundPlacement() || isH11GroundPlacement()
                 || isH12ReferenceEvaluationPlacement()
-                || isH15BoundaryResidualPlacement();
+                || isH15BoundaryResidualPlacement()
+                || isH16ContractBenchmark();
     }
 
     private static boolean isPlacementProtocol() {
         return isH9Placement() || isH10GroundPlacement() || isH11GroundPlacement()
                 || isH12ReferenceEvaluationPlacement()
-                || isH15BoundaryResidualPlacement();
+                || isH15BoundaryResidualPlacement()
+                || isH16ContractBenchmark();
     }
 
     private static long placementBreakTick() {
@@ -578,6 +653,12 @@ final class ScenarioRunner {
             }
         }
         level.setBlockAndUpdate(TARGET, targetBlock().defaultBlockState());
+        if (isH16ContractBenchmark() && SCENARIO.equals("no_inventory_place")) {
+            // This counterfactual starts with the authoritative target absent
+            // and an empty State Spine inventory.  The scripted use is
+            // recorded as a rejected attempt, never passed to the engine.
+            level.setBlockAndUpdate(TARGET, Blocks.AIR.defaultBlockState());
+        }
         if (isH9Placement()) {
             // P4's target is intentionally suspended above the flat-world
             // floor. H9-A needs one real adjacent face to test normal
@@ -737,7 +818,8 @@ final class ScenarioRunner {
         player.getInventory().clearContent();
         player.getInventory().setSelectedSlot(0);
         player.getInventory().setSelectedItem(new ItemStack(selectedV7Tool()));
-        if (isPlacementProtocol() && !SCENARIO.equals("correct_tool_break_no_inventory")) {
+        if (isPlacementProtocol() && !SCENARIO.equals("correct_tool_break_no_inventory")
+                && !SCENARIO.equals("no_inventory_place")) {
             player.getInventory().setItem(1, new ItemStack(targetBlock().asItem(), 1));
         }
         player.getInventory().setChanged();
@@ -750,17 +832,21 @@ final class ScenarioRunner {
         }
         boolean usePlacementStack = isPlacementProtocol()
                 && (SCENARIO.equals("correct_tool_break_place")
-                || SCENARIO.equals("correct_tool_break_no_inventory"))
+                || SCENARIO.equals("correct_tool_break_no_inventory")
+                || SCENARIO.equals("correct_tool_break_invalid_place")
+                || SCENARIO.equals("no_inventory_place"))
                 && tick >= placementUseTick() - 2L && tick <= placementUseTick();
         client.player.getInventory().setItem(0, new ItemStack(selectedV7Tool()));
-        if (isPlacementProtocol() && !SCENARIO.equals("correct_tool_break_no_inventory")) {
+        if (isPlacementProtocol() && !SCENARIO.equals("correct_tool_break_no_inventory")
+                && !SCENARIO.equals("no_inventory_place")) {
             client.player.getInventory().setItem(1, new ItemStack(targetBlock().asItem(), 1));
         }
         client.player.getInventory().setSelectedSlot(usePlacementStack ? 1 : 0);
     }
 
     private static net.minecraft.world.item.Item selectedV7Tool() {
-        if (SCENARIO.equals("wrong_tool_attack")) {
+        if (SCENARIO.equals("wrong_tool_attack")
+                || SCENARIO.equals("wrong_tool_attack_no_place")) {
             return switch (TARGET_BLOCK_ID) {
                 case "minecraft:stone" -> Items.DIAMOND_SHOVEL;
                 case "minecraft:oak_log" -> Items.DIAMOND_PICKAXE;
@@ -911,6 +997,16 @@ final class ScenarioRunner {
         if (isV7() && isCalibration()) {
             return;
         }
+        if (isH16ContractBenchmark() && SCENARIO.equals("no_inventory_place")) {
+            // This negative case is intentionally initialized with an absent
+            // target, so the normal target-face ray assertion is inapplicable.
+            // The later scripted use is audited through its explicit rejected
+            // receipt and must not mutate the world.
+            if (!client.level.getBlockState(TARGET).isAir()) {
+                throw new IllegalStateException("H16 no-inventory target must start absent");
+            }
+            return;
+        }
         if (!(client.hitResult instanceof BlockHitResult blockHit)
                 || client.hitResult.getType() != HitResult.Type.BLOCK
                 || !blockHit.getBlockPos().equals(TARGET)
@@ -1013,6 +1109,22 @@ final class ScenarioRunner {
 
     private static void applyV7Camera(
             Minecraft client, long tick, float aimYaw, float aimPitch) {
+        if (isH16ContractBenchmark()
+                && SCENARIO.equals("attack_miss_no_place")
+                && tick >= placementBreakTick() - 1L
+                && tick <= placementBreakTick() + 2L) {
+            setCamera(client, aimYaw + 35.0F, aimPitch,
+                    "scenario_runner_h16_center_ray_miss");
+            return;
+        }
+        if (isH16ContractBenchmark()
+                && SCENARIO.equals("correct_tool_break_invalid_place")
+                && tick >= placementUseTick() - 1L
+                && tick <= placementUseTick()) {
+            setCamera(client, aimYaw - 35.0F, aimPitch,
+                    "scenario_runner_h16_invalid_place_ray");
+            return;
+        }
         if (isMultiviewCalibration()) {
             int anchorIndex = (int) Math.min(
                     MULTIVIEW_CALIBRATION_YAW_OFFSETS_DEG.length - 1,
@@ -1039,7 +1151,8 @@ final class ScenarioRunner {
         }
         if (isPlacementProtocol()
                 && (SCENARIO.equals("correct_tool_break_place")
-                || SCENARIO.equals("correct_tool_break_no_inventory"))
+                || SCENARIO.equals("correct_tool_break_no_inventory")
+                || SCENARIO.equals("no_inventory_place"))
                 && tick >= placementUseTick() - 2L && tick <= placementUseTick()) {
             // The center ray targets the top face of TARGET.below(), so normal
             // Minecraft placement restores exactly TARGET rather than relying

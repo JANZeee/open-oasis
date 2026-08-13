@@ -92,7 +92,7 @@ def run_episode(plan: dict, row: dict) -> None:
         f"-PrecorderProtocol={p4.PROTOCOL}",
         f"-PrecorderTrajectoryDirection={row['trajectory_direction']}",
         f"-PrecorderMaxTicks={MAX_TICKS}", f"-PrecorderScenario={scenario}",
-        "-PrecorderScenarioVariant=0", f"-PrecorderGroupId={row['scene_id']}",
+        f"-PrecorderScenarioVariant={int(row.get('scenario_variant', 0))}", f"-PrecorderGroupId={row['scene_id']}",
         "-PrecorderArenaVariant=0", f"-PrecorderLayoutVariant={row['layout_variant']}",
         f"-PrecorderLayoutClass={row['layout_class']}", f"-PrecorderSceneId={row['scene_id']}",
         f"-PrecorderSceneSeed={row['scene_seed']}",

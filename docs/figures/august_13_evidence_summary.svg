@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="405" viewBox="0 0 980 405" role="img" aria-labelledby="title desc">
+  <title id="title">State Spine–Visual Coupler evidence summary, August 13 2026</title>
+  <desc id="desc">H16 confirms 48 of 48 real Minecraft State Spine contract trials. H12 and H13 show fixed-scene reference routing signals with locality or boundary limitations. H15 is a negative Visual Coupler ablation.</desc>
+  <rect width="980" height="405" fill="#fafafa"/>
+  <text x="42" y="45" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#19222b">State Spine–Visual Coupler: evidence convergence (2026-08-13)</text>
+  <text x="42" y="73" font-family="Arial, sans-serif" font-size="15" fill="#4c5864">A fixed-scene system case study: keep positive evidence and NO-GO boundaries together.</text>
+  <rect x="42" y="102" width="205" height="210" rx="10" fill="#e9f5ec" stroke="#4f8a63" stroke-width="2"/>
+  <text x="62" y="137" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#25613a">H16 · State Spine</text>
+  <text x="62" y="177" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#25613a">48 / 48</text>
+  <text x="62" y="205" font-family="Arial, sans-serif" font-size="15" fill="#334155">real Minecraft contract trials</text>
+  <text x="62" y="236" font-family="Arial, sans-serif" font-size="14" fill="#334155">dirt · oak log · stone</text>
+  <text x="62" y="259" font-family="Arial, sans-serif" font-size="14" fill="#334155">valid break/place + 30</text>
+  <text x="62" y="280" font-family="Arial, sans-serif" font-size="14" fill="#334155">controlled rejected actions</text>
+  <text x="62" y="298" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#25613a">PASS: authoritative lifecycle</text>
+  <rect x="270" y="102" width="205" height="210" rx="10" fill="#eaf2fb" stroke="#4c7da8" stroke-width="2"/>
+  <text x="290" y="137" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#295b89">H12 · visual routing</text>
+  <text x="290" y="175" font-family="Arial, sans-serif" font-size="17" fill="#334155">ROI reduction</text>
+  <text x="290" y="205" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#295b89">11.24% / 31.84%</text>
+  <text x="290" y="232" font-family="Arial, sans-serif" font-size="14" fill="#334155">destroyed / placed</text>
+  <text x="290" y="262" font-family="Arial, sans-serif" font-size="14" fill="#334155">fixed scene, R/E separated</text>
+  <text x="290" y="286" font-family="Arial, sans-serif" font-size="14" fill="#9a4a22">NO-GO: placed locality spill</text>
+  <text x="290" y="305" font-family="Arial, sans-serif" font-size="14" fill="#9a4a22">0.00466 &gt; 1/255</text>
+  <rect x="498" y="102" width="205" height="210" rx="10" fill="#fff4e9" stroke="#b8783f" stroke-width="2"/>
+  <text x="518" y="137" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#87511f">H13 · two-stream lock</text>
+  <text x="518" y="175" font-family="Arial, sans-serif" font-size="17" fill="#334155">ROI signal retained</text>
+  <text x="518" y="205" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#87511f">12.36% / 32.29%</text>
+  <text x="518" y="232" font-family="Arial, sans-serif" font-size="14" fill="#334155">destroyed / placed</text>
+  <text x="518" y="262" font-family="Arial, sans-serif" font-size="14" fill="#334155">outside latent support locked</text>
+  <text x="518" y="286" font-family="Arial, sans-serif" font-size="14" fill="#9a4a22">NO-GO: placed inner boundary</text>
+  <text x="518" y="305" font-family="Arial, sans-serif" font-size="14" fill="#9a4a22">MAE worsened 3.00%</text>
+  <rect x="726" y="102" width="212" height="210" rx="10" fill="#fdebed" stroke="#b25261" stroke-width="2"/>
+  <text x="746" y="137" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#8a3040">H15 · Visual Coupler</text>
+  <text x="746" y="170" font-family="Arial, sans-serif" font-size="16" fill="#334155">238,914 trainable params</text>
+  <text x="746" y="207" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#8a3040">0.71% / 5.00%</text>
+  <text x="746" y="232" font-family="Arial, sans-serif" font-size="14" fill="#334155">placed inner-boundary gain / gate</text>
+  <text x="746" y="262" font-family="Arial, sans-serif" font-size="14" fill="#334155">fresh Train-RQ + Dev-R/E</text>
+  <text x="746" y="286" font-family="Arial, sans-serif" font-size="14" fill="#8a3040">NO-GO: effect too weak</text>
+  <text x="746" y="305" font-family="Arial, sans-serif" font-size="14" fill="#8a3040">not a general visual repairer</text>
+  <line x1="42" y1="340" x2="938" y2="340" stroke="#cbd5e1"/>
+  <text x="42" y="371" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#19222b">Supported conclusion:</text>
+  <text x="202" y="371" font-family="Arial, sans-serif" font-size="16" fill="#334155">State-authoritative interaction is verified; visual routing is fixed-scene/reference-conditioned; learned boundary repair remains unresolved.</text>
+</svg>
