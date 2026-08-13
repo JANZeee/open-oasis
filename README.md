@@ -22,7 +22,7 @@ facts to the generated visual world.
 
 ## August 2026 research update
 
-**Published: 2026-08-12.** The compact fixed-f02 release above is unchanged.
+**Updated: 2026-08-13.** The compact fixed-f02 release above is unchanged.
 The latest research branch extends the interaction contract from destruction
 to a grounded **destroy → place** loop and tests whether a new
 reference-conditioned Visual Coupler can repair local generation boundaries.
@@ -30,6 +30,7 @@ reference-conditioned Visual Coupler can repair local generation boundaries.
 | Update | Result | Evidence boundary |
 |---|---:|---|
 | State Spine V2 grounded interaction | Lifecycle `0 → 1 → 2`; inventory `0 → 1 → 0`; six grounded Train scenes passed | Deterministic real-Minecraft capture/replay |
+| H16 State Spine contract benchmark | Valid break/place plus ray-miss, wrong-tool, no-attack, invalid-place, and empty-inventory controls over dirt/oak log/stone | **48/48** pre-registered real-Minecraft trials passed |
 | H12 version-matched visual routing | Destroyed ROI MAE **−11.24%**; placed ROI MAE **−31.84%** | Useful fixed-scene signal, but strict locality did not pass |
 | H13 two-stream DDIM locality | Latent cells outside the allowed support were restored to the paired frozen-OASIS branch | Partial result; placed boundary gate missed |
 | H15 boundary-residual Visual Coupler | **238,914** trainable parameters; placed inner-boundary MAE **−0.71%** versus a preregistered **−5%** target | **NO-GO**; safe and local, but not visibly effective |
@@ -57,6 +58,19 @@ boundary correction remained too small to support a visual-success claim. The
 full code, protocols, positive results, and retained negative ablations are on
 the [`release/state-spine-visual-coupler`](https://github.com/JANZeee/statespine-oasis/tree/release/state-spine-visual-coupler)
 research branch.
+
+### August 13 conclusion
+
+The newly expanded evidence supports a deliberately narrow conclusion:
+**State Spine deterministically enforces real Minecraft ray/tool-gated
+destroy–place–inventory transitions in controlled single-target scenes.** The
+visual route remains fixed-scene and reference-conditioned. H12/H13/H15 do not
+establish a general learned Visual Coupler, continuous rollout consistency,
+off-screen memory, or cross-scene visual generalization.
+
+- [H16 48-trial contract report](https://github.com/JANZeee/statespine-oasis/blob/release/state-spine-visual-coupler/research/STATE_SPINE_H16_REAL_MINECRAFT_CONTRACT_RESULT_2026-08-13.md)
+- [Unified H12/H13/H15 evidence register](https://github.com/JANZeee/statespine-oasis/blob/release/state-spine-visual-coupler/research/STATE_SPINE_VISUAL_EVIDENCE_REGISTER_2026-08-13.md)
+- [Current scope and convergence plan](https://github.com/JANZeee/statespine-oasis/blob/release/state-spine-visual-coupler/research/STATE_SPINE_PROJECT_STATUS_AND_CONVERGENCE_PLAN_2026-08-13.md)
 
 ## Why I built this
 

@@ -17,13 +17,14 @@
 
 ## 2026 年 8 月研究更新
 
-**发布日期：2026-08-12。** 上面的 fixed-f02 紧凑可复现版本保持不变。
+**更新日期：2026-08-13。** 上面的 fixed-f02 紧凑可复现版本保持不变。
 最新研究分支将交互契约从单次破坏扩展到落地的**破坏—放置**闭环，并进一步
 检验新的 reference-conditioned Visual Coupler 能否修复局部生成边界。
 
 | 更新内容 | 结果 | 证据边界 |
 |---|---:|---|
 | State Spine V2 落地交互 | 对象生命周期 `0 → 1 → 2`；物品栏 `0 → 1 → 0`；6 个地面 Train 场景通过 | 真实 Minecraft 采集与确定性重放 |
+| H16 State Spine 合同基准 | 覆盖合法破坏—放置，以及未命中、错误工具、未攻击、非法放置、无库存放置；材料为 dirt/oak log/stone | **48/48** 预注册真实 Minecraft 回合通过 |
 | H12 版本匹配视觉路由 | destroyed ROI MAE 改善 **11.24%**；placed ROI MAE 改善 **31.84%** | 固定场景存在有效视觉信号，但未通过严格局部性门槛 |
 | H13 双流 DDIM 局部锁定 | 允许区域外的 latent 恢复为成对冻结 OASIS 分支 | 部分成立；placed 边界门槛未通过 |
 | H15 边界残差 Visual Coupler | **238,914** 个可训练参数；placed 内边界 MAE 仅改善 **0.71%**，预注册目标为 **5%** | **NO-GO**；安全且局部，但视觉作用不足 |
@@ -49,6 +50,17 @@ H15 保持了局部性，也没有引入新的全局漂移，但学到的边界�
 不足以支持视觉成功结论。完整代码、实验协议、正结果与保留的负结果均位于
 [`release/state-spine-visual-coupler`](https://github.com/JANZeee/statespine-oasis/tree/release/state-spine-visual-coupler)
 研究分支。
+
+### 8 月 13 日结论
+
+新增证据支持一个刻意收窄的结论：**在受控的单目标 Minecraft 场景中，State Spine
+能确定性地执行由准星和工具门控的破坏—放置—库存状态转换。** 视觉路径仍是固定
+场景、参考条件化的机制；H12/H13/H15 不足以证明通用的学习型 Visual Coupler、
+连续 rollout 一致性、离屏记忆或跨场景视觉泛化。
+
+- [H16 48 回合真机合同报告](https://github.com/JANZeee/statespine-oasis/blob/release/state-spine-visual-coupler/research/STATE_SPINE_H16_REAL_MINECRAFT_CONTRACT_RESULT_2026-08-13.md)
+- [H12/H13/H15 视觉证据统一登记](https://github.com/JANZeee/statespine-oasis/blob/release/state-spine-visual-coupler/research/STATE_SPINE_VISUAL_EVIDENCE_REGISTER_2026-08-13.md)
+- [当前范围与收束计划](https://github.com/JANZeee/statespine-oasis/blob/release/state-spine-visual-coupler/research/STATE_SPINE_PROJECT_STATUS_AND_CONVERGENCE_PLAN_2026-08-13.md)
 
 ## 项目缘起
 
