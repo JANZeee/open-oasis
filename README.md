@@ -1,20 +1,23 @@
 # StateSpine-OASIS — research history branch
 
-> **Latest research update / 最新进展：2026-08-13**<br>
-> The project is now in evidence-convergence mode: H16 completed a 48-trial
-> real-Minecraft State Spine contract benchmark; H12/H13/H15 were consolidated
-> as fixed-scene visual evidence with their NO-GO boundaries retained. See the
-> [current project status](research/STATE_SPINE_PROJECT_STATUS_AND_CONVERGENCE_PLAN_2026-08-13.md).
+> **Latest research update / 最新进展：2026-08-25**<br>
+> The project has completed its current evidence-convergence pass. H16 provides
+> the positive real-Minecraft interaction-contract evidence; H12/H13 show a
+> fixed-scene, version-matched visual-routing signal; H15, P0, and P1 delimit
+> the current Visual Coupler/local-latent route rather than claiming a visual
+> breakthrough. See the [dated evidence update](conclusion/RESULTS_UPDATE_2026-08-25.md).
 
-## 2026-08-13 at a glance
+## 2026-08-25 at a glance
 
 | Component | What changed | Quantitative result | Decision |
 | --- | --- | --- | --- |
 | State Spine V2 | Added grounded placement, centre-ray/tool/slot receipts, inventory and object lifecycle replay | Six grounded Train scenes passed; lifecycle `0 → 1 → 2`, inventory `0 → 1 → 0` | **PASS** |
-| H16 real-Minecraft contract | Repeated valid and rejected interactions over dirt, oak log, and stone | **48/48** pre-registered trials passed; no erroneous destroy/place, inventory, or lifecycle transition | **PASS** |
+| H16 real-Minecraft contract | Repeated valid and controller-rejected interactions over dirt, oak log, and stone | **48/48** scripted trials matched the predeclared event, voxel, inventory, and lifecycle ledger | **PASS** — controlled event/receipt contract, not open-ended player-input generalization |
 | H12 visual routing | Added clean reference/evaluation separation and version-matched local map routing for intact/destroyed/placed states | Destroyed ROI MAE improved **11.24%**; placed ROI MAE improved **31.84%** | **Fixed-scene visual signal; strict locality NO-GO** |
 | H13 two-stream DDIM | Locked all latent cells outside the permitted local support to the paired frozen-OASIS branch | Latent locality restored while retaining endpoint ROI gains | **Partial; placed boundary gate missed** |
 | H15 Visual Coupler | Trained a **238,914-parameter** reference-conditioned boundary residual module with OASIS/VAE frozen | Placed inner-boundary MAE improved only **0.71%**, versus the preregistered **5%** gate | **NO-GO; retained as negative ablation** |
+| P0 VAE compositing audit | Diagnosed whether RGB/VAE compositing could repair the H15 local-latent seam | Train-only pixel/VAE oracle improved cross-boundary error **19.93%**, but was non-local; re-localized query ROI worsened **18.02%** | **Mechanism diagnostic only** |
+| P1 voxel visibility router | Tested a frozen, conservative geometry-token router without a Coupler | Destroyed ROI worsened **4.20%** and inner-boundary MAE worsened **4.45%**; ROI improved at **0/4** yaw queries | **NO-GO; do not tune this router family further** |
 
 ### Latest interaction demo
 
@@ -45,6 +48,25 @@ was too small to be visually persuasive. This is why the current best demo still
 uses version-matched visual routing rather than claiming that the new Coupler
 learned general background completion.
 
+### What changed on 2026-08-25
+
+P0 and P1 were intentionally used to test two concrete alternatives before
+spending more compute on the Coupler: a codec/compositing diagnostic and a
+conservative voxel-visibility router. Neither produced a deployable improvement.
+The evidence therefore points to a coarse latent-compositing / decoder-
+harmonisation bottleneck, not to an obviously missing loss weight or a simple
+geometry-mask threshold.
+
+<p align="center">
+  <img src="conclusion/figures/P1_visibility_router_dev_contact.png" alt="P1 conservative visibility-router comparison: it fails to improve the destroyed endpoint" width="820" />
+</p>
+
+The resulting decision is deliberate: **do not keep sweeping the H15/P1
+Coupler/map hyperparameters on the same development data.** A future visual
+branch must introduce both a new data protocol and a new representation
+(for example, voxel/depth-indexed multi-reference memory with an explicit
+known/uncertain/unknown visibility decomposition).
+
 ### Current conclusion
 
 ![August 13 evidence summary](docs/figures/august_13_evidence_summary.svg)
@@ -59,7 +81,10 @@ memory, or cross-scene generalization.
 
 - [H16 48-trial real-Minecraft contract result](research/STATE_SPINE_H16_REAL_MINECRAFT_CONTRACT_RESULT_2026-08-13.md)
 - [Unified H12/H13/H15 visual evidence register](research/STATE_SPINE_VISUAL_EVIDENCE_REGISTER_2026-08-13.md)
-- [Current scope, limitations, and next publication steps](research/STATE_SPINE_PROJECT_STATUS_AND_CONVERGENCE_PLAN_2026-08-13.md)
+- [P0 VAE compositing barrier result](research/STATE_SPINE_P0_VAE_COMPOSITING_BARRIER_RESULT_2026-08-25.md)
+- [P1 visibility-router result](research/STATE_SPINE_P1_VISIBILITY_ROUTER_RESULT_2026-08-25.md)
+- [Current visual-method decision](research/STATE_SPINE_VISUAL_METHOD_DECISION_2026-08-25.md)
+- [Compact 2026-08-25 conclusion package](conclusion/README.md)
 
 ![H16 representative real-Minecraft contract trials](docs/figures/h16_contract_benchmark_contact.png)
 
@@ -113,6 +138,14 @@ negative Coupler ablation, is indexed in:
 
 The snapshot includes the precise evidence boundary, individual experiment
 reports, and the distinction between PASS, partial evidence, and NO-GO results.
+
+The latest compact evidence package additionally includes P0/P1, machine-readable
+canonical reports, contact sheets, the presentation demo, and an explicit
+non-pooling policy:
+
+- [Latest evidence update and stopping decision](conclusion/RESULTS_UPDATE_2026-08-25.md)
+- [Canonical source manifest](conclusion/SOURCE_MANIFEST_2026-08-25.md)
+- [Code entry points and reproducibility boundary](conclusion/CODE_ENTRYPOINTS.md)
 
 ## Entry points and status
 

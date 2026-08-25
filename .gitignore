@@ -50,3 +50,7 @@ sample_data/*.one_hot_actions.pt
 !docs/figures/                     # 报告依赖的结果图(~3MB)
 !docs/figures/*.png
 # media/ 为上游 README_upstream.md 引用的架构图与示例 GIF(~6.6MB),入库以免裂图
+
+# ── 公共结论包中的本机路径保护 ──
+# H15 canonical report 保留在本机；GitHub 仅发布 public_redacted 副本。
+/conclusion/reports/H15_reference_boundary_report_status_fixed.json
